@@ -1278,7 +1278,7 @@ fn runner_file(keys: &RunnerKeys, g: &Grants, secret: &Value) -> Result<Value> {
         )
     };
     let info = json!({ "sign_key": keys.sign_key(), "seal_key": keys.seal_key(),
-        "ids": { "cln": format!("02{}", "cd".repeat(32)) }, "at": at, "revocations": 1,
+        "ids": { "cln": format!("02{}", "cd".repeat(32)) }, "at": at, "revocations": 1, "macs": 1,
         "workflows": [hash_of(open_channel(2))?, hash_of(watch())?] });
     let state = json!({ "seq": 1, "prev": "", "at": at, "type": "state",
         "data": { "node": { "alias": "lsp", "block_height": 120 }, "channels": [] } });

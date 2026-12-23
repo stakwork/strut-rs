@@ -4,11 +4,12 @@
 #
 #   ./setup <the text from Peel>
 #
-# The text holds nothing secret: whose approval counts here, and the public key
+# With NEW_PASS=1 before it, it asks for a new pass, e.g. if the last was
+# cancelled. The text holds nothing secret: whose approval counts here, and the public key
 # of one Mac. No key of a person's ever comes to this server.
 set -eu
 umask 077
-[ $# = 1 ] || { sed -n '2,8s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+[ $# = 1 ] || { sed -n '2,10s/^# \{0,1\}//p' "$0" >&2; exit 2; }
 cd "$(dirname "$0")"
 die() { printf '\n%s\n' "$1" >&2; exit 1; }
 quiet() { "$@" >setup.log 2>&1 || { tail -20 setup.log >&2; die "that didn't work: $2 $3"; }; }
@@ -24,6 +25,15 @@ quiet docker load -i "door-$arch.tar"
 quiet docker load -i "runner-$arch.tar"
 runner() { docker run --rm --network none --read-only --cap-drop ALL "strut-run:$TAG" "$@"; }
 
+# One that is here already, from this folder or another, running or not.
+old=$(docker ps -aq --filter label=com.docker.compose.project=strut-run --filter label=com.docker.compose.service=runner \
+  --filter label=com.docker.compose.oneoff=False | head -1)
+if [ -n "$old" ]; then
+  at=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$old")
+  [ "$(cd "$at" 2>/dev/null && pwd -P)" = "$(pwd -P)" ] ||
+    die "It is on this server already, in $at. Paste the line as the user it belongs to, or first run there: docker compose down"
+fi
+passes=$(runner passes) || die "The program doesn't run on this server."
 line=$(runner read-line "$1") || die "Copy the whole line from Peel again."
 part() { printf '%s\n' "$line" | sed -n "$1p"; }
 server=$(part 1) endpoint=$(part 2) mac=$(part 3) key=$(part 4) org=$(part 5)
@@ -40,14 +50,43 @@ TXT
 
 # The package's own: where what it manages is, and how the runner gets there.
 # Before anything is stopped or changed.
+rm -rf kept
+mkdir -p config kept
+for file in config/trust.json config/runner.json .env node.found compose.override.yaml; do
+  [ ! -f "$file" ] || cp -p "$file" "kept/$(basename "$file")"
+done
 ./node find || die "Nothing was changed."
 
-mkdir -p config
+# From here on, if a step fails, what ran before runs again: with its own
+# settings, or with the new ones if it has been moved over by then.
+stopped='' moved='' marked=''
+again() {
+  [ $? != 0 ] && [ -n "$stopped" ] || return 0
+  if [ -z "$moved" ]; then
+    rm -f compose.override.yaml ${marked:+moving}
+    for file in config/trust.json config/runner.json .env node.found compose.override.yaml; do
+      [ ! -f "kept/$(basename "$file")" ] || cp -p "kept/$(basename "$file")" "$file"
+    done
+    docker start "$old" >/dev/null 2>&1 || docker compose up -d >/dev/null 2>&1 || return 0
+  elif [ -f moving ]; then
+    # Those from before are still let in, so nothing is reached until they aren't.
+    docker compose stop door >/dev/null 2>&1 || true
+    echo "It is half moved over, and stopped. Paste the line once more to finish." >&2
+    return 0
+  else
+    docker compose up -d >/dev/null 2>&1 || return 0
+  fi
+  echo "What was here runs again. Paste the line once more when that is solved." >&2
+}
+trap again EXIT
 part 6 >config/trust.json.new
 # A runner that was here for someone else forgets them, and keeps its keys.
-[ ! -f .env ] || [ -z "$(docker compose ps -q runner 2>/dev/null)" ] || quiet docker compose stop runner
+if [ -n "$old" ] && [ "$(docker inspect -f '{{.State.Running}}' "$old")" = true ]; then
+  stopped=yes
+  quiet docker stop -t 110 "$old"
+fi
 # Noted first: cut short from here on, the next run finishes it.
-[ ! -f config/trust.json ] || cmp -s config/trust.json.new config/trust.json || touch moving
+[ ! -f config/trust.json ] || cmp -s config/trust.json.new config/trust.json || { [ -f moving ] || marked=yes; touch moving; }
 mv config/trust.json.new config/trust.json
 cat >config/runner.json <<TXT
 {
@@ -67,6 +106,7 @@ printf 'TAG=%s\nSERVER=%s\nENDPOINT=%s\nENDPOINT_PORT=%s\n' "$TAG" "$server" "$e
 quiet docker compose up -d --wait door
 quiet docker compose run --rm runner-init
 said=$(docker compose run --rm --no-deps -T runner start-over /server/runner.json 2>setup.log) || { cat setup.log >&2; die "The runner's folder can't be read."; }
+moved=yes
 case "$said" in *"starts over"*) touch moving ;; esac
 if [ -f moving ]; then
   echo "  Whoever approved here before no longer can."
@@ -79,8 +119,10 @@ fi
 quiet docker compose up -d --wait --force-recreate runner
 
 ids=$(docker compose exec -T door cat /runner/runner.json | tr -d '\n')
-runner passes | while read -r package name limits; do
-  if docker compose exec -T runner /strut-run offer-again /server/runner.json "$name" </dev/null >/dev/null 2>&1; then continue; fi
+printf '%s\n' "$passes" | while read -r package name limits; do
+  # The one it has, if that is for this very place.
+  if [ -z "${NEW_PASS:-}" ] && ./node binding "$name" </dev/null |
+    docker compose exec -T runner /strut-run offer-again /server/runner.json "$name" >/dev/null 2>&1; then continue; fi
   id=$(printf '%s' "$ids" | sed -n "s/.*\"$package\": *\"\([^\"]*\)\".*/\1/p")
   # Through a pipe, straight into the runner: it is never printed or written down.
   ./node pass "$name" "$id" "$limits" </dev/null | docker compose exec -T runner /strut-run offer /server/runner.json "$name" ||
@@ -107,7 +149,7 @@ else
   done
 fi
 code=$(docker compose exec -T door mac add "$mac" "$key" | grep '^srun1_') || die "The Mac can't be let in: docker compose logs door"
-rm -f setup.log
+rm -rf setup.log kept
 cat <<TXT
 
 Done. Two things are left:

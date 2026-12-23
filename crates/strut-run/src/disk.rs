@@ -119,9 +119,21 @@ struct Seen {
     /// The id of the record it was all signed under.
     #[serde(default)]
     trust: Option<String>,
+    /// What was seen of the ones before, by the id of theirs: whoever comes back
+    /// must not find old versions and what was taken back good again.
+    #[serde(default)]
+    before: BTreeMap<String, Before>,
     /// The latest end of any run whose id was forgotten, in unix seconds. An
     /// id that ends by then may be one of those.
     forgotten: i64,
+}
+
+#[derive(Clone, Default, Serialize, Deserialize)]
+struct Before {
+    workflows: Versions,
+    secrets: Versions,
+    revoked: Option<Kept>,
+    macs: Option<(u64, String)>,
 }
 
 impl Seen {
@@ -409,12 +421,13 @@ impl Disk {
     }
 
     /// Whether there is nothing here of another organization's. A folder from
-    /// before it kept the record's id has only the name to go by.
+    /// before it kept the record's id has only a name to go by, which anyone
+    /// can give theirs: that doesn't count.
     pub fn is_of(&self, trust: &Trust) -> bool {
         let seen = &self.lock().seen;
         match (&seen.trust, &seen.revoked) {
             (Some(id), _) => *id == trust.id().to_string(),
-            (None, Some(kept)) => kept.org == trust.org(),
+            (None, Some(_)) => false,
             (None, None) => true,
         }
     }
@@ -432,9 +445,9 @@ impl Disk {
         Ok(())
     }
 
-    /// Forgets the organization it belonged to: what that one signed, and which
-    /// versions of it were seen. Not its keys, and not the ids that ran.
-    pub fn start_over(&self) -> Result<()> {
+    /// Puts away the organization it belonged to, and what that one signed. Not
+    /// its keys, and not the ids that ran.
+    pub fn start_over(&self, trust: &Trust) -> Result<()> {
         let mut inner = self.lock();
         for place in [Place::Workflows, Place::Secrets] {
             for path in files(&self.objects(place), "json")?.into_values() {
@@ -447,9 +460,31 @@ impl Disk {
         }
         // Last: cut short before this, it is still the old one's, and this can
         // be done again.
+        let old = inner.seen.clone();
+        let (new, mut before) = (trust.id().to_string(), old.before);
+        let past = Before {
+            workflows: old.workflows,
+            secrets: old.secrets,
+            revoked: old.revoked,
+            macs: old.macs,
+        };
+        let now = match old.trust {
+            Some(id) => {
+                before.insert(id, past);
+                before.remove(&new).unwrap_or_default()
+            }
+            // From before the id was kept: maybe this very one, by its name.
+            None if past.revoked.as_ref().is_some_and(|k| k.org == trust.org()) => past,
+            None => Before::default(),
+        };
         let seen = Seen {
-            forgotten: inner.seen.forgotten,
-            ..Seen::default()
+            workflows: now.workflows,
+            secrets: now.secrets,
+            revoked: now.revoked,
+            macs: now.macs,
+            trust: Some(new),
+            before,
+            forgotten: old.forgotten,
         };
         self.write("seen.json", &seen)?;
         inner.seen = seen;
@@ -744,9 +779,17 @@ impl Disk {
         }
         let mut seen = inner.seen.clone();
         seen.macs = Some((version, hash.into()));
-        self.write("seen.json", &seen)?;
         inner.seen = seen;
+        // It may take someone out, so it counts before it is on the disk.
+        if let Err(e) = self.write("seen.json", &inner.seen) {
+            eprintln!("the list of Macs counts, and can't be written down: {e}");
+        }
         Ok(Ok(()))
+    }
+
+    /// Of the newest list that was ever taken, 0 for none.
+    pub fn macs_version(&self) -> u64 {
+        self.lock().seen.macs.as_ref().map_or(0, |m| m.0)
     }
 
     pub fn keep_macs(&self, bytes: &[u8]) -> Result<()> {

@@ -12,6 +12,9 @@ set -eu
 umask 077
 NET=${TUNNEL_NET:-10.77.0}
 MACS=/tunnel/macs
+# Keys on the signed list that were put out here, whatever that says.
+OUT=/tunnel/out
+signed() { [ ! -e /runner/macs ] || timeout 5 head -c 20000 /runner/macs; }
 # Their files are nobody's, and root has no right here to read another's.
 nobody() { setpriv --reuid 65532 --regid 65532 --clear-groups "$@"; }
 die() { echo "$1" >&2; exit 1; }
@@ -28,11 +31,13 @@ case "${1:-}" in
     echo "$key" | grep -Eqx '[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=' || die "that is not a WireGuard public key"
     [ "$3" != "$(wg show wg0 public-key)" ] || die "that is this server's own key"
     [ -n "${ENDPOINT:-}" ] || die "ENDPOINT is not set: this server's address as a Mac reaches it, host:port"
-    runner=$(nobody cat /runner/runner.json | tr -d '\n')
+    runner=$(timeout 5 head -c 20000 /runner/runner.json | tr -d '\n')
     server=$(echo "$runner" | sed -n 's/.*"server": *"\([a-z0-9-]*\)".*/\1/p')
     key=$(echo "$runner" | sed -n 's/.*"sign_key": *"\([0-9a-f]*\)".*/\1/p')
     [ -n "$server" ] && [ ${#key} = 64 ] || die "the runner has not made its keys yet"
-    token=$(nobody cat /config/store-token)
+    token=$(nobody timeout 5 head -c 200 /config/store-token)
+    # It goes in the code as it is, and the door's program could have written it.
+    echo "$token" | grep -Eqx '[0-9a-f]{32}' || die "the token isn't one this server made"
     if grep -q "^$2 " "$MACS"; then
       grep -Fqx "$2 $3 $(sed -n "s/^$2 .* //p" "$MACS")" "$MACS" || die "$2 is there with another key: mac remove $2"
     else
@@ -45,6 +50,8 @@ case "${1:-}" in
       wg set wg0 peer "$3" allowed-ips "$NET.$host/32"
       echo "$2 $3 $host" >>"$MACS"
     fi
+    grep -vFx "$3" "$OUT" >"$OUT.new" || true
+    mv "$OUT.new" "$OUT"
     host=$(sed -n "s/^$2 .* //p" "$MACS")
     ours=$(wg show wg0 public-key)
     tunnel=$(printf '{"address":"%s.%s","peer":"%s","endpoint":"%s"}' "$NET" "$host" "$ours" "$ENDPOINT")
@@ -71,7 +78,14 @@ TXT
     [ $# = 2 ] || die "usage: mac remove <name>"
     name "$2"
     key=$(sed -n "s/^$2 \([^ ]*\) .*/\1/p" "$MACS")
-    [ -n "$key" ] || die "no $2 here"
+    if [ -z "$key" ]; then
+      key=$(signed | sed -n "s/^$2 \([A-Za-z0-9+/=]*\) .*/\1/p")
+      [ ${#key} = 44 ] || die "no $2 here"
+      echo "$key" >>"$OUT"
+      wg set wg0 peer "$key" remove
+      echo "$2 is cut off. Take it off the list in Peel as well."
+      exit
+    fi
     grep -v "^$2 " "$MACS" >"$MACS.new" || true
     mv "$MACS.new" "$MACS"
     wg set wg0 peer "$key" remove
@@ -83,9 +97,17 @@ TXT
       [ "${at:-0}" = 0 ] && seen=never || seen=$(date -u -d "@$at" '+%Y-%m-%d %H:%M UTC')
       echo "$who  last seen: $seen"
     done <"$MACS"
+    signed | while read -r who key _; do
+      grep -Fqx "$key" "$OUT" && how="put out here" || how="from Peel"
+      echo "$who  $how"
+    done
     ;;
   reset)
     while read -r who _; do "$0" remove "$who"; done <"$MACS"
+    # Only those there are now: the list of a new organization starts clean.
+    signed | cut -d' ' -f2 >"$OUT"
+    while read -r key; do wg set wg0 peer "$key" remove; done <"$OUT"
+    [ -z "${MAKE_TOKENS:-}" ] || nobody rm -f /config/store-token
     "$0" clear
     ;;
   clear)

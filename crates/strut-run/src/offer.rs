@@ -60,8 +60,12 @@ pub fn new(file: &File, packages: &[Package], name: &str, from: impl Read) -> Re
 }
 
 /// Offers the last one again, to the organization that is obeyed now. `false`:
-/// there is none, or not for what this program may do.
-pub fn again(file: &File, packages: &[Package], name: &str) -> Result<bool> {
+/// there is none, or not for what this program may do, or not for the binding
+/// that is read.
+pub fn again(file: &File, packages: &[Package], name: &str, from: impl Read) -> Result<bool> {
+    let mut binding = Vec::new();
+    from.take(MOST).read_to_end(&mut binding)?;
+    let binding = parse(&binding)?;
     let offers = Offers::open(&file.data)?;
     let packages = Packages::open(packages, &offers.keys)?;
     let Some((pass, _)) = packages.passes.iter().find(|(p, _)| p.name == name) else {
@@ -71,7 +75,10 @@ pub fn again(file: &File, packages: &[Package], name: &str) -> Result<bool> {
         return Ok(false);
     };
     let (secret, limits) = (&offer["secret"], declared(pass)?);
-    if offer["limits"] != limits || secret["steps"] != json!(pass.steps) {
+    if secret["binding"] != binding
+        || offer["limits"] != limits
+        || secret["steps"] != json!(pass.steps)
+    {
         return Ok(false);
     }
     put(file, &offers, name, secret, &limits)?;
@@ -147,6 +154,7 @@ mod tests {
             },
         }],
     };
+    const HERE: &[u8] = br#"{"at":"here"}"#;
     const GOOD: &str = r#"runner-1|[["look"],["never","open"]]|hush"#;
 
     fn trust(org: &str, key: u8) -> Trust {
@@ -251,16 +259,19 @@ mod tests {
     #[test]
     fn a_new_organization_gets_the_same_one() {
         let (dir, file) = setup("again");
-        assert!(!again(&file, &[LOCK], "read").unwrap());
+        assert!(!again(&file, &[LOCK], "read", HERE).unwrap());
         give(&file, GOOD).unwrap();
         let first = offered(&file);
         let two = trust("two", 2);
         fs::write(dir.join("trust.json"), two.to_value().to_string()).unwrap();
-        assert!(again(&file, &[LOCK], "read").unwrap());
+        assert!(again(&file, &[LOCK], "read", HERE).unwrap());
         let then = offered(&file);
         assert_eq!(then["secret"], first["secret"]);
         assert_eq!(then["trust"], json!(two.id().to_string()));
-        assert!(!again(&file, &[LOCK], "pay").unwrap());
+        assert!(!again(&file, &[LOCK], "pay", HERE).unwrap());
+        // It is for another place: a new one is needed.
+        let there = &br#"{"at":"there"}"#[..];
+        assert!(!again(&file, &[LOCK], "read", there).unwrap());
         // A program that asks for something else now.
         const OTHER: Package = Package {
             passes: &[Pass {
@@ -269,7 +280,7 @@ mod tests {
             }],
             ..LOCK
         };
-        assert!(!again(&file, &[OTHER], "read").unwrap());
+        assert!(!again(&file, &[OTHER], "read", HERE).unwrap());
         fs::remove_dir_all(dir).unwrap();
     }
 }

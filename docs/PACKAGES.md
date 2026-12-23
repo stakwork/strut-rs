@@ -67,6 +67,7 @@ package declares none, and a person seals it by hand.
 | | |
 | --- | --- |
 | `./node find` | finds what the package manages, says so in a line, keeps what it needs in a file, and writes `compose.override.yaml`, or removes it, for how the runner reaches it. It changes nothing when it fails |
+| `./node binding <name>` | prints where the pass is for, as `binding` has it. A pass there is kept if it is for the same |
 | `./node pass <name> <id> <limits>` | prints `{ "binding": {}, "value": "..." }`. It goes through a pipe into the runner; nothing else may print, log or keep it |
 
 ## Setting a server up

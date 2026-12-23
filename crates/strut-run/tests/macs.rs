@@ -52,6 +52,7 @@ fn a_signed_list_lets_macs_in_and_out() {
     let one = rig.sign(Kind::Macs, &list(2, &[("ben", BEN, 101)]));
     rig.put("macs", &one);
     told(&rig, &format!("ben {BEN} 101\n"));
+    until("word of it", || (rig.told("macs")? == 2).then_some(()));
 
     // The store gives the old list back, and the runner starts again.
     rig.put("macs", &rig.sign(Kind::Macs, &both));
@@ -163,5 +164,79 @@ fn another_organization_takes_over_only_by_hand() {
     let id = rig.request("hello", &hash, json!({}));
     assert_eq!(rig.wait_result(&id)["status"], "done");
     assert_eq!(fs::read(rig.dir.join("runner.json")).unwrap(), old_runner);
+    runner.kill();
+}
+
+/// A door that never shows the new list can't hide that, and one that fails
+/// can't keep a list alive past its end.
+#[test]
+fn a_door_that_means_harm_gains_no_time() {
+    let rig = rig("macs-harm");
+    let runner = rig.start();
+    let both = list(1, &[("ana", ANA, 100), ("ben", BEN, 101)]);
+    rig.put("macs", &rig.sign_for(8, Kind::Macs, &both));
+    told(&rig, &format!("ana {ANA} 100\nben {BEN} 101\n"));
+    // It always gives back this one, so the number stays, and the person sees it.
+    until("word of it", || (rig.told("macs")? == 1).then_some(()));
+    *rig.store.broken.lock().unwrap() = Some("/requests/");
+    told(&rig, "");
+    runner.kill();
+}
+
+/// Moved to another organization and back, it still knows what was taken back.
+#[test]
+fn whoever_comes_back_finds_nothing_good_again() {
+    let mut rig = rig("back");
+    let ours = fs::read(rig.dir.join("trust.json")).unwrap();
+    let runner = rig.start();
+    let first = rig.sign(Kind::Macs, &list(1, &[("ana", ANA, 100)]));
+    rig.put("macs", &first);
+    told(&rig, &format!("ana {ANA} 100\n"));
+    rig.put(
+        "macs",
+        &rig.sign(Kind::Macs, &list(2, &[("ben", BEN, 100)])),
+    );
+    told(&rig, &format!("ben {BEN} 100\n"));
+    // Another list of version 3, under a permission that is then taken back.
+    let gone = rig.grant.clone();
+    rig.grant = rig.pass_on(rig.alice.public(), "Alice", &json!({}));
+    let third = rig.sign(Kind::Macs, &list(3, &[("ana", ANA, 100)]));
+    rig.take_back(&rig.grant, &rig.org);
+    std::thread::sleep(std::time::Duration::from_secs(17));
+    rig.grant = gone;
+    runner.kill();
+
+    let boss = new_key(Alg::Ed25519).public();
+    let other = Trust::first("another", boss.clone().into(), boss.into()).unwrap();
+    let start_over = || {
+        let done = Rig::command("start-over", &rig.dir).output().unwrap();
+        assert!(done.status.success());
+        assert_eq!(fs::read(rig.dir.join("macs")).unwrap(), b"");
+    };
+    let trust = rig.dir.join("trust.json");
+    fs::write(&trust, other.to_value().to_string()).unwrap();
+    start_over();
+    fs::write(&trust, ours).unwrap();
+    start_over();
+    // The store has forgotten what was taken back, and has the old lists.
+    rig.store
+        .objects
+        .lock()
+        .unwrap()
+        .retain(|k, _| !k.contains("/revokes/"));
+    let runner = rig.start();
+    for (n, (old, code)) in [(first, "old_version"), (third, "revoked")]
+        .iter()
+        .enumerate()
+    {
+        rig.put("macs", old);
+        assert_eq!(refusals(&rig, n + 1)[n]["error"]["code"], *code);
+        told(&rig, "");
+    }
+    rig.put(
+        "macs",
+        &rig.sign(Kind::Macs, &list(4, &[("ben", BEN, 100)])),
+    );
+    told(&rig, &format!("ben {BEN} 100\n"));
     runner.kill();
 }

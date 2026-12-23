@@ -178,7 +178,13 @@ impl Runner {
         let keys = self.disk.keys();
         let live = self.live();
         let workflows = live.workflows.values().map(|l| -> &Workflow { &l.signed });
-        let body = keys.info(&self.ids, workflows, self.disk.heard_seq(), time::now());
+        let body = keys.info(
+            &self.ids,
+            workflows,
+            self.disk.heard_seq(),
+            self.disk.macs_version(),
+            time::now(),
+        );
         Ok(Some(keys.sign(
             RunnerKind::Info,
             self.config.reader.server(),
@@ -312,13 +318,17 @@ impl Runner {
             }
         }
         if self.config.macs_file.is_some() {
-            match self.config.store.get(&self.key("macs")).await {
-                Ok(Some(bytes)) => self.consider_macs(bytes)?,
-                Ok(None) => {}
-                Err(e) if e.code == Code::TooLarge => self.object_refused("macs", "", &(&e).into()),
-                Err(e) => return Err(e.into()),
-            }
+            let read = match self.config.store.get(&self.key("macs")).await {
+                Ok(Some(bytes)) => self.consider_macs(bytes),
+                Ok(None) => Ok(()),
+                Err(e) if e.code == Code::TooLarge => {
+                    self.object_refused("macs", "", &(&e).into());
+                    Ok(())
+                }
+                Err(e) => Err(e.into()),
+            };
             self.let_in();
+            read?;
         }
         Ok(())
     }
@@ -343,10 +353,13 @@ impl Runner {
         };
         match taken {
             Ok(macs) => {
-                self.disk.keep_macs(&bytes)?;
+                // It counts already, also when the disk is full.
                 println!("using a list of {} Macs", macs.macs.len());
                 live.macs = Some(macs);
-                live.accepted.insert(at, bytes);
+                drop(live);
+                self.info_changed();
+                self.disk.keep_macs(&bytes)?;
+                self.live().accepted.insert(at, bytes);
             }
             Err(e) => {
                 drop(live);
@@ -728,7 +741,13 @@ impl Runner {
     /// store, so an outage there doesn't reach it.
     pub async fn schedule(self: Arc<Self>) {
         let mut pruned: Option<Instant> = None;
+        let mut told: Option<Instant> = None;
         while !self.stopping() {
+            // Here, where no store is needed: a list ends, whatever that does.
+            if told.is_none_or(|t| t.elapsed() > Duration::from_secs(5)) {
+                self.let_in();
+                told = Some(Instant::now());
+            }
             // Not in the `for` itself, which would hold the lock all through.
             let due = self.live().schedule.due(Instant::now());
             for name in due {

@@ -339,13 +339,18 @@ impl Rig {
 
     /// Something that stands, signed by Alice.
     pub fn sign(&self, kind: Kind, body: &Value) -> Value {
+        self.sign_for(900, kind, body)
+    }
+
+    /// Good for so many seconds.
+    pub fn sign_for(&self, seconds: i64, kind: Kind, body: &Value) -> Value {
         let action = Action {
             grant: self.grant.id(),
             at: "lsp".into(),
             type_name: kind.as_str().into(),
             id: nonce(),
             from: at(-60),
-            until: at(900),
+            until: at(seconds),
             body: body.as_object().unwrap().clone(),
         };
         signed(action, &self.grant, &[&self.alice])
@@ -400,9 +405,14 @@ impl Rig {
 
     /// The number of the organization's list that the runner says it has.
     pub fn held(&self) -> Option<u64> {
+        self.told("revocations")
+    }
+
+    /// A number in the runner's signed `info`.
+    pub fn told(&self, what: &str) -> Option<u64> {
         let info = self.get("info")?;
         let info = sr_trust::runner::open(RunnerKind::Info, "lsp", &self.sign_key, &info);
-        info.unwrap()["revocations"].as_u64()
+        info.unwrap()[what].as_u64()
     }
 
     pub fn get(&self, key: &str) -> Option<Vec<u8>> {

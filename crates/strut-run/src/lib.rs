@@ -34,7 +34,7 @@ const USAGE: &str = "usage:
   strut-run init <config.json>                 make the keys, or tell them again
   strut-run run <config.json>
   strut-run offer <config.json> <name>         offer the credential on stdin to a person
-  strut-run offer-again <config.json> <name>   the last one, after a new trust file (3: there is none)
+  strut-run offer-again <config.json> <name>   the last one, if it is for the binding on stdin (3: it isn't)
   strut-run passes                             each credential it asks for: package, name, limits
   strut-run read-line <text>                   what is in the line a person pasted
   strut-run start-over <config.json>           forget the organization, for a new trust file";
@@ -59,7 +59,12 @@ pub fn main(packages: &[Package]) -> Result<()> {
             std::io::stdin(),
         ),
         ["offer-again", config, name] => {
-            let done = offer::again(&File::read(Path::new(config))?, packages, name)?;
+            let done = offer::again(
+                &File::read(Path::new(config))?,
+                packages,
+                name,
+                std::io::stdin(),
+            )?;
             // Not a failure to tell of: its caller asks for a new one.
             std::process::exit(if done { 0 } else { 3 });
         }
@@ -89,8 +94,8 @@ fn init(file: &File, packages: &[Package]) -> Result<()> {
 
 /// For a new organization. The runner must not be running.
 fn start_over(file: &File) -> Result<()> {
-    let disk = Disk::open(&file.data, &file.server)?;
-    if disk.is_of(&file.trust()?) {
+    let (disk, trust) = (Disk::open(&file.data, &file.server)?, file.trust()?);
+    if disk.is_of(&trust) {
         println!("it is this organization's already");
         return Ok(());
     }
@@ -98,7 +103,7 @@ fn start_over(file: &File) -> Result<()> {
     if let Some(path) = &file.macs_file {
         disk::write_public(path, "")?;
     }
-    disk.start_over()?;
+    disk.start_over(&trust)?;
     println!("it starts over, with the same keys");
     Ok(())
 }

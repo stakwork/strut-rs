@@ -1,5 +1,6 @@
 //! `strut-run-door <dir> <address:port> <server> <runner token file> <person token file>`
 
+use std::net::{Ipv4Addr, SocketAddr};
 use std::path::Path;
 use std::time::Duration;
 
@@ -25,9 +26,12 @@ async fn main() -> Result<()> {
         _ = term.recv() => return Ok(()),
     };
     ensure!(runner != person, "the two tokens must differ");
-    let door = Door::new(Path::new(dir), server, &runner, &person).with_context(|| dir.clone())?;
+    let door =
+        Door::new(Path::new(dir), server, net()?, &runner, &person).with_context(|| dir.clone())?;
     let listener = tokio::net::TcpListener::bind(listen).await?;
-    let app = door.app();
+    let app = door
+        .app()
+        .into_make_service_with_connect_info::<SocketAddr>();
     tokio::spawn(door.keep_short());
     println!("the door is open at {listen}");
     // Every write is whole or not there, so it need not wait for anyone.
@@ -35,6 +39,14 @@ async fn main() -> Result<()> {
         done = async { axum::serve(listener, app).await } => Ok(done?),
         _ = term.recv() => Ok(()),
     }
+}
+
+/// The tunnel's first three numbers, as `start` has them.
+fn net() -> Result<[u8; 3]> {
+    let net = std::env::var("TUNNEL_NET").unwrap_or_else(|_| "10.77.0".into());
+    let whole: Ipv4Addr = format!("{net}.0").parse().context("TUNNEL_NET")?;
+    let [a, b, c, _] = whole.octets();
+    Ok([a, b, c])
 }
 
 /// Setup may write it only after we start.

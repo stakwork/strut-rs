@@ -35,7 +35,10 @@ out; it grants no authority. An object is at most 1 MiB.
 
 The door (`crates/door`) takes two tokens. The runner's writes `info`, `reports`,
 `results` and `offers`, people's writes the rest, and both read everything: another `PUT`
-is 403, and so is a key that isn't in the table below for this server. The runner
+is 403, and so is a key that isn't in the table below for this server. Everyone
+let in has the same token, so a Mac on the signed list, which the door knows by
+its address, writes only `proposals`, `requests` and `declined`, and those only in
+the first half of people's room. The runner
 has 2 GB, and past that its oldest reports and results go. People have 32 MB, and
 past that get 507.
 
@@ -104,9 +107,11 @@ sign is refused, the workflows and secrets in use among them. The runner's data
 folder belongs to one organization, and it won't start on that of another.
 
 `strut-run start-over`, which `setup` runs when it is given another organization,
-makes the folder that one's: it forgets the versions, revocations, workflows and
-secrets of the one before, and keeps the runner's own keys, its ids and which
-requests ran.
+makes the folder that one's: it drops the workflows, secrets and list of Macs of
+the one before, and keeps the runner's own keys, its ids and which requests ran.
+Which versions and revocations it had seen it puts away by the id of the record,
+and has again if that one comes back. A changed record has another id, so it is
+another organization here, also under the same name.
 
 ## A permission
 
@@ -263,11 +268,20 @@ error or report ever gets the value back.
 `{ "version", "macs": [{ "name", "key", "host" }] }`
 
 Everyone who may use the tunnel but for those let in on the server by hand. It
-is the whole list: whoever is not in it is out within half a minute. `key` is a
+is the whole list: whoever is not in it is out within a minute of
+the runner reading it. `key` is a
 WireGuard public key, `host` 100 to 254, the last number of the Mac's address
 (`10.77.0.<host>`), and no two share a name, a key or a host. `version` works as
 a workflow's does. When the action or a layer under it ends or is revoked, the
-list counts as empty.
+list counts as empty, also while the store can't be read. The door takes one it
+can't read for half a minute as empty; while the runner is stopped, the last one
+stays.
+
+The store can keep a new list from the runner, but not hide that it did: a person
+is told that a Mac is out only once `info.macs`, below, has reached the list's
+`version`. A new list's `version` is above both `info.macs` and the last one that
+was signed. Quicker, and whatever the store does, is `mac remove <name>` on the
+server.
 
 It opens the tunnel and nothing more. What that Mac may ask for is in the
 permission its own key holds.
@@ -316,14 +330,16 @@ With its own Ed25519 key, over
 `utf8("strut-run/v1/" + kind + "\n") ++ utf8(JCS({ "server", "body" }))`,
 as `{ "v": 1, "kind", "server", "body", "sig" }`.
 
-- `info`: `{ sign_key, seal_key, ids, workflows: [{ name, version, hash, level }], revocations, at }`.
+- `info`: `{ sign_key, seal_key, ids, workflows: [{ name, version, hash, level }], revocations, macs, at }`.
   The keys are 64 hex characters. `ids` is
   `{ "<package>": "<id>" }`: who the runner is to what a package manages, for
   each package that has such an id. `{}` if none does.
   `hash` is a workflow's `workflow_hash`. `revocations` is the highest `seq` of
   the organization's list that the runner has on its disk, 0 for none. The
   store can keep a list from the runner, but not hide that it did: once a list
-  is published, this number must reach its `seq` within two minutes.
+  is published, this number must reach its `seq` within two minutes. `macs` is the
+  same for the list of Macs: the highest `version` the runner has taken, 0 for
+  none. An older runner leaves it out.
 - `report`: `{ seq, prev, at, type, data }`. `seq` starts at 1. `prev` is the
   hex SHA-256 of the JCS of the whole signed report before, and `""` for the
   first, so a gap or an edit shows.

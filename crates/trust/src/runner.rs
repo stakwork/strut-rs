@@ -179,6 +179,7 @@ impl RunnerKeys {
         ids: &BTreeMap<String, String>,
         workflows: impl IntoIterator<Item = &'a Workflow>,
         revocations: u64,
+        macs: u64,
         at: Time,
     ) -> Value {
         let list: Vec<_> = workflows
@@ -190,7 +191,7 @@ impl RunnerKeys {
             .collect();
         json!({
             "sign_key": self.sign_key(), "seal_key": self.seal_key(), "ids": ids,
-            "workflows": list, "revocations": revocations, "at": crate::time::format(at),
+            "workflows": list, "revocations": revocations, "macs": macs, "at": crate::time::format(at),
         })
     }
 
@@ -253,6 +254,7 @@ fn check_body(kind: RunnerKind, body: &Value) -> Result<()> {
                 "ids",
                 "workflows",
                 "revocations",
+                "macs",
                 "at",
             ];
             let f = Fields::new(body, "info", &known)?;
@@ -265,6 +267,10 @@ fn check_body(kind: RunnerKind, body: &Value) -> Result<()> {
             }
             if f.get("revocations")?.as_u64().is_none() {
                 return f.bad("revocations", "a whole number, 0 for none");
+            }
+            // An older runner has none.
+            if f.opt("macs").is_some_and(|v| v.as_u64().is_none()) {
+                return f.bad("macs", "a whole number, 0 for none");
             }
             f.time("at")?;
             for w in f.array("workflows")? {
