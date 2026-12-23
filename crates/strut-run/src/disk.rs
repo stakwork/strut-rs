@@ -70,6 +70,8 @@ pub struct Disk {
 struct Inner {
     requests: BTreeMap<String, Known>,
     seen: Seen,
+    /// Its `macs` is newer than what is on the disk.
+    macs_owed: bool,
     /// The same as `seen.revoked`, once this process read or wrote it.
     heard: Option<Heard>,
     chain: Chain,
@@ -178,6 +180,22 @@ impl From<&Heard> for Kept {
 }
 
 impl Kept {
+    /// What another record of the same organization had taken back is gone here
+    /// too. Not its number, which is that record's own.
+    fn add(&mut self, other: &Self) {
+        for (id, until) in &other.ids {
+            let mine = self.ids.entry(id.clone()).or_default();
+            *mine = (*mine).max(*until);
+        }
+        for (id, under) in &other.one_by_one {
+            if !self.ids.contains_key(id) {
+                self.one_by_one
+                    .entry(id.clone())
+                    .or_insert_with(|| under.clone());
+            }
+        }
+    }
+
     fn read(self) -> Option<Heard> {
         let ids = self.ids.iter().map(|(id, u)| Some((Id::parse(id)?, *u)));
         let one = |(id, under): (&String, &Vec<String>)| {
@@ -348,6 +366,7 @@ impl Disk {
         let mut inner = Inner {
             requests: BTreeMap::new(),
             seen: read(&dir.join("seen.json"))?.unwrap_or_default(),
+            macs_owed: false,
             heard: None,
             chain: read(&dir.join("chain.json"))?.unwrap_or_default(),
             reports: BTreeMap::new(),
@@ -468,7 +487,7 @@ impl Disk {
             revoked: old.revoked,
             macs: old.macs,
         };
-        let now = match old.trust {
+        let mut now = match old.trust {
             Some(id) => {
                 before.insert(id, past);
                 before.remove(&new).unwrap_or_default()
@@ -477,6 +496,15 @@ impl Disk {
             None if past.revoked.as_ref().is_some_and(|k| k.org == trust.org()) => past,
             None => Before::default(),
         };
+        // A new key, say, makes a new record of the same organization.
+        for kept in before.values().filter_map(|b| b.revoked.as_ref()) {
+            if kept.org == trust.org() {
+                let mine = now
+                    .revoked
+                    .get_or_insert_with(|| Kept::from(&Heard::new(trust.org())));
+                mine.add(kept);
+            }
+        }
         let seen = Seen {
             workflows: now.workflows,
             secrets: now.secrets,
@@ -779,20 +807,26 @@ impl Disk {
         }
         let mut seen = inner.seen.clone();
         seen.macs = Some((version, hash.into()));
-        inner.seen = seen;
         // It may take someone out, so it counts before it is on the disk.
-        if let Err(e) = self.write("seen.json", &inner.seen) {
-            eprintln!("the list of Macs counts, and can't be written down: {e}");
-        }
+        inner.seen = seen;
+        inner.macs_owed = true;
         Ok(Ok(()))
     }
 
-    /// Of the newest list that was ever taken, 0 for none.
+    /// Of the newest list that was ever taken, 0 for none: once it is on the
+    /// disk, as a person is told by this that someone is out for good.
     pub fn macs_version(&self) -> u64 {
-        self.lock().seen.macs.as_ref().map_or(0, |m| m.0)
+        let inner = self.lock();
+        let kept = inner.seen.macs.as_ref().filter(|_| !inner.macs_owed);
+        kept.map_or(0, |m| m.0)
     }
 
     pub fn keep_macs(&self, bytes: &[u8]) -> Result<()> {
+        let mut inner = self.lock();
+        if inner.macs_owed {
+            self.write("seen.json", &inner.seen)?;
+            inner.macs_owed = false;
+        }
         Ok(replace(&self.dir.join("macs.json"), bytes)?)
     }
 

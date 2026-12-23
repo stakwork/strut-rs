@@ -240,3 +240,55 @@ fn whoever_comes_back_finds_nothing_good_again() {
     told(&rig, &format!("ben {BEN} 100\n"));
     runner.kill();
 }
+
+/// The organization adds a key, which makes a new record.
+#[test]
+fn a_new_record_of_the_same_organization_brings_nothing_back() {
+    let mut rig = rig("same-org");
+    let runner = rig.start();
+    let good = rig.grant.clone();
+    rig.grant = rig.pass_on(rig.alice.public(), "Alice", &json!({}));
+    let old = rig.sign(Kind::Macs, &list(1, &[("ana", ANA, 100)]));
+    rig.put("macs", &old);
+    told(&rig, &format!("ana {ANA} 100\n"));
+    rig.take_back(&rig.grant, &rig.org);
+    told(&rig, "");
+    rig.grant = good;
+    runner.kill();
+
+    let changes = new_key(Alg::Secp256k1).public();
+    let record = Trust::first("test", rig.org.public().into(), changes.into()).unwrap();
+    fs::write(rig.dir.join("trust.json"), record.to_value().to_string()).unwrap();
+    let done = Rig::command("start-over", &rig.dir).output().unwrap();
+    assert!(done.status.success());
+    let gone = |k: &String, _: &mut Vec<u8>| !k.contains("/revokes/");
+    rig.store.objects.lock().unwrap().retain(gone);
+    let runner = rig.start();
+    assert_eq!(refusals(&rig, 1)[0]["error"]["code"], "revoked");
+    told(&rig, "");
+    runner.kill();
+}
+
+/// It counts at once, but nobody is told so before it would outlast a restart.
+#[test]
+fn a_list_that_cant_be_written_counts_and_is_tried_again() {
+    use std::os::unix::fs::PermissionsExt;
+    let rig = rig("macs-full");
+    let runner = rig.start();
+    rig.put(
+        "macs",
+        &rig.sign(Kind::Macs, &list(1, &[("ana", ANA, 100)])),
+    );
+    told(&rig, &format!("ana {ANA} 100\n"));
+    until("word of it", || (rig.told("macs")? == 1).then_some(()));
+    let data = rig.dir.join("data");
+    let chmod = |mode| fs::set_permissions(&data, fs::Permissions::from_mode(mode)).unwrap();
+    chmod(0o500);
+    rig.put("macs", &rig.sign(Kind::Macs, &list(2, &[])));
+    told(&rig, "");
+    std::thread::sleep(std::time::Duration::from_secs(3));
+    assert_ne!(rig.told("macs"), Some(2));
+    chmod(0o700);
+    until("word of it", || (rig.told("macs")? == 2).then_some(()));
+    runner.kill();
+}

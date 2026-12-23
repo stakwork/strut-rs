@@ -48,7 +48,7 @@ let_in() {
         host=${ip##*.}
         host=${host%/32}
         case "$host" in '' | *[!0-9]*) continue ;; esac
-        [ "$host" -lt 100 ] || echo "$good" | grep -Fq " $key $host" || wg set wg0 peer "$key" remove
+        [ "$host" -lt 100 ] || echo "$good" | grep -Fq " $key $host" || wg set wg0 peer "$key" remove || true
       done
       echo "$good" | while read -r _ key host; do
         [ -n "$key" ] && ! grep -Fq " $key " /tunnel/macs || continue

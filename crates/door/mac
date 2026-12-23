@@ -37,7 +37,8 @@ case "${1:-}" in
     [ -n "$server" ] && [ ${#key} = 64 ] || die "the runner has not made its keys yet"
     token=$(nobody timeout 5 head -c 200 /config/store-token)
     # It goes in the code as it is, and the door's program could have written it.
-    echo "$token" | grep -Eqx '[0-9a-f]{32}' || die "the token isn't one this server made"
+    case "$token" in *[!0-9a-f]*) token='' ;; esac
+    [ ${#token} = 32 ] || die "the token isn't one this server made"
     if grep -q "^$2 " "$MACS"; then
       grep -Fqx "$2 $3 $(sed -n "s/^$2 .* //p" "$MACS")" "$MACS" || die "$2 is there with another key: mac remove $2"
     else
@@ -87,6 +88,8 @@ TXT
       exit
     fi
     grep -v "^$2 " "$MACS" >"$MACS.new" || true
+    # Else the signed list would let it back in.
+    ! signed | grep -Fq " $key " || echo "$key" >>"$OUT"
     mv "$MACS.new" "$MACS"
     wg set wg0 peer "$key" remove
     echo "$2 is cut off"

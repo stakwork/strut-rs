@@ -5,8 +5,8 @@
 #   ./setup <the text from Peel>
 #
 # With NEW_PASS=1 before it, it asks for a new pass, e.g. if the last was
-# cancelled. The text holds nothing secret: whose approval counts here, and the public key
-# of one Mac. No key of a person's ever comes to this server.
+# cancelled. The text holds nothing secret: whose approval counts here, and the
+# public key of one Mac. No key of a person's ever comes to this server.
 set -eu
 umask 077
 [ $# = 1 ] || { sed -n '2,10s/^# \{0,1\}//p' "$0" >&2; exit 2; }
@@ -31,7 +31,7 @@ old=$(docker ps -aq --filter label=com.docker.compose.project=strut-run --filter
 if [ -n "$old" ]; then
   at=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$old")
   [ "$(cd "$at" 2>/dev/null && pwd -P)" = "$(pwd -P)" ] ||
-    die "It is on this server already, in $at. Paste the line as the user it belongs to, or first run there: docker compose down"
+    die "It is on this server already, in $at. Paste the line as the user it belongs to, or first run there: docker compose down. Then give it the same name in Peel."
 fi
 passes=$(runner passes) || die "The program doesn't run on this server."
 line=$(runner read-line "$1") || die "Copy the whole line from Peel again."
@@ -57,28 +57,43 @@ for file in config/trust.json config/runner.json .env node.found compose.overrid
 done
 ./node find || die "Nothing was changed."
 
-# From here on, if a step fails, what ran before runs again: with its own
-# settings, or with the new ones if it has been moved over by then.
+# From here on, if a step fails or is cut short, what ran before runs again: with
+# its own settings, or with the new ones if it has been moved over by then.
 stopped='' moved='' marked=''
 again() {
-  [ $? != 0 ] && [ -n "$stopped" ] || return 0
+  code=$?
+  [ "$code" != 0 ] || return 0
+  # It is not to be cut short itself, nor to end where nobody reads it.
+  trap '' INT HUP TERM PIPE
+  set +e
+  if [ -f moving ] && { [ -n "$moved" ] || [ -z "$marked" ]; }; then
+    # Those from before are still let in, so nothing is reached until they aren't.
+    docker compose stop runner door >/dev/null 2>&1
+    echo "It is half moved over, and stopped. Paste the line once more to finish." >&2
+    return
+  fi
   if [ -z "$moved" ]; then
-    rm -f compose.override.yaml ${marked:+moving}
+    rm -f moving compose.override.yaml
     for file in config/trust.json config/runner.json .env node.found compose.override.yaml; do
       [ ! -f "kept/$(basename "$file")" ] || cp -p "kept/$(basename "$file")" "$file"
     done
-    docker start "$old" >/dev/null 2>&1 || docker compose up -d >/dev/null 2>&1 || return 0
-  elif [ -f moving ]; then
-    # Those from before are still let in, so nothing is reached until they aren't.
-    docker compose stop door >/dev/null 2>&1 || true
-    echo "It is half moved over, and stopped. Paste the line once more to finish." >&2
-    return 0
-  else
-    docker compose up -d >/dev/null 2>&1 || return 0
   fi
-  echo "What was here runs again. Paste the line once more when that is solved." >&2
+  [ -n "$stopped" ] || return
+  # The door too: it may have been started with the new settings.
+  docker compose up -d --wait door runner >/dev/null 2>&1 || docker start "$old" >/dev/null 2>&1
+  up=$(docker compose ps -q --status running door runner 2>/dev/null | wc -l)
+  if [ "$up" -eq 2 ]; then
+    echo "What was here runs again. Paste the line once more when that is solved." >&2
+  else
+    echo "What was here does not run now: docker compose logs. Then paste the line once more." >&2
+  fi
 }
 trap again EXIT
+# Not every shell comes by there when it is ended from outside.
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 141' PIPE
+trap 'exit 143' TERM
 part 6 >config/trust.json.new
 # A runner that was here for someone else forgets them, and keeps its keys.
 if [ -n "$old" ] && [ "$(docker inspect -f '{{.State.Running}}' "$old")" = true ]; then

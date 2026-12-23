@@ -357,8 +357,9 @@ impl Runner {
                 println!("using a list of {} Macs", macs.macs.len());
                 live.macs = Some(macs);
                 drop(live);
-                self.info_changed();
+                // Until it is written, it is looked at again.
                 self.disk.keep_macs(&bytes)?;
+                self.info_changed();
                 self.live().accepted.insert(at, bytes);
             }
             Err(e) => {
