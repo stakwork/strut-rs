@@ -1,0 +1,165 @@
+//! The signed list of who may use the tunnel, and starting over.
+
+mod common;
+
+use std::fs;
+
+use baklava::{Alg, Trust};
+use common::{Rig, new_key, until};
+use serde_json::{Value, json};
+use sr_trust::Kind;
+
+const PROGRAM: &str = env!("CARGO_BIN_EXE_strut-run");
+const ANA: &str = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=";
+const BEN: &str = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI=";
+
+fn rig(name: &str) -> Rig {
+    let rig = Rig::new(name);
+    let path = rig.dir.join("config.json");
+    let mut config: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    config["macs_file"] = json!(rig.dir.join("macs"));
+    fs::write(path, config.to_string()).unwrap();
+    rig
+}
+
+fn list(version: u64, macs: &[(&str, &str, u64)]) -> Value {
+    let macs = macs.iter();
+    let macs = macs.map(|(name, key, host)| json!({ "name": name, "key": key, "host": host }));
+    json!({ "version": version, "macs": macs.collect::<Vec<_>>() })
+}
+
+fn told(rig: &Rig, what: &str) {
+    let file = rig.dir.join("macs");
+    until("list for the door", || {
+        (fs::read_to_string(&file).ok()? == what).then_some(())
+    });
+}
+
+fn refusals(rig: &Rig, n: usize) -> Vec<Value> {
+    until("refusal", || {
+        Some(rig.reports_of("refused")).filter(|r| r.len() == n)
+    })
+}
+
+#[test]
+fn a_signed_list_lets_macs_in_and_out() {
+    let rig = rig("macs");
+    let runner = rig.start();
+    told(&rig, "");
+    let both = list(1, &[("ana", ANA, 100), ("ben", BEN, 101)]);
+    rig.put("macs", &rig.sign(Kind::Macs, &both));
+    told(&rig, &format!("ana {ANA} 100\nben {BEN} 101\n"));
+    let one = rig.sign(Kind::Macs, &list(2, &[("ben", BEN, 101)]));
+    rig.put("macs", &one);
+    told(&rig, &format!("ben {BEN} 101\n"));
+
+    // The store gives the old list back, and the runner starts again.
+    rig.put("macs", &rig.sign(Kind::Macs, &both));
+    assert_eq!(refusals(&rig, 1)[0]["error"]["code"], "old_version");
+    runner.kill();
+    fs::remove_file(rig.dir.join("macs")).unwrap();
+    rig.store
+        .down
+        .store(true, std::sync::atomic::Ordering::SeqCst);
+    let runner = rig.start();
+    told(&rig, &format!("ben {BEN} 101\n"));
+    rig.store
+        .down
+        .store(false, std::sync::atomic::Ordering::SeqCst);
+
+    // Whoever signed it is cut off, and so is everyone they let in.
+    rig.take_back(&rig.grant, &rig.org);
+    told(&rig, "");
+    runner.kill();
+}
+
+#[test]
+fn only_who_may_publish_makes_the_list() {
+    let mut rig = rig("macs-who");
+    let runner = rig.start();
+    let holder = rig.alice.public();
+    let full = rig.grant.clone();
+    let good = list(1, &[("ana", ANA, 100)]);
+    for (n, terms) in [
+        json!({ "levels": ["look", "fix"] }),
+        json!({ "workflows": ["watch"] }),
+    ]
+    .iter()
+    .enumerate()
+    {
+        rig.grant = rig.pass_on(holder.clone(), "Alice", terms);
+        rig.put("macs", &rig.sign(Kind::Macs, &good));
+        let code = &refusals(&rig, n + 1)[n]["error"]["code"];
+        let codes = ["level_not_allowed", "workflow_not_allowed"];
+        assert_eq!(code, codes[n]);
+        rig.grant = full.clone();
+    }
+    let secret = rig.sign(Kind::Workflow, &good);
+    rig.put("macs", &secret);
+    assert_eq!(refusals(&rig, 3)[2]["error"]["code"], "unknown_type");
+    told(&rig, "");
+    runner.kill();
+}
+
+#[test]
+fn an_older_setup_takes_no_list() {
+    let rig = Rig::new("macs-none");
+    let runner = rig.start();
+    rig.put(
+        "macs",
+        &rig.sign(Kind::Macs, &list(1, &[("ana", ANA, 100)])),
+    );
+    let hash = rig.workflow(
+        "hello",
+        1,
+        json!({ "steps": ["log"] }),
+        "  - { id: l, type: log, config: { message: hi } }\n",
+    );
+    let id = rig.request("hello", &hash, json!({}));
+    assert_eq!(rig.wait_result(&id)["status"], "done");
+    assert!(rig.reports_of("refused").is_empty());
+    assert!(!rig.dir.join("data/macs.json").exists());
+    runner.kill();
+}
+
+#[test]
+fn another_organization_takes_over_only_by_hand() {
+    let mut rig = rig("over");
+    let runner = rig.start();
+    let steps = "  - { id: l, type: log, config: { message: hi } }\n";
+    let hash = rig.workflow("hello", 7, json!({ "steps": ["log"] }), steps);
+    let id = rig.request("hello", &hash, json!({}));
+    assert_eq!(rig.wait_result(&id)["status"], "done");
+    let start_over = |rig: &Rig| Rig::command("start-over", &rig.dir).output().unwrap();
+    assert!(!start_over(&rig).status.success(), "it is running");
+    runner.kill();
+
+    let old_runner = fs::read(rig.dir.join("runner.json")).unwrap();
+    let boss = new_key(Alg::Ed25519);
+    let trust = Trust::first("another", boss.public().into(), boss.public().into()).unwrap();
+    fs::write(rig.dir.join("trust.json"), trust.to_value().to_string()).unwrap();
+    let mut stuck = rig.start();
+    assert!(!stuck.0.wait().unwrap().success(), "not by itself");
+    assert!(start_over(&rig).status.success());
+    let again = start_over(&rig);
+    assert!(again.status.success());
+
+    // The old workflow is still in the store, and counts for nothing.
+    let runner = rig.start();
+    let why = until("refusal", || {
+        rig.reports_of("refused")
+            .into_iter()
+            .find(|r| r["workflow"] == "hello")
+    });
+    assert_ne!(why["error"]["code"], "old_version");
+    rig.org = boss;
+    let layer = common::layer(rig.alice.public(), "Alice", 3, &json!({}));
+    rig.grant = baklava::Grant::first("another", sr_trust::APP, layer).unwrap();
+    let sig = rig.org.sign(rig.grant.message());
+    rig.grant.add(sig);
+    let hash = rig.workflow("hello", 1, json!({ "steps": ["log"] }), steps);
+    let id = rig.request("hello", &hash, json!({}));
+    assert_eq!(rig.wait_result(&id)["status"], "done");
+    assert_eq!(fs::read(rig.dir.join("runner.json")).unwrap(), old_runner);
+    runner.kill();
+}

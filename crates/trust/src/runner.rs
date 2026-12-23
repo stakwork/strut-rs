@@ -1,4 +1,4 @@
-//! What the runner signs: `info`, reports and results. And its keys.
+//! What the runner signs: `info`, reports, results and offers. And its keys.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -24,6 +24,8 @@ pub enum RunnerKind {
     Info,
     Report,
     Result,
+    /// A credential it was given, for a person to approve.
+    Offer,
 }
 
 impl RunnerKind {
@@ -32,6 +34,7 @@ impl RunnerKind {
             RunnerKind::Info => "info",
             RunnerKind::Report => "report",
             RunnerKind::Result => "result",
+            RunnerKind::Offer => "offer",
         }
     }
 }
@@ -235,6 +238,14 @@ pub fn open(kind: RunnerKind, server: &str, sign_key: &str, bytes: &[u8]) -> Res
 
 fn check_body(kind: RunnerKind, body: &Value) -> Result<()> {
     match kind {
+        RunnerKind::Offer => {
+            let f = Fields::new(body, "offer", &["secret", "limits", "trust", "at"])?;
+            // Its server is the one the whole object is for.
+            seal::SealedSecret::from_body("", f.object("secret")?)?;
+            f.get("limits")?;
+            f.shaped("trust", is_hash, "the id of a trust record")?;
+            f.time("at")?;
+        }
         RunnerKind::Info => {
             let known = [
                 "sign_key",

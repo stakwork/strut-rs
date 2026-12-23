@@ -7,6 +7,8 @@
 //! | `requests/<id>.json` | a request that was taken, and its signed result |
 //! | `seen.json` | highest versions, and every revoked permission |
 //! | `objects/` | the signed workflows and secrets in use, for a start without the store |
+//! | `macs.json` | the signed list of who else may use the tunnel |
+//! | `offers/<name>.json` | what `offer` signed, for the store |
 //! | `chain.json`, `reports/` | the last report's place and hash, and reports not sent yet |
 //! | `alerts.json` | alerts that are open, and pushes not sent yet |
 //! | `state/<workflow>.json` | what `state/set` keeps |
@@ -111,9 +113,24 @@ struct Seen {
     secrets: Versions,
     /// None before the first start with an organization.
     revoked: Option<Kept>,
+    /// Of `macs.json`.
+    #[serde(default)]
+    macs: Option<(u64, String)>,
+    /// The id of the record it was all signed under.
+    #[serde(default)]
+    trust: Option<String>,
     /// The latest end of any run whose id was forgotten, in unix seconds. An
     /// id that ends by then may be one of those.
     forgotten: i64,
+}
+
+impl Seen {
+    fn versions(&mut self, place: Place) -> &mut Versions {
+        match place {
+            Place::Workflows => &mut self.workflows,
+            Place::Secrets => &mut self.secrets,
+        }
+    }
 }
 
 /// [`Heard`], as a file has it.
@@ -181,6 +198,43 @@ struct Alerts {
     #[serde(default)]
     told: BTreeMap<String, BTreeMap<String, String>>,
     push: Vec<Value>,
+}
+
+/// For `offer`, which works beside the program that holds the folder: it reads,
+/// and writes only the offers.
+pub struct Offers {
+    dir: PathBuf,
+    pub keys: RunnerKeys,
+}
+
+impl Offers {
+    pub fn open(dir: &Path) -> Result<Self> {
+        ensure!(dir.join("keys.json").exists(), "run `init` first");
+        make_dir(&dir.join("offers"))?;
+        let keys = RunnerKeys::load_or_create(&dir.join("keys.json")).context("keys.json")?;
+        Ok(Self {
+            dir: dir.into(),
+            keys,
+        })
+    }
+
+    fn path(&self, name: &str) -> PathBuf {
+        self.dir.join("offers").join(format!("{name}.json"))
+    }
+
+    pub fn last(&self, name: &str) -> Result<Option<Vec<u8>>> {
+        read_bytes(&self.path(name))
+    }
+
+    /// The highest version of a secret that was ever taken.
+    pub fn seen(&self, name: &str) -> Result<u64> {
+        let mut seen: Seen = read(&self.dir.join("seen.json"))?.unwrap_or_default();
+        Ok(seen.versions(Place::Secrets).get(name).map_or(0, |v| v.0))
+    }
+
+    pub fn put(&self, name: &str, bytes: &[u8]) -> Result<()> {
+        Ok(replace(&self.path(name), bytes)?)
+    }
 }
 
 /// What the runner keeps signed copies of.
@@ -272,6 +326,7 @@ impl Disk {
             "requests",
             "objects/workflows",
             "objects/secrets",
+            "offers",
             "reports",
             "state",
         ] {
@@ -351,6 +406,48 @@ impl Disk {
 
     fn lock(&self) -> MutexGuard<'_, Inner> {
         self.inner.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Whether it last ran under this record, by its id.
+    pub fn is_of(&self, trust: &str) -> bool {
+        self.lock().seen.trust.as_deref() == Some(trust)
+    }
+
+    pub fn keep_trust(&self, trust: &str) -> Result<()> {
+        if self.is_of(trust) {
+            return Ok(());
+        }
+        let mut inner = self.lock();
+        let mut seen = inner.seen.clone();
+        seen.trust = Some(trust.into());
+        self.write("seen.json", &seen)?;
+        inner.seen = seen;
+        Ok(())
+    }
+
+    /// Forgets the organization it belonged to: what that one signed, and which
+    /// versions of it were seen. Not its keys, and not the ids that ran.
+    pub fn start_over(&self) -> Result<()> {
+        let mut inner = self.lock();
+        for place in [Place::Workflows, Place::Secrets] {
+            for path in files(&self.objects(place), "json")?.into_values() {
+                fs::remove_file(path)?;
+            }
+        }
+        match fs::remove_file(self.dir.join("macs.json")) {
+            Err(e) if e.kind() == ErrorKind::NotFound => {}
+            done => done?,
+        }
+        // Last: cut short before this, it is still the old one's, and this can
+        // be done again.
+        let seen = Seen {
+            forgotten: inner.seen.forgotten,
+            ..Seen::default()
+        };
+        self.write("seen.json", &seen)?;
+        inner.seen = seen;
+        inner.heard = None;
+        Ok(())
     }
 
     pub fn keys(&self) -> &RunnerKeys {
@@ -617,10 +714,7 @@ impl Disk {
     ) -> Result<Result<(), Refusal>> {
         let mut inner = self.lock();
         let mut seen = inner.seen.clone();
-        let versions = match place {
-            Place::Workflows => &mut seen.workflows,
-            Place::Secrets => &mut seen.secrets,
-        };
+        let versions = seen.versions(place);
         let highest = versions.get(name).map(|(v, h)| (*v, h.as_str()));
         match check_version(highest, version, hash) {
             Err(refusal) => return Ok(Err(refusal)),
@@ -630,6 +724,42 @@ impl Disk {
         self.write("seen.json", &seen)?;
         inner.seen = seen;
         Ok(Ok(()))
+    }
+
+    /// The same for the list of Macs, of which there is one.
+    pub fn check_macs(&self, version: u64, hash: &str) -> Result<Result<(), Refusal>> {
+        let mut inner = self.lock();
+        let highest = inner.seen.macs.as_ref().map(|(v, h)| (*v, h.as_str()));
+        match check_version(highest, version, hash) {
+            Err(refusal) => return Ok(Err(refusal)),
+            Ok(false) => return Ok(Ok(())),
+            Ok(true) => {}
+        }
+        let mut seen = inner.seen.clone();
+        seen.macs = Some((version, hash.into()));
+        self.write("seen.json", &seen)?;
+        inner.seen = seen;
+        Ok(Ok(()))
+    }
+
+    pub fn keep_macs(&self, bytes: &[u8]) -> Result<()> {
+        Ok(replace(&self.dir.join("macs.json"), bytes)?)
+    }
+
+    pub fn kept_macs(&self) -> Result<Option<Vec<u8>>> {
+        read_bytes(&self.dir.join("macs.json"))
+    }
+
+    // ── Offers ─────────────────────────────────────────────────────────────
+
+    /// What `offer` has signed, by name. It writes beside the program that runs.
+    pub fn offers(&self) -> Result<Vec<(String, Vec<u8>)>> {
+        let named = files(&self.dir.join("offers"), "json")?;
+        named
+            .into_iter()
+            .filter(|(name, _)| is_name(name))
+            .map(|(name, path)| Ok((name, fs::read(path)?)))
+            .collect()
     }
 
     /// What was taken back, as far as this folder knows. It all belongs to one
@@ -978,14 +1108,13 @@ fn sync_dir(file: &Path) -> io::Result<()> {
     }
 }
 
-/// Writes the public keys where others may read them.
-pub fn write_public(path: &Path, keys: &Value) -> io::Result<()> {
-    let keys = keys.to_string();
+/// Writes what is public where others may read it.
+pub fn write_public(path: &Path, text: &str) -> io::Result<()> {
     // A full disk must not stop a start that has nothing new to say.
-    if fs::read(path).is_ok_and(|old| old == keys.as_bytes()) {
+    if fs::read(path).is_ok_and(|old| old == text.as_bytes()) {
         return Ok(());
     }
-    replace(path, keys.as_bytes())?;
+    replace(path, text.as_bytes())?;
     fs::set_permissions(path, fs::Permissions::from_mode(0o644))
 }
 
@@ -1001,6 +1130,13 @@ fn replace(path: &Path, bytes: &[u8]) -> io::Result<()> {
 
 /// Reads a JSON file. None: there is no such file. One that doesn't parse is
 /// an error, since forgetting what it held could let something run twice.
+fn read_bytes(path: &Path) -> Result<Option<Vec<u8>>> {
+    match fs::read(path) {
+        Err(e) if e.kind() == ErrorKind::NotFound => Ok(None),
+        bytes => Ok(Some(bytes.with_context(|| path.display().to_string())?)),
+    }
+}
+
 fn read<T: DeserializeOwned>(path: &Path) -> Result<Option<T>> {
     match fs::read(path) {
         Err(e) if e.kind() == ErrorKind::NotFound => Ok(None),

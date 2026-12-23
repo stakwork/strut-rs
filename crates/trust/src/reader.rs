@@ -11,6 +11,7 @@ use serde_json::{Map, Value};
 
 use crate::app::{Allows, Ask, Limits, StrutRun, Workflows, tightest};
 use crate::error::{Code, Refusal, Result, refuse};
+use crate::macs::Macs;
 use crate::seal::SealedSecret;
 use crate::workflow::Workflow;
 
@@ -19,9 +20,10 @@ use crate::workflow::Workflow;
 pub enum Kind {
     /// Used once.
     Request,
-    /// These two stand until they end.
+    /// The rest stand until they end.
     Workflow,
     Secret,
+    Macs,
 }
 
 impl Kind {
@@ -30,6 +32,7 @@ impl Kind {
             Kind::Request => "request",
             Kind::Workflow => "workflow",
             Kind::Secret => "secret",
+            Kind::Macs => "macs",
         }
     }
 }
@@ -42,7 +45,7 @@ pub struct Reader {
     server: String,
 }
 
-/// A workflow or a secret that was good when it was read. It may not be any
+/// A workflow, a secret or a list that was good when it was read. It may not be any
 /// more: its signer may be cut off, and its permission ends. So ask
 /// [`Reader::check_again`] at each use.
 #[derive(Clone, Debug)]
@@ -234,6 +237,25 @@ impl Reader {
             limits: limits(allowed.stack()),
             bytes: bytes.into(),
         })
+    }
+
+    /// Reads `macs.json`. The caller then runs `check_version`.
+    pub fn macs(&self, bytes: &[u8], now: u64, revoked: &Revoked) -> Result<Standing<Macs>> {
+        let allowed = self.standing(Kind::Macs, bytes, now, revoked)?;
+        let Ask::Macs(macs) = allowed.ask() else {
+            return other_kind();
+        };
+        Ok(Standing {
+            what: macs.clone(),
+            kind: Kind::Macs,
+            limits: limits(allowed.stack()),
+            bytes: bytes.into(),
+        })
+    }
+
+    /// The id of the organization's record: whose word this is, in 64 hex.
+    pub fn trust_id(&self) -> String {
+        self.trust.id().to_string()
     }
 
     /// Whether it is still good, by every check it passed when it was read.

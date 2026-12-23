@@ -44,8 +44,8 @@ impl Who {
         let file = |name: &str| name.len() <= 200 && name.ends_with(".json");
         match rest.split('/').collect::<Vec<_>>()[..] {
             ["", "info.json"] => Some(Self::Runner),
-            ["", "revoked.json"] => Some(Self::Person),
-            ["", "reports" | "results", name] if file(name) => Some(Self::Runner),
+            ["", "revoked.json" | "macs.json"] => Some(Self::Person),
+            ["", "reports" | "results" | "offers", name] if file(name) => Some(Self::Runner),
             [
                 "",
                 "workflows" | "secrets" | "revokes" | "proposals" | "declined" | "requests",
@@ -292,7 +292,7 @@ fn failed(e: std::io::Error) -> StatusCode {
 }
 
 /// How long an object is kept, by its folder. `None` is for good: `info`,
-/// workflows, secrets, revocations and whatever we don't know.
+/// offers, workflows, secrets, revocations and whatever we don't know.
 fn kept_for(key: &str) -> Option<Duration> {
     const DAY: Duration = Duration::from_secs(24 * 3600);
     match key.split('/').collect::<Vec<_>>()[..] {

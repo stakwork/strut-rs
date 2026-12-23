@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use anyhow::{Context, Result, ensure};
+use baklava::Trust;
 use serde::Deserialize;
 use sr_trust::{Reader, Store};
 
@@ -20,6 +21,9 @@ pub struct File {
     store: StoreFile,
     /// Where `init` writes the public keys, for whoever sets up the org.
     pub public_file: Option<PathBuf>,
+    /// Where the door reads who else may use the tunnel. Without it no such
+    /// list is taken.
+    macs_file: Option<PathBuf>,
     /// Gets each new alert, as a POST.
     push_url: Option<String>,
     #[serde(default = "three")]
@@ -46,6 +50,7 @@ pub struct Config {
     pub store: Store,
     pub push_url: Option<String>,
     pub poll_seconds: u64,
+    pub macs_file: Option<PathBuf>,
 }
 
 impl File {
@@ -64,12 +69,16 @@ impl File {
         }
     }
 
-    pub fn check(&self) -> Result<Config> {
+    pub fn trust(&self) -> Result<Trust> {
         let at = || self.trust_file.display().to_string();
         // Written by hand, so laid out as anyone likes. What it says is held to
         // the same rules as any record.
         let record = sr_trust::json::parse(text(&self.trust_file)?.as_bytes()).with_context(at)?;
-        let trust = baklava::Trust::from_value(&record).with_context(at)?;
+        Trust::from_value(&record).with_context(at)
+    }
+
+    pub fn check(&self) -> Result<Config> {
+        let trust = self.trust()?;
         let token = text(&self.store.token_file)?;
         ensure!(
             (1..=60).contains(&self.poll_seconds),
@@ -87,6 +96,7 @@ impl File {
             store: Store::new(&self.store.url, token.trim(), self.store.allow_http)?,
             push_url: self.push_url.clone(),
             poll_seconds: self.poll_seconds,
+            macs_file: self.macs_file.clone(),
         })
     }
 }

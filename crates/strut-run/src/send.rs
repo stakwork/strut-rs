@@ -19,6 +19,7 @@ pub async fn store_forever(runner: Arc<Runner>) {
     loop {
         if info_at.is_some_and(|t| t.elapsed() > INFO_AGAIN) {
             runner.info_changed();
+            runner.offers_again();
         }
         let sent = store(&runner, &mut info_at).await;
         if let Err(e) = &sent
@@ -64,6 +65,11 @@ async fn store(runner: &Runner, info_at: &mut Option<Instant>) -> Result<()> {
         }
         sent?;
         *info_at = Some(Instant::now());
+    }
+    for (name, offer) in runner.unsent_offers()? {
+        let key = format!("servers/{server}/offers/{name}.json");
+        store.put(&key, offer.clone()).await?;
+        runner.sent_offer(name, offer);
     }
     for (id, result) in runner.disk.unsent_results() {
         let key = format!("servers/{server}/results/{id}.json");

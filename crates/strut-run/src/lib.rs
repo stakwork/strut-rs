@@ -8,6 +8,7 @@ mod config;
 mod crash;
 mod disk;
 mod log;
+mod offer;
 mod packages;
 mod runner;
 mod send;
@@ -28,6 +29,13 @@ use disk::Disk;
 use packages::Packages;
 use runner::Runner;
 
+const USAGE: &str = "usage:
+  strut-run init <config.json>                 make the keys, or tell them again
+  strut-run run <config.json>
+  strut-run offer <config.json> <name>         offer the credential on stdin to a person
+  strut-run offer-again <config.json> <name>   the last one, after a new trust file (3: there is none)
+  strut-run start-over <config.json>           forget the organization, for a new trust file";
+
 /// Longer than any one step takes, so a payment isn't cut off by a restart.
 const STOP: Duration = Duration::from_secs(100);
 
@@ -41,7 +49,19 @@ pub fn main(packages: &[Package]) -> Result<()> {
     match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
         ["init", config] => init(&File::read(Path::new(config))?, packages),
         ["run", config] => run(&File::read(Path::new(config))?, packages),
-        _ => bail!("usage: strut-run init <config.json> | strut-run run <config.json>"),
+        ["offer", config, name] => offer::new(
+            &File::read(Path::new(config))?,
+            packages,
+            name,
+            std::io::stdin(),
+        ),
+        ["offer-again", config, name] => {
+            let done = offer::again(&File::read(Path::new(config))?, packages, name)?;
+            // Not a failure to tell of: its caller asks for a new one.
+            std::process::exit(if done { 0 } else { 3 });
+        }
+        ["start-over", config] => start_over(&File::read(Path::new(config))?),
+        _ => bail!("{USAGE}"),
     }
 }
 
@@ -51,6 +71,18 @@ fn init(file: &File, packages: &[Package]) -> Result<()> {
     tell_keys(&keys, &Packages::open(packages, &keys)?, file)
 }
 
+/// For a new organization. The runner must not be running.
+fn start_over(file: &File) -> Result<()> {
+    let disk = Disk::open(&file.data, &file.server)?;
+    if disk.is_of(&file.trust()?.id().to_string()) {
+        println!("it is this organization's already");
+        return Ok(());
+    }
+    disk.start_over()?;
+    println!("it starts over, with the same keys");
+    Ok(())
+}
+
 fn tell_keys(keys: &RunnerKeys, packages: &Packages, file: &File) -> Result<()> {
     let public = json!({
         "v": 1, "server": file.server, "sign_key": keys.sign_key(),
@@ -58,7 +90,8 @@ fn tell_keys(keys: &RunnerKeys, packages: &Packages, file: &File) -> Result<()> 
     });
     println!("{public}");
     if let Some(path) = &file.public_file {
-        disk::write_public(path, &public).with_context(|| path.display().to_string())?;
+        disk::write_public(path, &public.to_string())
+            .with_context(|| path.display().to_string())?;
     }
     Ok(())
 }

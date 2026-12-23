@@ -1,4 +1,4 @@
-//! strut-run as an app of Baklava: its terms, its three kinds of action, and
+//! strut-run as an app of Baklava: its terms, its kinds of action, and
 //! what every layer must allow (docs/FORMATS.md; section 9 of the spec in
 //! `vendor/baklava/SPEC.md`).
 //!
@@ -13,6 +13,7 @@ use serde_json::{Map, Value};
 use crate::draft::Draft;
 use crate::error::{Refusal, Result, refuse};
 use crate::json::{MAX_BYTES, is_field_name, is_label, is_name};
+use crate::macs::Macs;
 use crate::reader::Standing;
 use crate::seal::SealedSecret;
 use crate::workflow::Workflow;
@@ -88,6 +89,7 @@ pub enum Ask {
     /// cost seconds, and anyone with a permission could make a runner do it.
     Workflow(String),
     Secret(SealedSecret),
+    Macs(Macs),
 }
 
 pub(crate) struct StrutRun {
@@ -111,6 +113,7 @@ impl App for StrutRun {
                 Kind::Request => &[("request", Lasts::Once(REQUEST_LASTS))],
                 Kind::Workflow => &[("workflow", Lasts::Standing(STANDING_LASTS))],
                 Kind::Secret => &[("secret", Lasts::Standing(STANDING_LASTS))],
+                Kind::Macs => &[("macs", Lasts::Standing(STANDING_LASTS))],
             },
             list_bytes: MAX_BYTES,
             // The store can hold a list back. Short grants are what helps.
@@ -146,6 +149,7 @@ impl App for StrutRun {
             Kind::Secret => {
                 return SealedSecret::from_body(&self.server, &action.body).map(Ask::Secret);
             }
+            Kind::Macs => return Macs::from_body(&action.body).map(Ask::Macs),
             Kind::Request => {}
         }
         let draft = Draft::of(action)?;
@@ -163,7 +167,7 @@ impl App for StrutRun {
         let (level, workflow) = match ask {
             Ask::Request { workflow, .. } => (workflow.manifest.level, Some(&workflow.name)),
             Ask::Workflow(name) => (Level::Author, Some(name)),
-            Ask::Secret(_) => (Level::Author, None),
+            Ask::Secret(_) | Ask::Macs(_) => (Level::Author, None),
         };
         let Allows {
             who,
@@ -180,7 +184,7 @@ impl App for StrutRun {
             let detail = format!("{who} may not {}", level.as_str());
             return refuse(Code::LevelNotAllowed, detail);
         }
-        // A secret isn't about one workflow, so a list of them can't allow it.
+        // Nothing else is about one workflow, so a list of them can't allow it.
         if let Some(only) = workflows
             && !workflow.is_some_and(|w| only.contains(w))
         {
