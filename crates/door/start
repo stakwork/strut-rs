@@ -23,5 +23,32 @@ while read -r _ key host; do
 done </tunnel/macs
 ip link set wg0 up
 
+# Those a person let in with a signed list, which the runner checked. It is read
+# as nobody, held to its shape once more, and only ever adds addresses of its own
+# range: it can't touch who was let in by hand.
+let_in() {
+  was=
+  while :; do
+    # What isn't there yet lets nobody in. What can't be read changes nothing.
+    now=$([ ! -e /runner/macs ] || nobody cat /runner/macs) || { sleep 3; continue; }
+    if [ "$now" != "$was" ]; then
+      good=$(echo "$now" | grep -Ex '[a-z0-9-]{1,40} [A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]= (1[0-9][0-9]|2[0-4][0-9]|25[0-4])' || true)
+      wg show wg0 allowed-ips | while read -r key ip _; do
+        host=${ip##*.}
+        host=${host%/32}
+        case "$host" in '' | *[!0-9]*) continue ;; esac
+        [ "$host" -lt 100 ] || echo "$good" | grep -Fq " $key $host" || wg set wg0 peer "$key" remove
+      done
+      echo "$good" | while read -r _ key host; do
+        [ -n "$key" ] && ! grep -Fq " $key " /tunnel/macs || continue
+        wg set wg0 peer "$key" allowed-ips "$NET.$host/32" || true
+      done
+      was=$now
+    fi
+    sleep 3
+  done
+}
+let_in &
+
 exec setpriv --reuid 65532 --regid 65532 --clear-groups --bounding-set=-all --inh-caps=-all --no-new-privs \
   strut-run-door /data 0.0.0.0:8080 "$SERVER" /config/runner-token /config/store-token

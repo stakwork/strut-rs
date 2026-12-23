@@ -7,6 +7,7 @@
 mod config;
 mod crash;
 mod disk;
+mod line;
 mod log;
 mod offer;
 mod packages;
@@ -34,6 +35,8 @@ const USAGE: &str = "usage:
   strut-run run <config.json>
   strut-run offer <config.json> <name>         offer the credential on stdin to a person
   strut-run offer-again <config.json> <name>   the last one, after a new trust file (3: there is none)
+  strut-run passes                             each credential it asks for: package, name, limits
+  strut-run read-line <text>                   what is in the line a person pasted
   strut-run start-over <config.json>           forget the organization, for a new trust file";
 
 /// Longer than any one step takes, so a payment isn't cut off by a restart.
@@ -60,6 +63,19 @@ pub fn main(packages: &[Package]) -> Result<()> {
             // Not a failure to tell of: its caller asks for a new one.
             std::process::exit(if done { 0 } else { 3 });
         }
+        ["passes"] => {
+            for pass in packages
+                .iter()
+                .flat_map(|p| p.passes.iter().map(move |q| (p.name, q)))
+            {
+                println!("{} {} {}", pass.0, pass.1.name, pass.1.limits.trim());
+            }
+            Ok(())
+        }
+        ["read-line", text] => {
+            println!("{}", line::read(text)?);
+            Ok(())
+        }
         ["start-over", config] => start_over(&File::read(Path::new(config))?),
         _ => bail!("{USAGE}"),
     }
@@ -74,7 +90,7 @@ fn init(file: &File, packages: &[Package]) -> Result<()> {
 /// For a new organization. The runner must not be running.
 fn start_over(file: &File) -> Result<()> {
     let disk = Disk::open(&file.data, &file.server)?;
-    if disk.is_of(&file.trust()?.id().to_string()) {
+    if disk.is_of(&file.trust()?) {
         println!("it is this organization's already");
         return Ok(());
     }

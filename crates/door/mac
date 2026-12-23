@@ -39,7 +39,8 @@ case "${1:-}" in
       ! grep -Fq " $3 " "$MACS" || die "that key is there under another name"
       host=2
       while grep -q " $host\$" "$MACS"; do host=$((host + 1)); done
-      [ "$host" -lt 255 ] || die "no room for another"
+      # From 100 on they are the signed list's (docs/FORMATS.md).
+      [ "$host" -lt 100 ] || die "no room for another"
       wg set wg0 peer "$3" allowed-ips "$NET.$host/32"
       echo "$2 $3 $host" >>"$MACS"
     fi

@@ -32,6 +32,7 @@ pub fn new(file: &File, packages: &[Package], name: &str, from: impl Read) -> Re
     let mut bytes = Zeroizing::new(Vec::new());
     from.take(MOST + 1).read_to_end(&mut bytes)?;
     ensure!(bytes.len() as u64 <= MOST, "that is no credential");
+    ensure!(!bytes.is_empty(), "it was given nothing to offer");
     let offers = Offers::open(&file.data)?;
     let packages = Packages::open(packages, &offers.keys)?;
     let found = packages.passes.iter().find(|(pass, _)| pass.name == name);

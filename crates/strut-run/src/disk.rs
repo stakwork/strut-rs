@@ -29,7 +29,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use anyhow::{Context, Result, bail, ensure};
-use baklava::{Id, Recorded, Revoked, Use, Used};
+use baklava::{Id, Recorded, Revoked, Trust, Use, Used};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 use sr_core::{StateStore, StepError};
@@ -408,16 +408,23 @@ impl Disk {
         self.inner.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    /// Whether it last ran under this record, by its id.
-    pub fn is_of(&self, trust: &str) -> bool {
-        self.lock().seen.trust.as_deref() == Some(trust)
+    /// Whether there is nothing here of another organization's. A folder from
+    /// before it kept the record's id has only the name to go by.
+    pub fn is_of(&self, trust: &Trust) -> bool {
+        let seen = &self.lock().seen;
+        match (&seen.trust, &seen.revoked) {
+            (Some(id), _) => *id == trust.id().to_string(),
+            (None, Some(kept)) => kept.org == trust.org(),
+            (None, None) => true,
+        }
     }
 
+    /// Notes the record it runs under, by its id.
     pub fn keep_trust(&self, trust: &str) -> Result<()> {
-        if self.is_of(trust) {
+        let mut inner = self.lock();
+        if inner.seen.trust.as_deref() == Some(trust) {
             return Ok(());
         }
-        let mut inner = self.lock();
         let mut seen = inner.seen.clone();
         seen.trust = Some(trust.into());
         self.write("seen.json", &seen)?;

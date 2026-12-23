@@ -1,0 +1,68 @@
+# The runner and its door, on a person's own server. `./setup` starts it. The
+# one thing open to the world is the tunnel's UDP port, which answers only the
+# Macs that were let in.
+name: strut-run
+
+x-locked: &locked
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 128m
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+services:
+  door:
+    <<: *locked
+    image: strut-run-door:${TAG:?run ./setup}
+    cap_add: [NET_ADMIN, SETUID, SETGID, SETPCAP]
+    # Whoever is in the tunnel gets to this container and no further.
+    sysctls: { net.ipv4.ip_forward: 0 }
+    environment:
+      SERVER: ${SERVER:?run ./setup}
+      ENDPOINT: ${ENDPOINT:?run ./setup}
+      MAKE_TOKENS: "1"
+    volumes: ["door:/data", "tunnel:/tunnel", "tokens:/config", "runner:/runner:ro"]
+    ports: ["${ENDPOINT_PORT:?run ./setup}:51820/udp"]
+    healthcheck:
+      test: ["CMD-SHELL", "wg show wg0 >/dev/null && wget -qO /dev/null http://127.0.0.1:8080/ 2>&1 | grep -q 401"]
+      interval: 5s
+      start_period: 20s
+      start_interval: 1s
+    networks: [world, inside]
+
+  runner-init:
+    <<: &runner
+      <<: *locked
+      image: strut-run:${TAG:?run ./setup}
+      volumes:
+        - data:/data
+        - runner:/runner
+        - tokens:/config:ro
+        - ./config:/server:ro
+    command: [init, /server/runner.json]
+    network_mode: none
+    restart: "no"
+
+  # No port, and no key of the server's or of a person's. What it may do is in
+  # the pass a person approved.
+  runner:
+    <<: *runner
+    command: [run, /server/runner.json]
+    depends_on:
+      runner-init: { condition: service_completed_successfully }
+      door: { condition: service_healthy }
+    stop_grace_period: 110s
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    networks: [world, inside]
+
+networks:
+  world:
+  inside: { internal: true }
+
+volumes:
+  door:
+  tunnel:
+  tokens:
+  data:
+  runner:

@@ -1,0 +1,32 @@
+#!/bin/sh
+# Everything a server needs as one file, for both kinds of processor, so that it
+# compiles nothing. Run it in the repo that has the package:
+#
+#   strut-rs/server/pack <package's folder> [amd64 | arm64]
+#
+# The package has `server/node`, which finds what it manages (docs/PACKAGES.md).
+set -eu
+package=${1:-}
+case "$package" in '' | -*) sed -n '2,8s/^# \{0,1\}//p' "$0" >&2; exit 2 ;; esac
+name=strut-run-$(basename "$package")
+[ -x "$package/server/node" ] || { echo "$package/server/node is missing" >&2; exit 1; }
+here=$(cd "$(dirname "$0")" && pwd)
+[ -z "$(git status --porcelain)" ] || { echo "commit first: it is named after its commit" >&2; exit 1; }
+version=$(git rev-parse --short=12 HEAD)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+for arch in ${2:-amd64 arm64}; do
+  image() {
+    file=$1 tag=$2
+    shift 2
+    docker buildx build --platform "linux/$arch" --provenance=false -t "$tag:$version" -o "type=docker,dest=$tmp/$file-$arch.tar" "$@"
+  }
+  image door strut-run-door -f "$here/../crates/door/Dockerfile" "$here/.."
+  image runner strut-run -f "$here/../crates/strut-run/Dockerfile" --build-arg "RUNNER=$name" .
+done
+echo "$version" >"$tmp/version"
+cp "$here/compose.yaml" "$here/setup" "$package/server/node" "$tmp/"
+out=$name-$version.tar.gz
+(cd "$tmp" && COPYFILE_DISABLE=1 tar -czf - *) >"$out"
+echo "$PWD/$out"
+shasum -a 256 "$out"
