@@ -1,0 +1,185 @@
+#!/bin/sh
+# Puts the runner and its door on this server, and prints a code for Peel. Safe
+# to run again: it keeps the keys, and who may get in.
+#
+#   ./setup <the text from Peel>
+#
+# With NEW_PASS=1 before it, it asks for a new pass, e.g. if the last was
+# cancelled. The text holds nothing secret: whose approval counts here, and the
+# public key of one Mac. No key of a person's ever comes to this server.
+set -eu
+umask 077
+[ $# = 1 ] || { sed -n '2,10s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+cd "$(dirname "$0")"
+die() { printf '\n%s\n' "$1" >&2; exit 1; }
+quiet() { "$@" >setup.log 2>&1 || { tail -20 setup.log >&2; die "that didn't work: $2 $3"; }; }
+
+docker version >/dev/null 2>&1 || die "This needs Docker, and a user who may use it: https://docs.docker.com/engine/install/"
+docker compose version >/dev/null 2>&1 || die "This needs Docker Compose: https://docs.docker.com/compose/install/"
+case "$(docker version -f '{{.Server.Arch}}')" in
+  amd64 | arm64) arch=$(docker version -f '{{.Server.Arch}}') ;;
+  *) die "This server's processor isn't supported." ;;
+esac
+TAG=$(cat version)
+quiet docker load -i "door-$arch.tar"
+quiet docker load -i "runner-$arch.tar"
+runner() { docker run --rm --network none --read-only --cap-drop ALL "strut-run:$TAG" "$@"; }
+
+# One that is here already, from this folder or another, running or not.
+old=$(docker ps -aq --filter label=com.docker.compose.project=strut-run --filter label=com.docker.compose.service=runner \
+  --filter label=com.docker.compose.oneoff=False | head -1)
+if [ -n "$old" ]; then
+  at=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$old")
+  [ "$(cd "$at" 2>/dev/null && pwd -P)" = "$(pwd -P)" ] ||
+    die "It is on this server already, in $at. Paste the line as the user it belongs to, or first run there: docker compose down. Then give it the same name in Peel."
+fi
+passes=$(runner passes) || die "The program doesn't run on this server."
+line=$(runner read-line "$1") || die "Copy the whole line from Peel again."
+part() { printf '%s\n' "$line" | sed -n "$1p"; }
+server=$(part 1) endpoint=$(part 2) mac=$(part 3) key=$(part 4) org=$(part 5)
+# What is here keeps its name.
+if [ -f config/runner.json ]; then
+  server=$(sed -n 's/.*"server": *"\([a-z0-9-]*\)".*/\1/p' config/runner.json)
+  [ -n "$server" ] || die "config/runner.json names no server"
+fi
+cat <<TXT
+Setting up "$server", at $endpoint.
+  Only what "$org" approves can run here.
+  Lets in one Mac: $mac.
+TXT
+
+# The package's own: where what it manages is, and how the runner gets there.
+# Before anything is stopped or changed.
+# An install from before there was a line names no version, and without one no
+# command works in this folder.
+[ ! -f .env ] || grep -q '^TAG=' .env || echo "TAG=$TAG" >>.env
+rm -rf kept
+mkdir -p config kept
+for file in config/trust.json config/runner.json .env node.found compose.override.yaml; do
+  [ ! -f "$file" ] || cp -p "$file" "kept/$(basename "$file")"
+done
+./node find || die "Nothing was changed."
+
+# From here on, if a step fails or is cut short, what ran before runs again: with
+# its own settings, or with the new ones if it has been moved over by then.
+stopped='' moved='' marked=''
+again() {
+  code=$?
+  [ "$code" != 0 ] || return 0
+  # It is not to be cut short itself, nor to end where nobody reads it.
+  trap '' INT HUP TERM PIPE
+  set +e
+  if [ -f moving ] && { [ -n "$moved" ] || [ -z "$marked" ]; }; then
+    # Those from before are still let in, so nothing is reached until they aren't.
+    docker compose stop runner door >/dev/null 2>&1
+    echo "It is half moved over, and stopped. Paste the line once more to finish." >&2
+    return
+  fi
+  if [ -z "$moved" ]; then
+    rm -f moving compose.override.yaml config/trust.json
+    for file in config/trust.json config/runner.json .env node.found compose.override.yaml; do
+      [ ! -f "kept/$(basename "$file")" ] || cp -p "kept/$(basename "$file")" "$file"
+    done
+  fi
+  [ -n "$stopped" ] || return
+  # The door too: it may have been started with the new settings.
+  docker compose up -d --wait door runner >/dev/null 2>&1 || docker start "$old" >/dev/null 2>&1
+  up=$(docker compose ps -q --status running door runner 2>/dev/null | wc -l)
+  if [ "$up" -eq 2 ]; then
+    echo "What was here runs again. Paste the line once more when that is solved." >&2
+  else
+    echo "What was here does not run now: docker compose logs. Then paste the line once more." >&2
+  fi
+}
+trap again EXIT
+# Not every shell comes by there when it is ended from outside.
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 141' PIPE
+trap 'exit 143' TERM
+part 6 >config/trust.json.new
+# A runner that was here for someone else forgets them, and keeps its keys.
+if [ -n "$old" ] && [ "$(docker inspect -f '{{.State.Running}}' "$old")" = true ]; then
+  stopped=yes
+  quiet docker stop -t 110 "$old"
+fi
+# Noted first: cut short from here on, the next run finishes it. Also with no
+# record here, as its volumes may be from another folder, and someone else's.
+cmp -s config/trust.json.new config/trust.json 2>/dev/null || { [ -f moving ] || marked=yes; touch moving; }
+mv config/trust.json.new config/trust.json
+cat >config/runner.json <<TXT
+{
+  "server": "$server",
+  "trust_file": "/server/trust.json",
+  "data": "/data",
+  "public_file": "/runner/runner.json",
+  "macs_file": "/runner/macs",
+  "store": { "url": "http://door:8080", "token_file": "/config/runner-token", "allow_http": true }
+}
+TXT
+chmod 755 config
+chmod 644 config/*.json
+port=${endpoint##*:}
+printf 'TAG=%s\nSERVER=%s\nENDPOINT=%s\nENDPOINT_PORT=%s\n' "$TAG" "$server" "$endpoint" "$port" >.env
+
+quiet docker compose up -d --wait door
+quiet docker compose run --rm runner-init
+# Before it is, as nobody can tell how far it got if it is cut short.
+moved=yes
+said=$(docker compose run --rm --no-deps -T runner start-over /server/runner.json 2>setup.log) || { cat setup.log >&2; die "The runner's folder can't be read."; }
+case "$said" in
+  *"starts over"*)
+    touch moving
+    echo "  Whoever approved here before no longer can."
+    ;;
+esac
+if [ -f moving ]; then
+  quiet docker compose exec -T door mac reset
+  quiet docker compose restart door
+  quiet docker compose up -d --wait door
+  rm moving
+fi
+# It reads its settings once, at the start.
+quiet docker compose up -d --wait --force-recreate runner
+
+ids=$(docker compose exec -T door cat /runner/runner.json | tr -d '\n')
+printf '%s\n' "$passes" | while read -r package name limits; do
+  # The one it has, if that is for this very place.
+  if [ -z "${NEW_PASS:-}" ] && ./node binding "$name" </dev/null |
+    docker compose exec -T runner /strut-run offer-again /server/runner.json "$name" >/dev/null 2>&1; then continue; fi
+  id=$(printf '%s' "$ids" | sed -n "s/.*\"$package\": *\"\([^\"]*\)\".*/\1/p")
+  # Through a pipe, straight into the runner: it is never printed or written down.
+  ./node pass "$name" "$id" "$limits" </dev/null | docker compose exec -T runner /strut-run offer /server/runner.json "$name" ||
+    die "The runner got no pass it could take, so it can do nothing."
+done
+network=$(docker compose ps -q runner)
+if docker run --rm --network "container:$network" --entrypoint nc "strut-run-door:$TAG" -w 1 -z 169.254.169.254 80 2>/dev/null; then
+  cat <<TXT
+
+  Containers here can reach this machine's own cloud credentials. On EC2, require
+  IMDSv2 with a hop limit of 1 in the instance's metadata options.
+TXT
+fi
+
+# A Mac that is in already keeps its name there, and a new one gets a free one.
+known=$(docker compose exec -T door sh -c 'grep -F " $1 " /tunnel/macs | cut -d" " -f1' sh "$key" || true)
+if [ -n "$known" ]; then
+  mac=$known
+else
+  n=1 base=$mac
+  while docker compose exec -T door grep -q "^$mac " /tunnel/macs; do
+    n=$((n + 1))
+    mac=$(printf '%.36s' "$base")-$n
+  done
+fi
+code=$(docker compose exec -T door mac add "$mac" "$key" | grep '^srun1_') || die "The Mac can't be let in: docker compose logs door"
+rm -rf setup.log kept
+cat <<TXT
+
+Done. Two things are left:
+
+1. Open UDP port $port to everyone, where this server's firewall is.
+2. Paste this code in Peel:
+
+$code
+TXT

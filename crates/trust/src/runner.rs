@@ -1,4 +1,4 @@
-//! What the runner signs: `info`, reports and results. And its keys.
+//! What the runner signs: `info`, reports, results and offers. And its keys.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -24,6 +24,8 @@ pub enum RunnerKind {
     Info,
     Report,
     Result,
+    /// A credential it was given, for a person to approve.
+    Offer,
 }
 
 impl RunnerKind {
@@ -32,6 +34,7 @@ impl RunnerKind {
             RunnerKind::Info => "info",
             RunnerKind::Report => "report",
             RunnerKind::Result => "result",
+            RunnerKind::Offer => "offer",
         }
     }
 }
@@ -176,6 +179,7 @@ impl RunnerKeys {
         ids: &BTreeMap<String, String>,
         workflows: impl IntoIterator<Item = &'a Workflow>,
         revocations: u64,
+        macs: u64,
         at: Time,
     ) -> Value {
         let list: Vec<_> = workflows
@@ -187,7 +191,7 @@ impl RunnerKeys {
             .collect();
         json!({
             "sign_key": self.sign_key(), "seal_key": self.seal_key(), "ids": ids,
-            "workflows": list, "revocations": revocations, "at": crate::time::format(at),
+            "workflows": list, "revocations": revocations, "macs": macs, "at": crate::time::format(at),
         })
     }
 
@@ -235,6 +239,14 @@ pub fn open(kind: RunnerKind, server: &str, sign_key: &str, bytes: &[u8]) -> Res
 
 fn check_body(kind: RunnerKind, body: &Value) -> Result<()> {
     match kind {
+        RunnerKind::Offer => {
+            let f = Fields::new(body, "offer", &["secret", "limits", "trust", "at"])?;
+            // Its server is the one the whole object is for.
+            seal::SealedSecret::from_body("", f.object("secret")?)?;
+            f.get("limits")?;
+            f.shaped("trust", is_hash, "the id of a trust record")?;
+            f.time("at")?;
+        }
         RunnerKind::Info => {
             let known = [
                 "sign_key",
@@ -242,6 +254,7 @@ fn check_body(kind: RunnerKind, body: &Value) -> Result<()> {
                 "ids",
                 "workflows",
                 "revocations",
+                "macs",
                 "at",
             ];
             let f = Fields::new(body, "info", &known)?;
@@ -254,6 +267,10 @@ fn check_body(kind: RunnerKind, body: &Value) -> Result<()> {
             }
             if f.get("revocations")?.as_u64().is_none() {
                 return f.bad("revocations", "a whole number, 0 for none");
+            }
+            // An older runner has none.
+            if f.opt("macs").is_some_and(|v| v.as_u64().is_none()) {
+                return f.bad("macs", "a whole number, 0 for none");
             }
             f.time("at")?;
             for w in f.array("workflows")? {

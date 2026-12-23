@@ -13,7 +13,7 @@ mod yaml;
 
 pub use core_steps::{StateGet, StateSet, StateStore};
 pub use flow::Workflow;
-pub use package::{Opened, Package};
+pub use package::{Opened, Package, Pass};
 pub use run::{Engine, Event, Limits, RunError, RunLog, RunOptions};
 pub use schedule::Schedule;
 pub use step::{Grant, Secret, Secrets, Step, StepCtx, StepError, UnitLimits};

@@ -1,7 +1,7 @@
 {
   "objects": [
     {
-      "hash": "711387937f6d7a4e70e7e52c528b8a52b3da5dce4c4cf7ad57128bd90d63ac54",
+      "hash": "b912a340bdf2432d4147682eda2c9540552908ceec094d6f8d94c80c284e709a",
       "key": "servers/lsp/info.json",
       "kind": "info",
       "name": "info",
@@ -11,6 +11,7 @@
           "ids": {
             "cln": "02cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
           },
+          "macs": 1,
           "revocations": 1,
           "seal_key": "132c442be010fbd57e72603328aa76e71fccc1503aae219327d14d9c9993f472",
           "sign_key": "db995fe25169d141cab9bbba92baa01f9f2e1ece7df4cb2ac05190f37fcc1f9d",
@@ -31,10 +32,10 @@
         },
         "kind": "info",
         "server": "lsp",
-        "sig": "585d19496f8eab0803722906b7e498fa8da4b81da83bc7a0d16c125995584eb3d2fad63af973741f6b06e5806eff8a7252998691024aaddd76a622a35a3e5900",
+        "sig": "4cd5d35b195aa4568273e13f5649fed44e66676fc4f7a20e5ff4a3e4f112751cae89b23a0de9e06e4deef274821c2d8b091702f625b07a21f1c1b6e5e668850e",
         "v": 1
       },
-      "signing_text": "strut-run/v1/info\n{\"body\":{\"at\":\"2026-12-21T12:00:00Z\",\"ids\":{\"cln\":\"02cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\"},\"revocations\":1,\"seal_key\":\"132c442be010fbd57e72603328aa76e71fccc1503aae219327d14d9c9993f472\",\"sign_key\":\"db995fe25169d141cab9bbba92baa01f9f2e1ece7df4cb2ac05190f37fcc1f9d\",\"workflows\":[{\"hash\":\"889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a\",\"level\":\"fix\",\"name\":\"open-channel\",\"version\":2},{\"hash\":\"f58d676009147aea98b30a996dbf9563382ed5e939eb8b554902050d2be969c5\",\"level\":\"look\",\"name\":\"watch\",\"version\":1}]},\"server\":\"lsp\"}"
+      "signing_text": "strut-run/v1/info\n{\"body\":{\"at\":\"2026-12-21T12:00:00Z\",\"ids\":{\"cln\":\"02cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\"},\"macs\":1,\"revocations\":1,\"seal_key\":\"132c442be010fbd57e72603328aa76e71fccc1503aae219327d14d9c9993f472\",\"sign_key\":\"db995fe25169d141cab9bbba92baa01f9f2e1ece7df4cb2ac05190f37fcc1f9d\",\"workflows\":[{\"hash\":\"889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a\",\"level\":\"fix\",\"name\":\"open-channel\",\"version\":2},{\"hash\":\"f58d676009147aea98b30a996dbf9563382ed5e939eb8b554902050d2be969c5\",\"level\":\"look\",\"name\":\"watch\",\"version\":1}]},\"server\":\"lsp\"}"
     },
     {
       "hash": "ab455529b47565d051b1d1636d12c835e4796e74dc12a8627209e07d99f9d271",
@@ -136,6 +137,43 @@
         "v": 1
       },
       "signing_text": "strut-run/v1/result\n{\"body\":{\"at\":\"2026-12-21T12:00:00Z\",\"error\":{\"code\":\"bad_signature\",\"message\":\"a signature is not good\"},\"id\":\"b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1\",\"status\":\"refused\"},\"server\":\"lsp\"}"
+    },
+    {
+      "hash": "6a9caf2ac29f05abd0261cdbed465a0abf62c3694976083a4bdead05c8c15ff1",
+      "key": "servers/lsp/offers/channels.json",
+      "kind": "offer",
+      "name": "a secret the server made",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "limits": [
+            [
+              "method=open"
+            ],
+            [
+              "rate=10"
+            ]
+          ],
+          "secret": {
+            "binding": {
+              "address": "cln:9735",
+              "node_id": "03cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+            },
+            "name": "channels",
+            "sealed": "5frkx1s2fez3byCCyq07GG0BFYldWivqJAqayMd3-UjnhdAJ9zauUXXFhTgJ07yssZyuzf625ZaM7h9DIW1yhOdGvO6uaKo",
+            "steps": [
+              "cln/open"
+            ],
+            "version": 1
+          },
+          "trust": "df03df52cee8259d959cbe635d57858fce285d8656346c312db7134cf62627c8"
+        },
+        "kind": "offer",
+        "server": "lsp",
+        "sig": "5ec37b899905b4543ae29d0367b2cf8aa25fde8c2d8e72235761904f3081263d18873233e49a26d930f1cbd6b4ccd206b7345b84c0ee90be1710b843c71bc701",
+        "v": 1
+      },
+      "signing_text": "strut-run/v1/offer\n{\"body\":{\"at\":\"2026-12-21T12:00:00Z\",\"limits\":[[\"method=open\"],[\"rate=10\"]],\"secret\":{\"binding\":{\"address\":\"cln:9735\",\"node_id\":\"03cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\"},\"name\":\"channels\",\"sealed\":\"5frkx1s2fez3byCCyq07GG0BFYldWivqJAqayMd3-UjnhdAJ9zauUXXFhTgJ07yssZyuzf625ZaM7h9DIW1yhOdGvO6uaKo\",\"steps\":[\"cln/open\"],\"version\":1},\"trust\":\"df03df52cee8259d959cbe635d57858fce285d8656346c312db7134cf62627c8\"},\"server\":\"lsp\"}"
     }
   ],
   "refused": [
@@ -233,6 +271,7 @@
           "ids": {
             "cln": "02cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
           },
+          "macs": 1,
           "revocations": 1,
           "seal_key": "132c442be010fbd57e72603328aa76e71fccc1503aae219327d14d9c9993f472",
           "sign_key": "db995fe25169d141cab9bbba92baa01f9f2e1ece7df4cb2ac05190f37fcc1f9d",
@@ -253,7 +292,42 @@
         },
         "kind": "info",
         "server": "lsp",
-        "sig": "fe50d714e18b8172227c7b1597cc5509436203b864c5d6c6ce5f84555d6d1adcd1d989a65b6fc88ef085462aeac87d152e4696ddd412c7a89530493d8f925501",
+        "sig": "fe0807a07782eb23df4540dd7ac177f6e5309992b7e382d1ddce2daa086271b5ef7d78b88b27bbb1abc797ff9dc148c2fd243bb40a5189348edadbce8e3f0c0a",
+        "v": 1
+      }
+    },
+    {
+      "code": "bad_signature",
+      "kind": "offer",
+      "name": "a secret offered by another runner",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "limits": [
+            [
+              "method=open"
+            ],
+            [
+              "rate=10"
+            ]
+          ],
+          "secret": {
+            "binding": {
+              "address": "cln:9735",
+              "node_id": "03cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+            },
+            "name": "channels",
+            "sealed": "5frkx1s2fez3byCCyq07GG0BFYldWivqJAqayMd3-UjnhdAJ9zauUXXFhTgJ07yssZyuzf625ZaM7h9DIW1yhOdGvO6uaKo",
+            "steps": [
+              "cln/open"
+            ],
+            "version": 1
+          },
+          "trust": "df03df52cee8259d959cbe635d57858fce285d8656346c312db7134cf62627c8"
+        },
+        "kind": "offer",
+        "server": "lsp",
+        "sig": "4526b070d59c2e6bc286a3e923d1c31f44df4794848572c19914957434dcea09ded9a090782ca7e3d701a13f55be17c42c588def42299f7fa367d4e9f1d48c0c",
         "v": 1
       }
     },

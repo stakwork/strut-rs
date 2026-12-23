@@ -301,6 +301,75 @@
       "signing_text": "baklava/v1/action\n{\"at\":\"lsp\",\"body\":{\"binding\":{\"address\":\"cln:9735\",\"node_id\":\"03cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\"},\"name\":\"channels\",\"sealed\":\"5frkx1s2fez3byCCyq07GG0BFYldWivqJAqayMd3-UjnhdAJ9zauUXXFhTgJ07yssZyuzf625ZaM7h9DIW1yhOdGvO6uaKo\",\"steps\":[\"cln/open\"],\"version\":1},\"from\":1797854340,\"grant\":\"322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80\",\"id\":\"c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8\",\"type\":\"secret\",\"until\":1827489600,\"v\":1}"
     },
     {
+      "id": "62164a23cd8e9a174bd8530d3b1923fc92d552749722cf022fd4eaedb64b5190",
+      "key": "servers/lsp/macs.json",
+      "kind": "macs",
+      "message": {
+        "action": {
+          "at": "lsp",
+          "body": {
+            "macs": [
+              {
+                "host": 100,
+                "key": "QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUE=",
+                "name": "bobs-mac"
+              }
+            ],
+            "version": 1
+          },
+          "from": 1797854340,
+          "grant": "322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80",
+          "id": "c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0",
+          "sigs": [
+            {
+              "by": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+              "sig": "e0a059ebe433c9edd850bf051e5e2621b63b13451035c349038980b7aa10434708e180d32ab894a3a126b59d66ae4db2db7b4b11d264c929921aa2f9544f9f0e"
+            }
+          ],
+          "type": "macs",
+          "until": 1827489600,
+          "v": 1
+        },
+        "grant": {
+          "app": "strut-run",
+          "layers": [
+            {
+              "from": 1796040000,
+              "holder": {
+                "alg": "ed25519",
+                "key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+              },
+              "nonce": "01010101010101010101010101010101",
+              "pass": 2,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+                  "sig": "f68556a13adc34e7e0b5c1aa792a80c23833bd0470e47c034818967fc86a763f71c78c25a168526b4d6bcd5d9a1a17a3ffb3d3b1579e6497e929e1eaa437c10d"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look",
+                  "fix",
+                  "author"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Alice"
+              },
+              "until": 1827489600
+            }
+          ],
+          "org": "demo",
+          "v": 1
+        }
+      },
+      "name": "who may use the tunnel",
+      "signing_text": "baklava/v1/action\n{\"at\":\"lsp\",\"body\":{\"macs\":[{\"host\":100,\"key\":\"QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUE=\",\"name\":\"bobs-mac\"}],\"version\":1},\"from\":1797854340,\"grant\":\"322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80\",\"id\":\"c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0\",\"type\":\"macs\",\"until\":1827489600,\"v\":1}"
+    },
+    {
       "id": "ab60abb8947b718468e1fea9ae57c665f2493d83b8fedb1d4293c76d23edec73",
       "key": "servers/lsp/requests/a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.json",
       "kind": "request",

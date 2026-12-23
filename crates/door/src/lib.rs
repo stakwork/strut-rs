@@ -8,13 +8,14 @@
 use std::collections::HashMap;
 use std::fs;
 use std::io::{ErrorKind, Write};
+use std::net::{IpAddr, SocketAddr};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, SystemTime};
 
 use axum::body::Bytes;
-use axum::extract::{DefaultBodyLimit, Path as UrlPath, Query, Request, State};
+use axum::extract::{ConnectInfo, DefaultBodyLimit, Path as UrlPath, Query, Request, State};
 use axum::http::{HeaderMap, StatusCode, header};
 use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
@@ -35,6 +36,12 @@ enum Who {
     Person,
 }
 
+/// Came in as a Mac that a signed list let in: its address in the tunnel, which
+/// is its key's, is 100 or above. Everyone has the same token, so without this
+/// it could put an old list back over the one that takes it off.
+#[derive(Clone, Copy)]
+struct Guest(bool);
+
 impl Who {
     /// Whose a key is to write: one side's, or nobody's when it is none of what
     /// docs/FORMATS.md lists for this server. So there are only ever a few
@@ -44,8 +51,8 @@ impl Who {
         let file = |name: &str| name.len() <= 200 && name.ends_with(".json");
         match rest.split('/').collect::<Vec<_>>()[..] {
             ["", "info.json"] => Some(Self::Runner),
-            ["", "revoked.json"] => Some(Self::Person),
-            ["", "reports" | "results", name] if file(name) => Some(Self::Runner),
+            ["", "revoked.json" | "macs.json"] => Some(Self::Person),
+            ["", "reports" | "results" | "offers", name] if file(name) => Some(Self::Runner),
             [
                 "",
                 "workflows" | "secrets" | "revokes" | "proposals" | "declined" | "requests",
@@ -53,6 +60,12 @@ impl Who {
             ] if file(name) => Some(Self::Person),
             _ => None,
         }
+    }
+
+    /// Whether a guest may write it: what it asks for, and nothing that stands.
+    fn for_guests(key: &str) -> bool {
+        let folder = key.split('/').nth(2);
+        matches!(folder, Some("proposals" | "requests" | "declined"))
     }
 
     /// The disk is the node's too, and a full one stops it. A month of reports
@@ -74,6 +87,8 @@ struct Files {
     dir: PathBuf,
     /// The one server it is the store of.
     server: String,
+    /// The tunnel's first three numbers.
+    net: [u8; 3],
     runner: [u8; 32],
     person: [u8; 32],
     next: AtomicU64,
@@ -88,7 +103,13 @@ pub struct Door {
 }
 
 impl Door {
-    pub fn new(dir: &Path, server: &str, runner: &str, person: &str) -> std::io::Result<Self> {
+    pub fn new(
+        dir: &Path,
+        server: &str,
+        net: [u8; 3],
+        runner: &str,
+        person: &str,
+    ) -> std::io::Result<Self> {
         // What a crash left half-written.
         let unfinished = dir.join(UNFINISHED);
         if unfinished.exists() {
@@ -98,6 +119,7 @@ impl Door {
         let files = Files {
             dir: dir.into(),
             server: server.into(),
+            net,
             runner: Sha256::digest(runner).into(),
             person: Sha256::digest(person).into(),
             next: AtomicU64::new(0),
@@ -166,7 +188,14 @@ async fn check_token(
         Some(t) if t == files.person => Who::Person,
         _ => return StatusCode::UNAUTHORIZED.into_response(),
     };
+    let from = request.extensions().get::<ConnectInfo<SocketAddr>>();
+    // Whoever can't be told is one.
+    let guest = from.is_none_or(|ConnectInfo(at)| match at.ip().to_canonical() {
+        IpAddr::V4(ip) => ip.octets()[..3] == files.net && ip.octets()[3] >= 100,
+        IpAddr::V6(_) => false,
+    });
     request.extensions_mut().insert(who);
+    request.extensions_mut().insert(Guest(guest));
     next.run(request).await
 }
 
@@ -185,11 +214,13 @@ async fn read(State(files): State<Arc<Files>>, UrlPath(key): UrlPath<String>) ->
 async fn write(
     State(files): State<Arc<Files>>,
     Extension(who): Extension<Who>,
+    Extension(Guest(guest)): Extension<Guest>,
     UrlPath(key): UrlPath<String>,
     body: Bytes,
 ) -> Answer<StatusCode> {
     check_key(&key).map_err(|_| StatusCode::BAD_REQUEST)?;
-    if Who::writes(&files.server, &key) != Some(who) {
+    let may = Who::writes(&files.server, &key) == Some(who);
+    if !may || guest && !Who::for_guests(&key) {
         return Err(StatusCode::FORBIDDEN);
     }
     let path = files.dir.join(&key);
@@ -207,7 +238,8 @@ async fn write(
             .min(*room);
     }
     let after = *room - before.min(*room) + new;
-    if after > who.most() {
+    // Half is kept from guests, so that they can't leave the owner no room.
+    if after > who.most() / if guest { 2 } else { 1 } {
         return Err(StatusCode::INSUFFICIENT_STORAGE);
     }
     let done = (|| {
@@ -292,7 +324,7 @@ fn failed(e: std::io::Error) -> StatusCode {
 }
 
 /// How long an object is kept, by its folder. `None` is for good: `info`,
-/// workflows, secrets, revocations and whatever we don't know.
+/// offers, workflows, secrets, revocations and whatever we don't know.
 fn kept_for(key: &str) -> Option<Duration> {
     const DAY: Duration = Duration::from_secs(24 * 3600);
     match key.split('/').collect::<Vec<_>>()[..] {
@@ -369,15 +401,18 @@ pub mod testing {
         }
     }
 
+    pub const NET: [u8; 3] = [10, 77, 0];
+
     /// The door of the server `lsp`, which takes `token` as people's, and with
     /// `-runner` after it as the runner's.
     pub fn app(dir: &Path, token: &str) -> std::io::Result<Router> {
-        Ok(Door::new(dir, "lsp", &format!("{token}-runner"), token)?.app())
+        Ok(Door::new(dir, "lsp", NET, &format!("{token}-runner"), token)?.app())
     }
 
     pub async fn serve(app: Router) -> String {
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let url = format!("http://{}", listener.local_addr().unwrap());
+        let app = app.into_make_service_with_connect_info::<SocketAddr>();
         tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
         url
     }
@@ -385,7 +420,7 @@ pub mod testing {
 
 #[cfg(test)]
 mod tests {
-    use super::testing::{Dir, app, serve};
+    use super::testing::{Dir, NET, app, serve};
     use super::*;
     use sr_trust::{Code, Store};
 
@@ -454,7 +489,7 @@ mod tests {
     #[tokio::test]
     async fn a_full_runners_side_loses_its_oldest() {
         let dir = Dir::new("oldest");
-        let door = Door::new(&dir.0, "lsp", "r", "p").unwrap();
+        let door = Door::new(&dir.0, "lsp", NET, "r", "p").unwrap();
         let runner = Store::new(&serve(door.app()).await, "r", true).unwrap();
         let key = |n: usize| format!("servers/lsp/reports/{n:012}.json");
         for n in 0..4 {
@@ -483,7 +518,7 @@ mod tests {
     #[tokio::test]
     async fn a_full_side_leaves_the_other_its_room() {
         let dir = Dir::new("full");
-        let door = Door::new(&dir.0, "lsp", "r", "p").unwrap();
+        let door = Door::new(&dir.0, "lsp", NET, "r", "p").unwrap();
         let url = serve(door.app()).await;
         let person = Store::new(&url, "p", true).unwrap();
         let runner = Store::new(&url, "r", true).unwrap();
@@ -501,8 +536,51 @@ mod tests {
             .unwrap();
 
         // Started again, it counts what is there.
-        let again = Door::new(&dir.0, "lsp", "r", "p").unwrap();
+        let again = Door::new(&dir.0, "lsp", NET, "r", "p").unwrap();
         assert_eq!(*again.files.used.lock().unwrap(), [4096, 4096]);
+    }
+
+    /// A Mac on the signed list has the token everyone has.
+    #[tokio::test]
+    async fn a_guest_writes_nothing_that_stands() {
+        let dir = Dir::new("guest");
+        let door = Door::new(&dir.0, "lsp", NET, "r", "p").unwrap();
+        let from = |ip: &str| {
+            let at: SocketAddr = format!("{ip}:5000").parse().unwrap();
+            door.app().layer(Extension(ConnectInfo(at)))
+        };
+        let stands = ["macs", "revoked", "workflows/a", "secrets/a", "revokes/a"];
+        let asks = ["proposals/a", "requests/a", "declined/a"];
+        for (ip, guest) in [
+            ("10.77.0.100", true),
+            ("10.77.0.254", true),
+            ("[::ffff:10.77.0.100]", true),
+            ("10.77.0.2", false),
+            ("10.77.0.99", false),
+            ("10.78.0.100", false),
+        ] {
+            let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+            let url = format!("http://{}", listener.local_addr().unwrap());
+            let app = from(ip);
+            tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+            let store = Store::new(&url, "p", true).unwrap();
+            for name in stands {
+                let key = format!("servers/lsp/{name}.json");
+                let put = store.put(&key, b"1".to_vec()).await;
+                assert_eq!(put.is_ok(), !guest, "{ip} {name}");
+            }
+            for name in asks {
+                let key = format!("servers/lsp/{name}.json");
+                store.put(&key, b"1".to_vec()).await.unwrap();
+                assert_eq!(store.get(&key).await.unwrap().unwrap(), b"1");
+            }
+            // It leaves the owner room.
+            door.files.used.lock().unwrap()[1] = Who::Person.most() / 2;
+            let more = store.put("servers/lsp/requests/more.json", b"1".to_vec());
+            assert_eq!(more.await.is_ok(), !guest, "{ip}");
+            let _ = fs::remove_file(dir.0.join("servers/lsp/requests/more.json"));
+            door.files.used.lock().unwrap()[1] = 0;
+        }
     }
 
     #[tokio::test]
@@ -563,6 +641,8 @@ mod tests {
         let month = ["reports/a", "results/a"];
         let always = [
             "info.json",
+            "macs.json",
+            "offers/a",
             "revoked.json",
             "revokes/a",
             "secrets/a",

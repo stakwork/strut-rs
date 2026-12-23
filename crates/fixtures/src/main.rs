@@ -263,8 +263,8 @@ fn build(old: &Path) -> Result<BTreeMap<&'static str, Value>> {
     out.insert("json.json", json_file()?);
     out.insert("grants.json", grants_file(&g)?);
     out.insert("inputs.json", inputs_file());
-    out.insert("runner.json", runner_file(&runner)?);
     let secret = secret_body(&runner, old)?;
+    out.insert("runner.json", runner_file(&runner, &g, &secret)?);
     out.insert("secret.json", secret_file(&runner, &secret)?);
     out.insert("signed.json", signed_file(&g, &secret)?);
     out.insert("refused.json", refused_file(&g, &secret)?);
@@ -407,6 +407,11 @@ fn grants_file(g: &Grants) -> Result<Value> {
     Ok(Value::Array(out))
 }
 
+fn macs(host: u64) -> Value {
+    let key = "QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUE=";
+    json!({ "version": 1, "macs": [{ "name": "bobs-mac", "key": key, "host": host }] })
+}
+
 fn secret_body(runner: &RunnerKeys, old: &Path) -> Result<Value> {
     let binding = json!({ "node_id": format!("03{}", "cd".repeat(32)), "address": "cln:9735" });
     let mut body = json!({ "name": "channels", "version": 1, "steps": ["cln/open"],
@@ -481,6 +486,14 @@ fn signed_file(g: &Grants, secret: &Value) -> Result<Value> {
             Kind::Secret,
             "secrets/channels",
             secret.clone(),
+            &alice,
+            &k.alice,
+        ),
+        (
+            "who may use the tunnel",
+            Kind::Macs,
+            "macs",
+            macs(100),
             &alice,
             &k.alice,
         ),
@@ -1113,6 +1126,20 @@ fn refused_file(g: &Grants, secret: &Value) -> Result<Value> {
             kept,
             "wrong_name",
         ),
+        (
+            "Macs from a permission for some workflows",
+            Kind::Macs,
+            "macs",
+            publish(Kind::Macs, &macs(100), &only, &k.alice)?,
+            "workflow_not_allowed",
+        ),
+        (
+            "a Mac with an address that isn't the list's to give",
+            Kind::Macs,
+            "macs",
+            publish(Kind::Macs, &macs(2), &alice, &k.alice)?,
+            "malformed",
+        ),
     ] {
         add(name, kind.as_str(), at(place), v.to_string(), code);
     }
@@ -1242,7 +1269,7 @@ fn inputs_file() -> Value {
     })
 }
 
-fn runner_file(keys: &RunnerKeys) -> Result<Value> {
+fn runner_file(keys: &RunnerKeys, g: &Grants, secret: &Value) -> Result<Value> {
     let at = "2026-12-21T12:00:00Z";
     let hash_of = |w: Value| -> Result<Value> {
         Ok(
@@ -1251,7 +1278,7 @@ fn runner_file(keys: &RunnerKeys) -> Result<Value> {
         )
     };
     let info = json!({ "sign_key": keys.sign_key(), "seal_key": keys.seal_key(),
-        "ids": { "cln": format!("02{}", "cd".repeat(32)) }, "at": at, "revocations": 1,
+        "ids": { "cln": format!("02{}", "cd".repeat(32)) }, "at": at, "revocations": 1, "macs": 1,
         "workflows": [hash_of(open_channel(2))?, hash_of(watch())?] });
     let state = json!({ "seq": 1, "prev": "", "at": at, "type": "state",
         "data": { "node": { "alias": "lsp", "block_height": 120 }, "channels": [] } });
@@ -1263,6 +1290,8 @@ fn runner_file(keys: &RunnerKeys) -> Result<Value> {
         "output": { "channel_id": "ef".repeat(32), "txid": "ab".repeat(32) } });
     let refused = json!({ "id": nonce(0xb1).to_string(), "status": "refused", "at": at,
         "error": { "code": "bad_signature", "message": "a signature is not good" } });
+    let offer = json!({ "secret": secret, "limits": [["method=open"], ["rate=10"]],
+        "trust": g.trust()?.id().to_string(), "at": at });
     let place = |p: String| format!("servers/{SERVER}/{p}.json");
     let mut objects = Vec::new();
     for (name, kind, key, body) in [
@@ -1290,6 +1319,12 @@ fn runner_file(keys: &RunnerKeys) -> Result<Value> {
             RunnerKind::Result,
             place(format!("results/{}", nonce(0xb1))),
             &refused,
+        ),
+        (
+            "a secret the server made",
+            RunnerKind::Offer,
+            place("offers/channels".into()),
+            &offer,
         ),
     ] {
         let object = keys.sign(kind, SERVER, body)?;
@@ -1333,6 +1368,12 @@ fn runner_file(keys: &RunnerKeys) -> Result<Value> {
             "info from another runner",
             "info",
             other.sign(RunnerKind::Info, SERVER, &info)?,
+            "bad_signature",
+        ),
+        (
+            "a secret offered by another runner",
+            "offer",
+            other.sign(RunnerKind::Offer, SERVER, &offer)?,
             "bad_signature",
         ),
         ("another kind", "result", first, "wrong_kind"),

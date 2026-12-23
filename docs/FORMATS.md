@@ -33,9 +33,12 @@ out; it grants no authority. An object is at most 1 MiB.
 | `GET /o/<key>` | the bytes, or 404 |
 | `GET /l?prefix=<p>&after=<key>&limit=<n>` | `{ "keys": [...] }`, sorted |
 
-The door (`crates/door`) takes two tokens. The runner's writes `info`, `reports`
-and `results`, people's writes the rest, and both read everything: another `PUT`
-is 403, and so is a key that isn't in the table below for this server. The runner
+The door (`crates/door`) takes two tokens. The runner's writes `info`, `reports`,
+`results` and `offers`, people's writes the rest, and both read everything: another `PUT`
+is 403, and so is a key that isn't in the table below for this server. Everyone
+let in has the same token, so a Mac on the signed list, which the door knows by
+its address, writes only `proposals`, `requests` and `declined`, and those only in
+the first half of people's room. The runner
 has 2 GB, and past that its oldest reports and results go. People have 32 MB, and
 past that get 507.
 
@@ -44,6 +47,21 @@ The connection code a person pastes is `srun1_` and the base64url of
 the door, people's token, the server's name and the runner's `sign_key`. `tunnel`
 is what a Mac needs to get in: its own address there, the door's WireGuard key
 and where the door is (`host:port`). A reader that is in already leaves it out.
+A code may also have `approval`, the JSON text of `{ "trust": {}, "permission": {} }`:
+the organization's `trust.json` and a permission it signed for the reader's own
+key. The server never makes one: whoever holds the organization's keys puts it
+in. So a reader that set the server up itself, and has those keys, takes none.
+
+The line a person pastes on a server ends in the base64url, with no `=`, of
+`{ "v": 1, "server", "endpoint": "host:port", "trust": {}, "mac": { "name", "key" } }`:
+the name for the server, where a Mac reaches it, the organization's
+`trust.json`, and one Mac's name and WireGuard public key. Nothing in it is
+secret. The whole line, which Peel makes from the app's `server.json`
+(PACKAGES.md), is
+
+```
+mkdir -p ~/strut-run && cd ~/strut-run && curl -fsSLo server.tar.gz '<url>' && echo '<sha256>  server.tar.gz' | sha256sum -c - && tar -xzf server.tar.gz && ./setup <base64url>
+```
 
 A key matches `[a-z0-9._-]+(/[a-z0-9._-]+)*`, with no `.` or `..` segment, and
 is at most 300 bytes. `limit` is at most 1000. `after` may be left out.
@@ -53,6 +71,8 @@ is at most 300 bytes. `limit` is at most 1000. `after` may be left out.
 | `servers/<server>/info.json` | the runner's public keys and workflows | runner |
 | `servers/<server>/workflows/<name>.json` | `{ action, grant }`, type `workflow` | person |
 | `servers/<server>/secrets/<name>.json` | `{ action, grant }`, type `secret` | person |
+| `servers/<server>/macs.json` | `{ action, grant }`, type `macs`: who may use the tunnel | person |
+| `servers/<server>/offers/<name>.json` | a secret the server made, for a person to sign | runner |
 | `servers/<server>/revoked.json` | the organization's list of what it took back | organization |
 | `servers/<server>/revokes/<layer id>.json` | `{ revoke, grant }`: one layer taken back | whoever may |
 | `servers/<server>/proposals/<id>.json` | what is asked for, no authority | nobody |
@@ -90,6 +110,15 @@ start the runner again. From then on every permission the new `grants` did not
 sign is refused, the workflows and secrets in use among them. The runner's data
 folder belongs to one organization, and it won't start on that of another.
 
+`strut-run start-over`, which `setup` runs when it is given another organization,
+makes the folder that one's: it drops the workflows, secrets and list of Macs of
+the one before, and keeps the runner's own keys, its ids and which requests ran.
+Which versions and revocations it had seen it puts away by the id of the record,
+and has again if that one comes back. A changed record has another id, so it is
+another organization here, also under the same name: it starts with no versions
+seen, and only what was taken back stays so. Whoever changes a record therefore
+takes back the permissions that old lists of Macs were signed with.
+
 ## A permission
 
 A Baklava grant with `"app": "strut-run"`: a stack of layers, each signed by the
@@ -114,7 +143,7 @@ list, and one that is not in it, or not written like this, is refused
 | `who` | yes | a name for people to read, at most 80 bytes |
 | `servers` | yes | non-empty list of names. No wildcard |
 | `levels` | yes | non-empty subset of `look`, `fix`, `author` |
-| `workflows` | no | only these. Who has it can't sign a `secret`, which is about no one workflow |
+| `workflows` | no | only these. Who has it can't sign a `secret` or `macs`, which are about no one workflow |
 | `limits` | no | the most of each unit one run may use, e.g. `{ "sats": 50000 }`: at least one, each above 0. A unit is named like an input field. For each, the smallest in the stack counts |
 
 ## What people and agents sign
@@ -136,6 +165,7 @@ other (`unknown_type`).
 | `request` | the workflow's own | once | 10 minutes |
 | `workflow` | `author` | for as long as it stands | 365 days |
 | `secret` | `author` | for as long as it stands | 365 days |
+| `macs` | `author` | for as long as it stands | 365 days |
 
 The runner takes no Baklava token and no `carry` layer's secret: only actions.
 
@@ -239,6 +269,33 @@ A secret is usable only by the step types it names. What `binding` says is
 up to the package, and its steps use the secret only there. No step, log,
 error or report ever gets the value back.
 
+### `macs` (level `author`)
+
+`{ "version", "macs": [{ "name", "key", "host" }] }`
+
+Everyone who may use the tunnel but for those let in on the server by hand. It
+is the whole list: whoever is not in it is out within a minute of
+the runner reading it. `key` is a
+WireGuard public key, `host` 100 to 254, the last number of the Mac's address
+(`10.77.0.<host>`), and no two share a name, a key or a host. `version` works as
+a workflow's does. When the action or a layer under it ends or is revoked, the
+list counts as empty, also while the store can't be read. The door takes one it
+can't read for half a minute as empty; while the runner is stopped, the last one
+stays.
+
+The store can keep a new list from the runner, but not hide that it did: a person
+is told that a Mac is out only once `info.macs`, below, has reached the list's
+`version`. A new list's `version` is above both `info.macs` and the last one that
+was signed. Quicker, and whatever the store does, is `mac remove <name>` on the
+server.
+
+It opens the tunnel and nothing more. What that Mac may ask for is in the
+permission its own key holds.
+
+To let one in, a person needs its name and its public key, and gives it back a
+connection code with `tunnel.address` `10.77.0.<host>` and everything else as in
+their own.
+
 ### Taking a permission back
 
 Taking back a layer cuts off its holder and all they passed on: their requests,
@@ -279,20 +336,31 @@ With its own Ed25519 key, over
 `utf8("strut-run/v1/" + kind + "\n") ++ utf8(JCS({ "server", "body" }))`,
 as `{ "v": 1, "kind", "server", "body", "sig" }`.
 
-- `info`: `{ sign_key, seal_key, ids, workflows: [{ name, version, hash, level }], revocations, at }`.
+- `info`: `{ sign_key, seal_key, ids, workflows: [{ name, version, hash, level }], revocations, macs, at }`.
   The keys are 64 hex characters. `ids` is
   `{ "<package>": "<id>" }`: who the runner is to what a package manages, for
   each package that has such an id. `{}` if none does.
   `hash` is a workflow's `workflow_hash`. `revocations` is the highest `seq` of
   the organization's list that the runner has on its disk, 0 for none. The
   store can keep a list from the runner, but not hide that it did: once a list
-  is published, this number must reach its `seq` within two minutes.
+  is published, this number must reach its `seq` within two minutes. `macs` is the
+  same for the list of Macs: the highest `version` the runner has taken, 0 for
+  none. An older runner leaves it out.
 - `report`: `{ seq, prev, at, type, data }`. `seq` starts at 1. `prev` is the
   hex SHA-256 of the JCS of the whole signed report before, and `""` for the
   first, so a gap or an edit shows.
 - `result`: `{ id, workflow?, status, at, output?, error? }`. `status` is
   `running`, `done`, `failed`, `refused` or `unknown`. A refused request may
   not have a readable `workflow`.
+- `offer`: `{ secret, limits, trust, at }`. `secret` is the whole body of a
+  `secret` action, sealed on the server to the runner itself. `limits` is what
+  the credential in it may do, in the package's words: the runner read it off
+  the credential, and offers none whose limits are not exactly those the package
+  declares. `trust` is the id of the `trust.json` the runner obeys.
+  Whoever signs `secret` must check all of these: the runner's signature, by the
+  `sign_key` from the connection code; `trust`, against their own; `name`,
+  `steps` and `limits`, against the package's `passes` (PACKAGES.md). They sign
+  the body as it is, and never see the credential.
 
 | Report `type` | `data` |
 | --- | --- |

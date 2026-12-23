@@ -23,5 +23,43 @@ while read -r _ key host; do
 done </tunnel/macs
 ip link set wg0 up
 
+# Those a person let in with a signed list, which the runner checked. It is held
+# to its shape once more, and only ever adds addresses of its own range: it can't
+# touch who was let in by hand. Read as root, which has no more right to it than
+# anyone: the door's own program must not be able to get in between. A list that
+# can't be read for half a minute lets nobody in.
+touch /tunnel/out
+let_in() {
+  was=start bad=0
+  while :; do
+    if [ ! -e /runner/macs ]; then
+      now=
+    elif now=$(timeout 5 head -c 20000 /runner/macs); then
+      bad=0
+    else
+      bad=$((bad + 1))
+      [ "$bad" -ge 5 ] || { sleep 3; continue; }
+      now=
+    fi
+    if [ "$now" != "$was" ]; then
+      # Whoever was put out here, by `mac remove`, stays out.
+      good=$(echo "$now" | grep -Ex '[a-z0-9-]{1,40} [A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]= (1[0-9][0-9]|2[0-4][0-9]|25[0-4])' | grep -vFf /tunnel/out || true)
+      wg show wg0 allowed-ips | while read -r key ip _; do
+        host=${ip##*.}
+        host=${host%/32}
+        case "$host" in '' | *[!0-9]*) continue ;; esac
+        [ "$host" -lt 100 ] || echo "$good" | grep -Fq " $key $host" || wg set wg0 peer "$key" remove || true
+      done
+      echo "$good" | while read -r _ key host; do
+        [ -n "$key" ] && ! grep -Fq " $key " /tunnel/macs || continue
+        wg set wg0 peer "$key" allowed-ips "$NET.$host/32" || true
+      done
+      was=$now
+    fi
+    sleep 3
+  done
+}
+let_in &
+
 exec setpriv --reuid 65532 --regid 65532 --clear-groups --bounding-set=-all --inh-caps=-all --no-new-privs \
   strut-run-door /data 0.0.0.0:8080 "$SERVER" /config/runner-token /config/store-token

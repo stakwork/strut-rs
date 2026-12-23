@@ -14,11 +14,13 @@ use sr_core::{
 };
 use sr_trust::json::{is_hash, is_id, is_name};
 use sr_trust::store::MAX_LIST;
-use sr_trust::{Code, Heard, Level, Refusal, RunnerKind, SealedSecret, Standing, Workflow, time};
+use sr_trust::{
+    Code, Heard, Level, Macs, Refusal, RunnerKind, SealedSecret, Standing, Workflow, time,
+};
 
 use crate::config::Config;
 use crate::crash;
-use crate::disk::{Disk, Outcome, Place, Problem, Taking};
+use crate::disk::{self, Disk, Outcome, Place, Problem, Taking};
 use crate::log::{Log, RunEvents};
 use crate::packages::Packages;
 use crate::steps::{Alert, Report};
@@ -51,6 +53,9 @@ pub struct Runner {
 struct Live {
     workflows: BTreeMap<String, Loaded>,
     secrets: BTreeMap<String, Standing<SealedSecret>>,
+    macs: Option<Standing<Macs>>,
+    /// The offers the store has, by name.
+    offered: BTreeMap<String, Vec<u8>>,
     heard: Heard,
     schedule: Schedule,
     /// The bytes behind each object in use, so it is read only once.
@@ -104,6 +109,7 @@ impl Runner {
         // From the first start on, the folder is this organization's.
         let heard = disk.heard(config.reader.org())?;
         disk.keep_heard(&heard)?;
+        disk.keep_trust(&config.reader.trust_id())?;
         let mut steps: Vec<Arc<dyn Step>> = vec![
             Arc::new(StateGet(disk.clone())),
             Arc::new(StateSet(disk.clone())),
@@ -121,6 +127,8 @@ impl Runner {
             live: Mutex::new(Live {
                 workflows: BTreeMap::new(),
                 secrets: BTreeMap::new(),
+                macs: None,
+                offered: BTreeMap::new(),
                 heard,
                 schedule: Schedule::default(),
                 accepted: HashMap::new(),
@@ -144,6 +152,12 @@ impl Runner {
                 }
             }
         }
+        if let Some(bytes) = runner.disk.kept_macs()?
+            && let Err(e) = runner.consider_macs(bytes)
+        {
+            eprintln!("the list of Macs can't be used: {e}");
+        }
+        runner.let_in();
         Ok(runner)
     }
 
@@ -164,7 +178,13 @@ impl Runner {
         let keys = self.disk.keys();
         let live = self.live();
         let workflows = live.workflows.values().map(|l| -> &Workflow { &l.signed });
-        let body = keys.info(&self.ids, workflows, self.disk.heard_seq(), time::now());
+        let body = keys.info(
+            &self.ids,
+            workflows,
+            self.disk.heard_seq(),
+            self.disk.macs_version(),
+            time::now(),
+        );
         Ok(Some(keys.sign(
             RunnerKind::Info,
             self.config.reader.server(),
@@ -197,6 +217,9 @@ impl Runner {
         // Listed before the workflows are read: whoever signs a request has
         // seen its workflow in the store, so we will too.
         let ids: Vec<_> = self.names("requests", is_id).await?;
+        if self.has_new_offer()? {
+            self.disk.unsent.notify_one();
+        }
         let new: Vec<_> = ids.into_iter().filter(|id| !self.disk.knows(id)).collect();
         let due = !new.is_empty() || synced.is_none_or(|t| t.elapsed() > SYNC);
         let heard = match due {
@@ -294,7 +317,100 @@ impl Runner {
                 }
             }
         }
+        if self.config.macs_file.is_some() {
+            let read = match self.config.store.get(&self.key("macs")).await {
+                Ok(Some(bytes)) => self.consider_macs(bytes),
+                Ok(None) => Ok(()),
+                Err(e) if e.code == Code::TooLarge => {
+                    self.object_refused("macs", "", &(&e).into());
+                    Ok(())
+                }
+                Err(e) => Err(e.into()),
+            };
+            self.let_in();
+            read?;
+        }
         Ok(())
+    }
+
+    /// Takes a list of Macs into use, if everything about it is right.
+    fn consider_macs(&self, bytes: Vec<u8>) -> Result<()> {
+        let at = ("macs", String::new());
+        let mut live = self.live();
+        if live.accepted.get(&at) == Some(&bytes) {
+            return Ok(());
+        }
+        let read = self
+            .config
+            .reader
+            .macs(&bytes, time::unix(), &live.heard.revoked);
+        let taken = match read {
+            Ok(macs) => self
+                .disk
+                .check_macs(macs.version, &macs.hash)?
+                .map(|()| macs),
+            Err(e) => Err(e),
+        };
+        match taken {
+            Ok(macs) => {
+                // It counts already, also when the disk is full.
+                println!("using a list of {} Macs", macs.macs.len());
+                live.macs = Some(macs);
+                drop(live);
+                // Until it is written, it is looked at again.
+                self.disk.keep_macs(&bytes)?;
+                self.info_changed();
+                self.live().accepted.insert(at, bytes);
+            }
+            Err(e) => {
+                drop(live);
+                self.object_refused(at.0, "", &(&e).into());
+            }
+        }
+        Ok(())
+    }
+
+    /// Tells the door who may use the tunnel. Nobody, once whoever signed the
+    /// list may not any more.
+    fn let_in(&self) {
+        let Some(file) = &self.config.macs_file else {
+            return;
+        };
+        let live = self.live();
+        let good = live.macs.as_ref().filter(|macs| {
+            let reader = &self.config.reader;
+            let still = reader.check_again(macs, time::unix(), &live.heard.revoked);
+            still.is_ok()
+        });
+        let lines = good.map_or_else(String::new, |macs| macs.lines());
+        if let Err(e) = disk::write_public(file, &lines) {
+            eprintln!("the door can't be told of the Macs: {e}");
+        }
+    }
+
+    // ── Offers ─────────────────────────────────────────────────────────────
+
+    fn has_new_offer(&self) -> Result<bool> {
+        let offers = self.disk.offers()?;
+        let live = self.live();
+        Ok(offers.iter().any(|(n, o)| live.offered.get(n) != Some(o)))
+    }
+
+    /// The offers the store doesn't have.
+    pub fn unsent_offers(&self) -> Result<Vec<(String, Vec<u8>)>> {
+        let mut offers = self.disk.offers()?;
+        let live = self.live();
+        offers.retain(|(n, o)| live.offered.get(n) != Some(o));
+        Ok(offers)
+    }
+
+    pub fn sent_offer(&self, name: String, offer: Vec<u8>) {
+        self.live().offered.insert(name, offer);
+    }
+
+    /// The store may have lost them.
+    pub fn offers_again(&self) {
+        self.live().offered.clear();
     }
 
     /// The organization's list, then each permission taken back by itself.
@@ -626,7 +742,13 @@ impl Runner {
     /// store, so an outage there doesn't reach it.
     pub async fn schedule(self: Arc<Self>) {
         let mut pruned: Option<Instant> = None;
+        let mut told: Option<Instant> = None;
         while !self.stopping() {
+            // Here, where no store is needed: a list ends, whatever that does.
+            if told.is_none_or(|t| t.elapsed() > Duration::from_secs(5)) {
+                self.let_in();
+                told = Some(Instant::now());
+            }
             // Not in the `for` itself, which would hold the lock all through.
             let due = self.live().schedule.due(Instant::now());
             for name in due {
