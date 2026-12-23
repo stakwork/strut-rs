@@ -47,6 +47,10 @@ The connection code a person pastes is `srun1_` and the base64url of
 the door, people's token, the server's name and the runner's `sign_key`. `tunnel`
 is what a Mac needs to get in: its own address there, the door's WireGuard key
 and where the door is (`host:port`). A reader that is in already leaves it out.
+A code may also have `approval`, the JSON text of `{ "trust": {}, "permission": {} }`:
+the organization's `trust.json` and a permission it signed for the reader's own
+key. The server never makes one: whoever holds the organization's keys puts it
+in. So a reader that set the server up itself, and has those keys, takes none.
 
 The line a person pastes on a server ends in the base64url, with no `=`, of
 `{ "v": 1, "server", "endpoint": "host:port", "trust": {}, "mac": { "name", "key" } }`:

@@ -50,6 +50,9 @@ TXT
 
 # The package's own: where what it manages is, and how the runner gets there.
 # Before anything is stopped or changed.
+# An install from before there was a line names no version, and without one no
+# command works in this folder.
+[ ! -f .env ] || grep -q '^TAG=' .env || echo "TAG=$TAG" >>.env
 rm -rf kept
 mkdir -p config kept
 for file in config/trust.json config/runner.json .env node.found compose.override.yaml; do
@@ -77,8 +80,6 @@ again() {
     for file in config/trust.json config/runner.json .env node.found compose.override.yaml; do
       [ ! -f "kept/$(basename "$file")" ] || cp -p "kept/$(basename "$file")" "$file"
     done
-    # One from before there was a line names no version: its settings, this program.
-    [ ! -f .env ] || grep -q '^TAG=' .env || echo "TAG=$TAG" >>.env
   fi
   [ -n "$stopped" ] || return
   # The door too: it may have been started with the new settings.
