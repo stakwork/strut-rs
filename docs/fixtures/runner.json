@@ -1,0 +1,330 @@
+{
+  "objects": [
+    {
+      "hash": "711387937f6d7a4e70e7e52c528b8a52b3da5dce4c4cf7ad57128bd90d63ac54",
+      "key": "servers/lsp/info.json",
+      "kind": "info",
+      "name": "info",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "ids": {
+            "cln": "02cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+          },
+          "revocations": 1,
+          "seal_key": "132c442be010fbd57e72603328aa76e71fccc1503aae219327d14d9c9993f472",
+          "sign_key": "db995fe25169d141cab9bbba92baa01f9f2e1ece7df4cb2ac05190f37fcc1f9d",
+          "workflows": [
+            {
+              "hash": "889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a",
+              "level": "fix",
+              "name": "open-channel",
+              "version": 2
+            },
+            {
+              "hash": "f58d676009147aea98b30a996dbf9563382ed5e939eb8b554902050d2be969c5",
+              "level": "look",
+              "name": "watch",
+              "version": 1
+            }
+          ]
+        },
+        "kind": "info",
+        "server": "lsp",
+        "sig": "585d19496f8eab0803722906b7e498fa8da4b81da83bc7a0d16c125995584eb3d2fad63af973741f6b06e5806eff8a7252998691024aaddd76a622a35a3e5900",
+        "v": 1
+      },
+      "signing_text": "strut-run/v1/info\n{\"body\":{\"at\":\"2026-12-21T12:00:00Z\",\"ids\":{\"cln\":\"02cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\"},\"revocations\":1,\"seal_key\":\"132c442be010fbd57e72603328aa76e71fccc1503aae219327d14d9c9993f472\",\"sign_key\":\"db995fe25169d141cab9bbba92baa01f9f2e1ece7df4cb2ac05190f37fcc1f9d\",\"workflows\":[{\"hash\":\"889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a\",\"level\":\"fix\",\"name\":\"open-channel\",\"version\":2},{\"hash\":\"f58d676009147aea98b30a996dbf9563382ed5e939eb8b554902050d2be969c5\",\"level\":\"look\",\"name\":\"watch\",\"version\":1}]},\"server\":\"lsp\"}"
+    },
+    {
+      "hash": "ab455529b47565d051b1d1636d12c835e4796e74dc12a8627209e07d99f9d271",
+      "key": "servers/lsp/reports/000000000001.json",
+      "kind": "report",
+      "name": "the first report",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "data": {
+            "channels": [],
+            "node": {
+              "alias": "lsp",
+              "block_height": 120
+            }
+          },
+          "prev": "",
+          "seq": 1,
+          "type": "state"
+        },
+        "kind": "report",
+        "server": "lsp",
+        "sig": "2f2d28af3aa6fa8303dd3265ea502626dbf7b4fa7b7a30fc78646da3e27f2970085ed3accf7fa4b4c9df531e092d7f4435a5b12d3c99c71adb0bdf016304d301",
+        "v": 1
+      },
+      "signing_text": "strut-run/v1/report\n{\"body\":{\"at\":\"2026-12-21T12:00:00Z\",\"data\":{\"channels\":[],\"node\":{\"alias\":\"lsp\",\"block_height\":120}},\"prev\":\"\",\"seq\":1,\"type\":\"state\"},\"server\":\"lsp\"}"
+    },
+    {
+      "hash": "94147ec40e4a7a4bb21bd53b51fa6ab87258bb3132df3a15a60457ae3a039275",
+      "key": "servers/lsp/reports/000000000002.json",
+      "kind": "report",
+      "name": "an alert",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "data": {
+            "alerts": [
+              {
+                "detail": "Bob's node hasn't answered for 5 minutes",
+                "key": "peer-offline/02ab",
+                "severity": "low",
+                "title": "A peer is offline"
+              }
+            ],
+            "cleared": []
+          },
+          "prev": "ab455529b47565d051b1d1636d12c835e4796e74dc12a8627209e07d99f9d271",
+          "seq": 2,
+          "type": "alert"
+        },
+        "kind": "report",
+        "server": "lsp",
+        "sig": "598384d40b55f1b5def2ae9cb36a03bc7218c4d58b46c61c358e232908784aa1c04eb1712517123e2a045d1c5d7ff15a88a490924287c6814442a139935cd900",
+        "v": 1
+      },
+      "signing_text": "strut-run/v1/report\n{\"body\":{\"at\":\"2026-12-21T12:00:00Z\",\"data\":{\"alerts\":[{\"detail\":\"Bob's node hasn't answered for 5 minutes\",\"key\":\"peer-offline/02ab\",\"severity\":\"low\",\"title\":\"A peer is offline\"}],\"cleared\":[]},\"prev\":\"ab455529b47565d051b1d1636d12c835e4796e74dc12a8627209e07d99f9d271\",\"seq\":2,\"type\":\"alert\"},\"server\":\"lsp\"}"
+    },
+    {
+      "hash": "8df9499d137564f84469e670c301bbee8fcd14642cafa60a70e68415502b4ce9",
+      "key": "servers/lsp/results/a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.json",
+      "kind": "result",
+      "name": "a result",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "output": {
+            "channel_id": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+            "txid": "abababababababababababababababababababababababababababababababab"
+          },
+          "status": "done",
+          "workflow": "open-channel"
+        },
+        "kind": "result",
+        "server": "lsp",
+        "sig": "73fd43ecadc597f6e588769d949ca6f75e98fef6e8e87082114dd73425b586e042c0458dfd344961bb0f839900d73ba50f080b463b5ab88c88adf6c1fa9ce404",
+        "v": 1
+      },
+      "signing_text": "strut-run/v1/result\n{\"body\":{\"at\":\"2026-12-21T12:00:00Z\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"output\":{\"channel_id\":\"efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef\",\"txid\":\"abababababababababababababababababababababababababababababababab\"},\"status\":\"done\",\"workflow\":\"open-channel\"},\"server\":\"lsp\"}"
+    },
+    {
+      "hash": "35dac84f9eb3d72d74e99d62a4f09de2705c6ea5fdd20e2744787f9926e13b1a",
+      "key": "servers/lsp/results/b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.json",
+      "kind": "result",
+      "name": "a refused request",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "error": {
+            "code": "bad_signature",
+            "message": "a signature is not good"
+          },
+          "id": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+          "status": "refused"
+        },
+        "kind": "result",
+        "server": "lsp",
+        "sig": "2192cf7308c5af46cd4585e6c5f714a7377493aca01b8e7117be270581a4c3edae1c70732533de32b82a77c41ce7d6a1843d647a05f2daa5e920e390a590f302",
+        "v": 1
+      },
+      "signing_text": "strut-run/v1/result\n{\"body\":{\"at\":\"2026-12-21T12:00:00Z\",\"error\":{\"code\":\"bad_signature\",\"message\":\"a signature is not good\"},\"id\":\"b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1\",\"status\":\"refused\"},\"server\":\"lsp\"}"
+    }
+  ],
+  "refused": [
+    {
+      "code": "bad_signature",
+      "kind": "result",
+      "name": "a changed body",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "output": {
+            "channel_id": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+            "txid": "abababababababababababababababababababababababababababababababab"
+          },
+          "status": "failed",
+          "workflow": "open-channel"
+        },
+        "kind": "result",
+        "server": "lsp",
+        "sig": "73fd43ecadc597f6e588769d949ca6f75e98fef6e8e87082114dd73425b586e042c0458dfd344961bb0f839900d73ba50f080b463b5ab88c88adf6c1fa9ce404",
+        "v": 1
+      }
+    },
+    {
+      "code": "wrong_server",
+      "kind": "result",
+      "name": "another server's",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "output": {
+            "channel_id": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+            "txid": "abababababababababababababababababababababababababababababababab"
+          },
+          "status": "done",
+          "workflow": "open-channel"
+        },
+        "kind": "result",
+        "server": "other",
+        "sig": "58057b2a74f41b544d177f368defad021389d4b7f6b8bd6f1a9cf302eead577e0bcd06007a52ed8b7420080ac1deeef1ef75d29f1fd92ad865293444da56cf0f",
+        "v": 1
+      }
+    },
+    {
+      "code": "bad_signature",
+      "kind": "result",
+      "name": "another server's, renamed",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "output": {
+            "channel_id": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+            "txid": "abababababababababababababababababababababababababababababababab"
+          },
+          "status": "done",
+          "workflow": "open-channel"
+        },
+        "kind": "result",
+        "server": "lsp",
+        "sig": "58057b2a74f41b544d177f368defad021389d4b7f6b8bd6f1a9cf302eead577e0bcd06007a52ed8b7420080ac1deeef1ef75d29f1fd92ad865293444da56cf0f",
+        "v": 1
+      }
+    },
+    {
+      "code": "bad_signature",
+      "kind": "result",
+      "name": "another runner's",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "output": {
+            "channel_id": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+            "txid": "abababababababababababababababababababababababababababababababab"
+          },
+          "status": "done",
+          "workflow": "open-channel"
+        },
+        "kind": "result",
+        "server": "lsp",
+        "sig": "61f33c3a43a2945078c87a9f8ebf7793558e52001ce074bfd014f766e200985d5592566bd8eb455444d1db206341fa19e1802fdad70026e56069839c2fa6f30f",
+        "v": 1
+      }
+    },
+    {
+      "code": "bad_signature",
+      "kind": "info",
+      "name": "info from another runner",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "ids": {
+            "cln": "02cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+          },
+          "revocations": 1,
+          "seal_key": "132c442be010fbd57e72603328aa76e71fccc1503aae219327d14d9c9993f472",
+          "sign_key": "db995fe25169d141cab9bbba92baa01f9f2e1ece7df4cb2ac05190f37fcc1f9d",
+          "workflows": [
+            {
+              "hash": "889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a",
+              "level": "fix",
+              "name": "open-channel",
+              "version": 2
+            },
+            {
+              "hash": "f58d676009147aea98b30a996dbf9563382ed5e939eb8b554902050d2be969c5",
+              "level": "look",
+              "name": "watch",
+              "version": 1
+            }
+          ]
+        },
+        "kind": "info",
+        "server": "lsp",
+        "sig": "fe50d714e18b8172227c7b1597cc5509436203b864c5d6c6ce5f84555d6d1adcd1d989a65b6fc88ef085462aeac87d152e4696ddd412c7a89530493d8f925501",
+        "v": 1
+      }
+    },
+    {
+      "code": "wrong_kind",
+      "kind": "result",
+      "name": "another kind",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "data": {
+            "channels": [],
+            "node": {
+              "alias": "lsp",
+              "block_height": 120
+            }
+          },
+          "prev": "",
+          "seq": 1,
+          "type": "state"
+        },
+        "kind": "report",
+        "server": "lsp",
+        "sig": "2f2d28af3aa6fa8303dd3265ea502626dbf7b4fa7b7a30fc78646da3e27f2970085ed3accf7fa4b4c9df531e092d7f4435a5b12d3c99c71adb0bdf016304d301",
+        "v": 1
+      }
+    },
+    {
+      "code": "bad_signature",
+      "kind": "report",
+      "name": "another kind, renamed",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "output": {
+            "channel_id": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+            "txid": "abababababababababababababababababababababababababababababababab"
+          },
+          "status": "done",
+          "workflow": "open-channel"
+        },
+        "kind": "report",
+        "server": "lsp",
+        "sig": "73fd43ecadc597f6e588769d949ca6f75e98fef6e8e87082114dd73425b586e042c0458dfd344961bb0f839900d73ba50f080b463b5ab88c88adf6c1fa9ce404",
+        "v": 1
+      }
+    },
+    {
+      "code": "unknown_field",
+      "kind": "result",
+      "name": "a field too many",
+      "object": {
+        "body": {
+          "at": "2026-12-21T12:00:00Z",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "output": {
+            "channel_id": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+            "txid": "abababababababababababababababababababababababababababababababab"
+          },
+          "status": "done",
+          "workflow": "open-channel"
+        },
+        "kind": "result",
+        "note": "hi",
+        "server": "lsp",
+        "sig": "73fd43ecadc597f6e588769d949ca6f75e98fef6e8e87082114dd73425b586e042c0458dfd344961bb0f839900d73ba50f080b463b5ab88c88adf6c1fa9ce404",
+        "v": 1
+      }
+    }
+  ],
+  "server": "lsp",
+  "sign_key": "db995fe25169d141cab9bbba92baa01f9f2e1ece7df4cb2ac05190f37fcc1f9d"
+}

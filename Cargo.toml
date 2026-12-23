@@ -1,0 +1,53 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "vendor/baklava/rust"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+baklava = { path = "vendor/baklava/rust" }
+sr-core = { path = "crates/core" }
+sr-trust = { path = "crates/trust" }
+strut-run = { path = "crates/strut-run" }
+strut-run-door = { path = "crates/door" }
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["form", "http1", "json", "query", "tokio"] }
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = { version = "0.23", default-features = false, features = ["std"] }
+ed25519-dalek = { version = "3", default-features = false, features = ["fast", "zeroize"] }
+getrandom = "0.4"
+hex = "0.4"
+hmac = "0.13"
+hpke = { version = "0.15", default-features = false, features = ["getrandom", "alloc", "x25519", "chacha"] }
+proptest = { version = "1", default-features = false, features = ["std"] }
+regex = { version = "1", default-features = false, features = ["std", "unicode-bool", "unicode-gencat"] }
+sha2 = "0.11"
+time = { version = "0.3", features = ["parsing"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+zeroize = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "net", "io-util", "sync", "signal"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+overflow-checks = true
+lto = true
+
+# Curve arithmetic without optimization makes the tests crawl.
+[profile.dev.package]
+curve25519-dalek.opt-level = 3
+k256.opt-level = 3
+p256.opt-level = 3
+primeorder.opt-level = 3
+primefield.opt-level = 3
+crypto-bigint.opt-level = 3
+elliptic-curve.opt-level = 3
+sha2.opt-level = 3

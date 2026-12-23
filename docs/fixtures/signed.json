@@ -1,0 +1,793 @@
+{
+  "proposals": [
+    {
+      "from": 1797854340,
+      "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "input": {
+        "feerate": "normal",
+        "id": "02abababababababababababababababababababababababababababababababab",
+        "private": false,
+        "sats": 100000
+      },
+      "until": 1797854940,
+      "workflow": "open-channel",
+      "workflow_hash": "889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a"
+    },
+    {
+      "from": 1797854340,
+      "id": "a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "input": {},
+      "until": 1797854940,
+      "workflow": "watch",
+      "workflow_hash": "f58d676009147aea98b30a996dbf9563382ed5e939eb8b554902050d2be969c5"
+    },
+    {
+      "from": 1797854340,
+      "id": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+      "input": {
+        "feerate": "normal",
+        "id": "02abababababababababababababababababababababababababababababababab",
+        "private": false,
+        "sats": 100000
+      },
+      "until": 1797854940,
+      "workflow": "open-channel",
+      "workflow_hash": "889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a"
+    },
+    {
+      "from": 1797854340,
+      "id": "a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4",
+      "input": {
+        "feerate": "normal",
+        "id": "02abababababababababababababababababababababababababababababababab",
+        "private": false,
+        "sats": 100000
+      },
+      "until": 1797854940,
+      "workflow": "open-channel",
+      "workflow_hash": "889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a"
+    }
+  ],
+  "signed": [
+    {
+      "id": "533ed222f365aaf6ca50c1453b6f708aedf11017741d5b0e8d3b1b249fe9d8b6",
+      "key": "servers/lsp/workflows/watch.json",
+      "kind": "workflow",
+      "message": {
+        "action": {
+          "at": "lsp",
+          "body": {
+            "manifest": {
+              "every": 60,
+              "input": {},
+              "level": "look",
+              "secrets": [
+                "read"
+              ],
+              "steps": [
+                "cln/state",
+                "report"
+              ],
+              "title": "Check the node"
+            },
+            "name": "watch",
+            "version": 1,
+            "yaml": "name: watch\nsteps:\n  - id: state\n    type: cln/state\n    config:\n      rune: read\n"
+          },
+          "from": 1797854340,
+          "grant": "322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80",
+          "id": "c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5",
+          "sigs": [
+            {
+              "by": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+              "sig": "b2934aa7d142066f2528dffd3610ddc0e606006af76f21611732dae50044b94031d180439aa1de7e32f7ffeee71c335036bb00f115b9d4a45a5c7a2f78453403"
+            }
+          ],
+          "type": "workflow",
+          "until": 1827489600,
+          "v": 1
+        },
+        "grant": {
+          "app": "strut-run",
+          "layers": [
+            {
+              "from": 1796040000,
+              "holder": {
+                "alg": "ed25519",
+                "key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+              },
+              "nonce": "01010101010101010101010101010101",
+              "pass": 2,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+                  "sig": "f68556a13adc34e7e0b5c1aa792a80c23833bd0470e47c034818967fc86a763f71c78c25a168526b4d6bcd5d9a1a17a3ffb3d3b1579e6497e929e1eaa437c10d"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look",
+                  "fix",
+                  "author"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Alice"
+              },
+              "until": 1827489600
+            }
+          ],
+          "org": "demo",
+          "v": 1
+        }
+      },
+      "name": "a look workflow",
+      "signing_text": "baklava/v1/action\n{\"at\":\"lsp\",\"body\":{\"manifest\":{\"every\":60,\"input\":{},\"level\":\"look\",\"secrets\":[\"read\"],\"steps\":[\"cln/state\",\"report\"],\"title\":\"Check the node\"},\"name\":\"watch\",\"version\":1,\"yaml\":\"name: watch\\nsteps:\\n  - id: state\\n    type: cln/state\\n    config:\\n      rune: read\\n\"},\"from\":1797854340,\"grant\":\"322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80\",\"id\":\"c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5\",\"type\":\"workflow\",\"until\":1827489600,\"v\":1}"
+    },
+    {
+      "id": "5a869f9cf6726d31ecebeb9d2400ed72de3c5ce49ea66f84c05d5886b041afb6",
+      "key": "servers/lsp/workflows/open-channel.json",
+      "kind": "workflow",
+      "message": {
+        "action": {
+          "at": "lsp",
+          "body": {
+            "manifest": {
+              "does": {
+                "cln/open": "Opens a channel"
+              },
+              "input": {
+                "feerate": {
+                  "enum": [
+                    "slow",
+                    "normal",
+                    "urgent"
+                  ],
+                  "label": "Fee rate",
+                  "type": "string"
+                },
+                "id": {
+                  "label": "Node",
+                  "pattern": "0[23][0-9a-f]{64}",
+                  "type": "string"
+                },
+                "private": {
+                  "label": "Private",
+                  "type": "bool"
+                },
+                "sats": {
+                  "label": "Size in sats",
+                  "max": 1000000,
+                  "min": 20000,
+                  "type": "int"
+                }
+              },
+              "level": "fix",
+              "secrets": [
+                "channels"
+              ],
+              "steps": [
+                "cln/open"
+              ],
+              "title": "Open a {sats} sat channel to {id}"
+            },
+            "name": "open-channel",
+            "version": 2,
+            "yaml": "name: open-channel\nsteps:\n  - id: open\n    type: cln/open\n    config:\n      rune: channels\n      id: \"{{ input.id }}\"\n      sats: \"{{ input.sats }}\"\n      feerate: \"{{ input.feerate }}\"\n"
+          },
+          "from": 1797854340,
+          "grant": "8b9ebf7bf9851bba385a9b4b8f2763adac01af60368a7a8e01651bfe43f88365",
+          "id": "cccccccccccccccccccccccccccccccc",
+          "sigs": [
+            {
+              "by": "204040e364c10f2bec9c1fe500a1cd4c247c89d650a01ed7e82caba867877c21",
+              "sig": "82f577885f1796791195a5c532f5ae8f900bce2405c2146cb22a04f9e3e457c627b838e52f06ab6e3a8f9cb7e5740b549464e9680742712ad536769d3606f40f"
+            }
+          ],
+          "type": "workflow",
+          "until": 1827489600,
+          "v": 1
+        },
+        "grant": {
+          "app": "strut-run",
+          "layers": [
+            {
+              "from": 1796040000,
+              "holder": {
+                "alg": "ed25519",
+                "key": "204040e364c10f2bec9c1fe500a1cd4c247c89d650a01ed7e82caba867877c21"
+              },
+              "nonce": "02020202020202020202020202020202",
+              "pass": 1,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                  "sig": "4d607c5f42735df61fbfc57d8d8276ce17e57188d4b335de96cbd525031103550b424dca3b6b2f9d2d1f814ebc127c10a7c506a61a7804e364ddbb8784509a08"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look",
+                  "fix",
+                  "author"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Bob"
+              },
+              "until": 1827489600
+            }
+          ],
+          "org": "demo",
+          "v": 1
+        }
+      },
+      "name": "a fix workflow",
+      "signing_text": "baklava/v1/action\n{\"at\":\"lsp\",\"body\":{\"manifest\":{\"does\":{\"cln/open\":\"Opens a channel\"},\"input\":{\"feerate\":{\"enum\":[\"slow\",\"normal\",\"urgent\"],\"label\":\"Fee rate\",\"type\":\"string\"},\"id\":{\"label\":\"Node\",\"pattern\":\"0[23][0-9a-f]{64}\",\"type\":\"string\"},\"private\":{\"label\":\"Private\",\"type\":\"bool\"},\"sats\":{\"label\":\"Size in sats\",\"max\":1000000,\"min\":20000,\"type\":\"int\"}},\"level\":\"fix\",\"secrets\":[\"channels\"],\"steps\":[\"cln/open\"],\"title\":\"Open a {sats} sat channel to {id}\"},\"name\":\"open-channel\",\"version\":2,\"yaml\":\"name: open-channel\\nsteps:\\n  - id: open\\n    type: cln/open\\n    config:\\n      rune: channels\\n      id: \\\"{{ input.id }}\\\"\\n      sats: \\\"{{ input.sats }}\\\"\\n      feerate: \\\"{{ input.feerate }}\\\"\\n\"},\"from\":1797854340,\"grant\":\"8b9ebf7bf9851bba385a9b4b8f2763adac01af60368a7a8e01651bfe43f88365\",\"id\":\"cccccccccccccccccccccccccccccccc\",\"type\":\"workflow\",\"until\":1827489600,\"v\":1}"
+    },
+    {
+      "id": "b07f64c3370697829a520aeac038751b7a2ef3dfe01bd36dca09348dcacc0839",
+      "key": "servers/lsp/secrets/channels.json",
+      "kind": "secret",
+      "message": {
+        "action": {
+          "at": "lsp",
+          "body": {
+            "binding": {
+              "address": "cln:9735",
+              "node_id": "03cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+            },
+            "name": "channels",
+            "sealed": "5frkx1s2fez3byCCyq07GG0BFYldWivqJAqayMd3-UjnhdAJ9zauUXXFhTgJ07yssZyuzf625ZaM7h9DIW1yhOdGvO6uaKo",
+            "steps": [
+              "cln/open"
+            ],
+            "version": 1
+          },
+          "from": 1797854340,
+          "grant": "322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80",
+          "id": "c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8",
+          "sigs": [
+            {
+              "by": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+              "sig": "a441f79a36e1dc0c5af394d2902cd5708cb7754ffd69b73226dc528934e34b6b99f165032b5323a2f10ec0793d6a2058aa4e344fc5580b61d2da9dfa427b5c0e"
+            }
+          ],
+          "type": "secret",
+          "until": 1827489600,
+          "v": 1
+        },
+        "grant": {
+          "app": "strut-run",
+          "layers": [
+            {
+              "from": 1796040000,
+              "holder": {
+                "alg": "ed25519",
+                "key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+              },
+              "nonce": "01010101010101010101010101010101",
+              "pass": 2,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+                  "sig": "f68556a13adc34e7e0b5c1aa792a80c23833bd0470e47c034818967fc86a763f71c78c25a168526b4d6bcd5d9a1a17a3ffb3d3b1579e6497e929e1eaa437c10d"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look",
+                  "fix",
+                  "author"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Alice"
+              },
+              "until": 1827489600
+            }
+          ],
+          "org": "demo",
+          "v": 1
+        }
+      },
+      "name": "a secret",
+      "signing_text": "baklava/v1/action\n{\"at\":\"lsp\",\"body\":{\"binding\":{\"address\":\"cln:9735\",\"node_id\":\"03cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\"},\"name\":\"channels\",\"sealed\":\"5frkx1s2fez3byCCyq07GG0BFYldWivqJAqayMd3-UjnhdAJ9zauUXXFhTgJ07yssZyuzf625ZaM7h9DIW1yhOdGvO6uaKo\",\"steps\":[\"cln/open\"],\"version\":1},\"from\":1797854340,\"grant\":\"322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80\",\"id\":\"c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8\",\"type\":\"secret\",\"until\":1827489600,\"v\":1}"
+    },
+    {
+      "id": "ab60abb8947b718468e1fea9ae57c665f2493d83b8fedb1d4293c76d23edec73",
+      "key": "servers/lsp/requests/a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.json",
+      "kind": "request",
+      "message": {
+        "action": {
+          "at": "lsp",
+          "body": {
+            "input": {
+              "feerate": "normal",
+              "id": "02abababababababababababababababababababababababababababababababab",
+              "private": false,
+              "sats": 100000
+            },
+            "workflow": "open-channel",
+            "workflow_hash": "889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a"
+          },
+          "from": 1797854340,
+          "grant": "322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "sigs": [
+            {
+              "by": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+              "sig": "1d0335f6161a592bf6ab69e8dae23f1ca80856bf71ed127e73a36f9cbb675f7323fabd51a0e62a27efc1ce37e2d68f346fe073d03fefb4975b743a8612d25107"
+            }
+          ],
+          "type": "request",
+          "until": 1797854940,
+          "v": 1
+        },
+        "grant": {
+          "app": "strut-run",
+          "layers": [
+            {
+              "from": 1796040000,
+              "holder": {
+                "alg": "ed25519",
+                "key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+              },
+              "nonce": "01010101010101010101010101010101",
+              "pass": 2,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+                  "sig": "f68556a13adc34e7e0b5c1aa792a80c23833bd0470e47c034818967fc86a763f71c78c25a168526b4d6bcd5d9a1a17a3ffb3d3b1579e6497e929e1eaa437c10d"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look",
+                  "fix",
+                  "author"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Alice"
+              },
+              "until": 1827489600
+            }
+          ],
+          "org": "demo",
+          "v": 1
+        }
+      },
+      "name": "a person asks for a fix",
+      "signing_text": "baklava/v1/action\n{\"at\":\"lsp\",\"body\":{\"input\":{\"feerate\":\"normal\",\"id\":\"02abababababababababababababababababababababababababababababababab\",\"private\":false,\"sats\":100000},\"workflow\":\"open-channel\",\"workflow_hash\":\"889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a\"},\"from\":1797854340,\"grant\":\"322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"request\",\"until\":1797854940,\"v\":1}"
+    },
+    {
+      "id": "0ffdd44eb8ef6d297bda95b053737ba01084298d51567ff273e749531eb9939f",
+      "key": "servers/lsp/requests/a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.json",
+      "kind": "request",
+      "message": {
+        "action": {
+          "at": "lsp",
+          "body": {
+            "input": {},
+            "workflow": "watch",
+            "workflow_hash": "f58d676009147aea98b30a996dbf9563382ed5e939eb8b554902050d2be969c5"
+          },
+          "from": 1797854340,
+          "grant": "a5aaaeba346f4ceeddea2e60ba207aa1f45e7445999fee6d527327e9f8b7e75d",
+          "id": "a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+          "sigs": [
+            {
+              "by": "884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b",
+              "sig": "942eb9ed2f582465b80dbe96631c230cad13b481b164b4acafafacd64c83355287035878e7a83b67ff26af23d97d2fafde1b33965e5b6ef9bbff6efc79d40e04"
+            }
+          ],
+          "type": "request",
+          "until": 1797854940,
+          "v": 1
+        },
+        "grant": {
+          "app": "strut-run",
+          "layers": [
+            {
+              "from": 1796040000,
+              "holder": {
+                "alg": "ed25519",
+                "key": "884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b"
+              },
+              "nonce": "03030303030303030303030303030303",
+              "pass": 0,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+                  "sig": "3022ca1a82a53a0658466c83ca86b329ace2e9ce72c8014729a13ec84ba5533628bc6151ece0d38e1e3927341282fef7c7e5535f662596956a262b39959a8901"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Watcher"
+              },
+              "until": 1827489600
+            }
+          ],
+          "org": "demo",
+          "v": 1
+        }
+      },
+      "name": "an agent asks to look",
+      "signing_text": "baklava/v1/action\n{\"at\":\"lsp\",\"body\":{\"input\":{},\"workflow\":\"watch\",\"workflow_hash\":\"f58d676009147aea98b30a996dbf9563382ed5e939eb8b554902050d2be969c5\"},\"from\":1797854340,\"grant\":\"a5aaaeba346f4ceeddea2e60ba207aa1f45e7445999fee6d527327e9f8b7e75d\",\"id\":\"a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2\",\"type\":\"request\",\"until\":1797854940,\"v\":1}"
+    },
+    {
+      "id": "1f30c30a3c28bf2492f966da97e58d812fcec65788b7badfad43a0971b4bd5b4",
+      "key": "servers/lsp/requests/a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3.json",
+      "kind": "request",
+      "message": {
+        "action": {
+          "at": "lsp",
+          "body": {
+            "input": {
+              "feerate": "normal",
+              "id": "02abababababababababababababababababababababababababababababababab",
+              "private": false,
+              "sats": 100000
+            },
+            "workflow": "open-channel",
+            "workflow_hash": "889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a"
+          },
+          "from": 1797854340,
+          "grant": "992968c1f03cc91088744b046425421805421459fd3f0a1b3fde9deb109ee5bf",
+          "id": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+          "sigs": [
+            {
+              "by": "884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b",
+              "sig": "37fa852c476b7169e4f60c6b276b4ff55e1d6c9c7656110823a29260e3dcf73ed4ea24262f68626fb5e0532458ca452414bfa8153c0baffd0aaca50d9d71aa04"
+            }
+          ],
+          "type": "request",
+          "until": 1797854940,
+          "v": 1
+        },
+        "grant": {
+          "app": "strut-run",
+          "layers": [
+            {
+              "from": 1796040000,
+              "holder": {
+                "alg": "ed25519",
+                "key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+              },
+              "nonce": "01010101010101010101010101010101",
+              "pass": 2,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+                  "sig": "f68556a13adc34e7e0b5c1aa792a80c23833bd0470e47c034818967fc86a763f71c78c25a168526b4d6bcd5d9a1a17a3ffb3d3b1579e6497e929e1eaa437c10d"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look",
+                  "fix",
+                  "author"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Alice"
+              },
+              "until": 1827489600
+            },
+            {
+              "from": 1796040000,
+              "holder": {
+                "alg": "ed25519",
+                "key": "884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b"
+              },
+              "nonce": "08080808080808080808080808080808",
+              "pass": 0,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+                  "sig": "3c1c5acfebe7c06d6c926e7886a07f3407cd637cd9f187df8d2b6f3c8b779141870ab5288f2e98dbe6f9f5c5bac6ee9eb74abd53d530e5c6116d7b5b3de0ea03"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look",
+                  "fix"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Alice's agent"
+              },
+              "until": 1827489600
+            }
+          ],
+          "org": "demo",
+          "v": 1
+        }
+      },
+      "name": "a person's agent asks for a fix",
+      "signing_text": "baklava/v1/action\n{\"at\":\"lsp\",\"body\":{\"input\":{\"feerate\":\"normal\",\"id\":\"02abababababababababababababababababababababababababababababababab\",\"private\":false,\"sats\":100000},\"workflow\":\"open-channel\",\"workflow_hash\":\"889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a\"},\"from\":1797854340,\"grant\":\"992968c1f03cc91088744b046425421805421459fd3f0a1b3fde9deb109ee5bf\",\"id\":\"a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3\",\"type\":\"request\",\"until\":1797854940,\"v\":1}"
+    },
+    {
+      "id": "1d4c65492f9782f0edda127942eaeabda46d8fa63a63a2557fe720fbc456ce6f",
+      "key": "servers/lsp/requests/a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4.json",
+      "kind": "request",
+      "message": {
+        "action": {
+          "at": "lsp",
+          "body": {
+            "input": {
+              "feerate": "normal",
+              "id": "02abababababababababababababababababababababababababababababababab",
+              "private": false,
+              "sats": 100000
+            },
+            "workflow": "open-channel",
+            "workflow_hash": "889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a"
+          },
+          "from": 1797854340,
+          "grant": "e494f0bcb388ba10dbd30beb2e39f354836fc7da099d4b40797cb0f903096ace",
+          "id": "a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4",
+          "sigs": [
+            {
+              "by": "03a4770848014af24384a48447138088f330be23e6a25409539c54527ba6aa6ce0",
+              "sig": "efe55eb7f7732ccf8fd2ceedf0756b125ba886d513c7c9b6d06b368ed93912e100c4cbf61231549cd0fc2a08fdfb07c6708a97152156f81f5f392c3906544f8f"
+            },
+            {
+              "by": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+              "sig": "0f686f4aff1433f67776f088a665d62bbb1aabdef5ddd5b40b1ac21f109ced43ac787dafeeadf85554cf3c453544f4c86e690680f1a5b15dc7405ba71e24220a"
+            }
+          ],
+          "type": "request",
+          "until": 1797854940,
+          "v": 1
+        },
+        "grant": {
+          "app": "strut-run",
+          "layers": [
+            {
+              "from": 1796040000,
+              "holder": {
+                "need": 2,
+                "of": [
+                  {
+                    "alg": "ed25519",
+                    "key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+                  },
+                  {
+                    "alg": "secp256k1",
+                    "key": "031d16453b3ab3132acb0a5bc16cc49690d819a585267a15cd5a064e2a0ad40599"
+                  },
+                  {
+                    "alg": "p256",
+                    "key": "03a4770848014af24384a48447138088f330be23e6a25409539c54527ba6aa6ce0"
+                  }
+                ]
+              },
+              "nonce": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+              "pass": 0,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+                  "sig": "e1882116a09b61789856b9bc9eb2188b0a22b020242bf2021b9a231828a3216f8307890615dd4c993b048df1065c8f1468f14f95ecf4f59ecbc82492781c7908"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look",
+                  "fix",
+                  "author"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Two of three"
+              },
+              "until": 1827489600
+            }
+          ],
+          "org": "demo",
+          "v": 1
+        }
+      },
+      "name": "two of a group ask for a fix",
+      "signing_text": "baklava/v1/action\n{\"at\":\"lsp\",\"body\":{\"input\":{\"feerate\":\"normal\",\"id\":\"02abababababababababababababababababababababababababababababababab\",\"private\":false,\"sats\":100000},\"workflow\":\"open-channel\",\"workflow_hash\":\"889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a\"},\"from\":1797854340,\"grant\":\"e494f0bcb388ba10dbd30beb2e39f354836fc7da099d4b40797cb0f903096ace\",\"id\":\"a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4\",\"type\":\"request\",\"until\":1797854940,\"v\":1}"
+    },
+    {
+      "id": "e6aa623040dda54e9dd7c8af719c1a389bb5a34434644a0d37835e108161b75d",
+      "key": "servers/lsp/requests/a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.json",
+      "kind": "request",
+      "message": {
+        "action": {
+          "at": "lsp",
+          "body": {
+            "input": {
+              "feerate": "normal",
+              "id": "02abababababababababababababababababababababababababababababababab",
+              "private": false,
+              "sats": 100000
+            },
+            "workflow": "open-channel",
+            "workflow_hash": "889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a"
+          },
+          "from": 1797854340,
+          "grant": "8b9ebf7bf9851bba385a9b4b8f2763adac01af60368a7a8e01651bfe43f88365",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "sigs": [
+            {
+              "by": "204040e364c10f2bec9c1fe500a1cd4c247c89d650a01ed7e82caba867877c21",
+              "sig": "d5c309fcdc1ff71b4290650c9c70c73ab1eb2984cfebc4463f43f52b657036fe273a687696f0071bd688f85107f1b3c0c42fd905e78cfcffea59bb92bf300801"
+            }
+          ],
+          "type": "request",
+          "until": 1797854940,
+          "v": 1
+        },
+        "grant": {
+          "app": "strut-run",
+          "layers": [
+            {
+              "from": 1796040000,
+              "holder": {
+                "alg": "ed25519",
+                "key": "204040e364c10f2bec9c1fe500a1cd4c247c89d650a01ed7e82caba867877c21"
+              },
+              "nonce": "02020202020202020202020202020202",
+              "pass": 1,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                  "sig": "4d607c5f42735df61fbfc57d8d8276ce17e57188d4b335de96cbd525031103550b424dca3b6b2f9d2d1f814ebc127c10a7c506a61a7804e364ddbb8784509a08"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look",
+                  "fix",
+                  "author"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Bob"
+              },
+              "until": 1827489600
+            }
+          ],
+          "org": "demo",
+          "v": 1
+        }
+      },
+      "name": "a second approval of the first proposal",
+      "signing_text": "baklava/v1/action\n{\"at\":\"lsp\",\"body\":{\"input\":{\"feerate\":\"normal\",\"id\":\"02abababababababababababababababababababababababababababababababab\",\"private\":false,\"sats\":100000},\"workflow\":\"open-channel\",\"workflow_hash\":\"889df3909ceef68edf6f5531b365455159e5732cdc37188a873ca4ffa862b11a\"},\"from\":1797854340,\"grant\":\"8b9ebf7bf9851bba385a9b4b8f2763adac01af60368a7a8e01651bfe43f88365\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"request\",\"until\":1797854940,\"v\":1}"
+    },
+    {
+      "id": "a79ccc9fb36157bf7217c489feaf1b78787d89365664c2f5f348d0b4e1eabbd3",
+      "key": "servers/lsp/revoked.json",
+      "kind": "revoked",
+      "message": {
+        "from": 1797854340,
+        "ids": [
+          {
+            "id": "a5aaaeba346f4ceeddea2e60ba207aa1f45e7445999fee6d527327e9f8b7e75d",
+            "until": 1827489600
+          }
+        ],
+        "org": "demo",
+        "seq": 4,
+        "sigs": [
+          {
+            "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+            "sig": "89194c6885405fb11e244224861f239c065f7a04d0669696cbe320dcaf2ff2f426e68a26ee0d29ed87da475b5e018fc82f6c100d6329df0caedb5985ca04a306"
+          }
+        ],
+        "v": 1
+      },
+      "name": "the organization's list",
+      "signing_text": "baklava/v1/revoked\n{\"from\":1797854340,\"ids\":[{\"id\":\"a5aaaeba346f4ceeddea2e60ba207aa1f45e7445999fee6d527327e9f8b7e75d\",\"until\":1827489600}],\"org\":\"demo\",\"seq\":4,\"v\":1}"
+    },
+    {
+      "id": "0039f6e5fbeb8c8725666f4957babb0b49352b8030b8824c6b1b331492a72cbe",
+      "key": "servers/lsp/revokes/992968c1f03cc91088744b046425421805421459fd3f0a1b3fde9deb109ee5bf.json",
+      "kind": "revoke",
+      "message": {
+        "grant": {
+          "app": "strut-run",
+          "layers": [
+            {
+              "from": 1796040000,
+              "holder": {
+                "alg": "ed25519",
+                "key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+              },
+              "nonce": "01010101010101010101010101010101",
+              "pass": 2,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+                  "sig": "f68556a13adc34e7e0b5c1aa792a80c23833bd0470e47c034818967fc86a763f71c78c25a168526b4d6bcd5d9a1a17a3ffb3d3b1579e6497e929e1eaa437c10d"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look",
+                  "fix",
+                  "author"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Alice"
+              },
+              "until": 1827489600
+            },
+            {
+              "from": 1796040000,
+              "holder": {
+                "alg": "ed25519",
+                "key": "884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b"
+              },
+              "nonce": "08080808080808080808080808080808",
+              "pass": 0,
+              "proof": "sign",
+              "sigs": [
+                {
+                  "by": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+                  "sig": "3c1c5acfebe7c06d6c926e7886a07f3407cd637cd9f187df8d2b6f3c8b779141870ab5288f2e98dbe6f9f5c5bac6ee9eb74abd53d530e5c6116d7b5b3de0ea03"
+                }
+              ],
+              "terms": {
+                "levels": [
+                  "look",
+                  "fix"
+                ],
+                "servers": [
+                  "lsp"
+                ],
+                "who": "Alice's agent"
+              },
+              "until": 1827489600
+            }
+          ],
+          "org": "demo",
+          "v": 1
+        },
+        "revoke": {
+          "id": "992968c1f03cc91088744b046425421805421459fd3f0a1b3fde9deb109ee5bf",
+          "org": "demo",
+          "sigs": [
+            {
+              "by": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+              "sig": "32efd8e60e86b50e15fe626f03785c82674cd1b57df3e6a1663b272ce7ce6db0d3e5c4daf6917e0a24fc3fc84f4de6933011d602f3e0488938283856d510c50a"
+            }
+          ],
+          "v": 1
+        }
+      },
+      "name": "a person takes back what they passed on",
+      "signing_text": "baklava/v1/revoke\n{\"id\":\"992968c1f03cc91088744b046425421805421459fd3f0a1b3fde9deb109ee5bf\",\"org\":\"demo\",\"v\":1}"
+    }
+  ]
+}

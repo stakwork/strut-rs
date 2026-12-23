@@ -1,0 +1,27 @@
+#!/bin/sh
+# Opens the tunnel, then becomes the door's program: nobody, with nothing.
+set -eu
+umask 077
+NET=${TUNNEL_NET:-10.77.0}
+: "${SERVER:?the name of the server it is on}"
+nobody() { setpriv --reuid 65532 --regid 65532 --clear-groups --bounding-set=-all --inh-caps=-all --no-new-privs "$@"; }
+
+# Where there is no setup to make the tokens, the first start does.
+if [ -n "${MAKE_TOKENS:-}" ]; then
+  nobody sh -euc 'umask 077; cd /config; for t in store-token runner-token; do
+    [ -s $t ] || { od -An -N16 -tx1 /dev/urandom | tr -d " \n" >$t.new; mv $t.new $t; }; done'
+fi
+
+[ -s /tunnel/key ] || { wg genkey >/tunnel/key.new && mv /tunnel/key.new /tunnel/key; }
+touch /tunnel/macs
+ip link del wg0 2>/dev/null || true
+ip link add wg0 type wireguard
+ip address add "$NET.1/24" dev wg0
+wg set wg0 listen-port 51820 private-key /tunnel/key
+while read -r _ key host; do
+  wg set wg0 peer "$key" allowed-ips "$NET.$host/32"
+done </tunnel/macs
+ip link set wg0 up
+
+exec setpriv --reuid 65532 --regid 65532 --clear-groups --bounding-set=-all --inh-caps=-all --no-new-privs \
+  strut-run-door /data 0.0.0.0:8080 "$SERVER" /config/runner-token /config/store-token

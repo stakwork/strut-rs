@@ -1,0 +1,23 @@
+[package]
+name = "strut-run"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sr-core.workspace = true
+sr-trust.workspace = true
+anyhow.workspace = true
+baklava.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+ureq.workspace = true
+
+[dev-dependencies]
+getrandom.workspace = true

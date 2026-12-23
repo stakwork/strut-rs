@@ -1,0 +1,115 @@
+{
+  "canonical": [
+    {
+      "canonical": "{\"\":6,\"B\":5,\"a\":4,\"b\":3,\"😀\":2,\"דּ\":1}",
+      "json": "{\"דּ\":1,\"😀\":2,\"b\":3,\"a\":4,\"B\":5,\"\":6}",
+      "name": "key order is by UTF-16",
+      "sha256": "8ea7d3bd243195df11a5e82e8cb9c9c623f5211857ee4600895a1b2ac5b44989"
+    },
+    {
+      "canonical": "{\"a\":{},\"b\":[1,true,\"x y\"]}",
+      "json": " { \"b\" : [ 1 , true , \"x y\" ] , \"a\" : { } } ",
+      "name": "spaces go",
+      "sha256": "113909540b4887f97aa81b1472e5bf1aacc3fd48d4c5a559957f5bacb6886438"
+    },
+    {
+      "canonical": "{\"s\":\"\\u0001\\b\\t\\n\\f\\r\\\"\\\\/é😀 \"}",
+      "json": "{\"s\":\"\\u0001\\b\\t\\n\\f\\r\\\"\\\\\\/\\u007f\\u00e9\\ud83d\\ude00\\u2028\"}",
+      "name": "escapes",
+      "sha256": "63ac715e9006ccf1cfbede0cc44e0ec5a7aa676091af0707e5afdf85e6a9e770"
+    },
+    {
+      "canonical": "[9007199254740991,-9007199254740991,0,-1]",
+      "json": "[9007199254740991,-9007199254740991,0,-1]",
+      "name": "the ends of the numbers",
+      "sha256": "59bc70f460ba5ec46264689490aaaec59bad9706a10b71e25d5871ac0f54a989"
+    }
+  ],
+  "refused": [
+    {
+      "code": "duplicate_key",
+      "json": "{\"a\":1,\"a\":1}",
+      "name": "a duplicate key"
+    },
+    {
+      "code": "duplicate_key",
+      "json": "{\"a\":1,\"\\u0061\":2}",
+      "name": "a duplicate key, escaped"
+    },
+    {
+      "code": "duplicate_key",
+      "json": "{\"x\":[{\"a\":1,\"b\":2,\"a\":3}]}",
+      "name": "a duplicate key, deep"
+    },
+    {
+      "code": "null_value",
+      "json": "{\"a\":null}",
+      "name": "a null"
+    },
+    {
+      "code": "bad_number",
+      "json": "{\"a\":1.5}",
+      "name": "a fraction"
+    },
+    {
+      "code": "bad_number",
+      "json": "{\"a\":1.0}",
+      "name": "a whole number with a point"
+    },
+    {
+      "code": "bad_number",
+      "json": "{\"a\":1e3}",
+      "name": "an exponent"
+    },
+    {
+      "code": "bad_number",
+      "json": "{\"a\":-0}",
+      "name": "minus zero"
+    },
+    {
+      "code": "bad_number",
+      "json": "{\"a\":9007199254740992}",
+      "name": "2^53"
+    },
+    {
+      "code": "bad_number",
+      "json": "{\"a\":-9007199254740992}",
+      "name": "-2^53"
+    },
+    {
+      "code": "bad_number",
+      "json": "{\"a\":100000000000000000000}",
+      "name": "more than 64 bits"
+    },
+    {
+      "code": "malformed",
+      "json": "{\"a\":01}",
+      "name": "a leading zero"
+    },
+    {
+      "code": "malformed",
+      "json": "{} {}",
+      "name": "something after the end"
+    },
+    {
+      "code": "malformed",
+      "json": "{\"a\":1,}",
+      "name": "a trailing comma"
+    },
+    {
+      "code": "malformed",
+      "json": "{\"a\":\"\\ud83d\"}",
+      "name": "half a surrogate pair"
+    },
+    {
+      "code": "malformed",
+      "json": "{\"a\":\"\u0001\"}",
+      "name": "a raw control character"
+    },
+    {
+      "code": "malformed",
+      "json": "",
+      "name": "nothing"
+    }
+  ]
+}

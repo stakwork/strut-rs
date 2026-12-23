@@ -1,0 +1,52 @@
+//! `strut-run-door <dir> <address:port> <server> <runner token file> <person token file>`
+
+use std::path::Path;
+use std::time::Duration;
+
+use anyhow::{Context, Result, bail, ensure};
+use strut_run_door::Door;
+use tokio::signal::unix::{SignalKind, signal};
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let [dir, listen, server, runner, person] = &args[..] else {
+        bail!(
+            "usage: strut-run-door <dir> <address:port> <server> <runner token file> <person token file>"
+        );
+    };
+    ensure!(
+        sr_trust::json::is_name(server),
+        "a server name is a-z, 0-9 and -"
+    );
+    let mut term = signal(SignalKind::terminate())?;
+    let (runner, person) = tokio::select! {
+        tokens = async { anyhow::Ok((token(runner).await?, token(person).await?)) } => tokens?,
+        _ = term.recv() => return Ok(()),
+    };
+    ensure!(runner != person, "the two tokens must differ");
+    let door = Door::new(Path::new(dir), server, &runner, &person).with_context(|| dir.clone())?;
+    let listener = tokio::net::TcpListener::bind(listen).await?;
+    let app = door.app();
+    tokio::spawn(door.keep_short());
+    println!("the door is open at {listen}");
+    // Every write is whole or not there, so it need not wait for anyone.
+    tokio::select! {
+        done = async { axum::serve(listener, app).await } => Ok(done?),
+        _ = term.recv() => Ok(()),
+    }
+}
+
+/// Setup may write it only after we start.
+async fn token(file: &str) -> Result<String> {
+    if !Path::new(file).exists() {
+        println!("waiting for {file}");
+    }
+    while !Path::new(file).exists() {
+        tokio::time::sleep(Duration::from_millis(500)).await;
+    }
+    let token = std::fs::read_to_string(file).with_context(|| file.to_owned())?;
+    let token = token.trim();
+    ensure!(token.len() >= 32, "{file} holds no token");
+    Ok(token.to_owned())
+}

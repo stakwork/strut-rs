@@ -1,0 +1,161 @@
+{
+  "about": "What the samples share. README.md says how to read it. The keys are made from public text: never use them.",
+  "app": {
+    "list_bytes": 70000,
+    "name": "demo",
+    "types": {
+      "pay": {
+        "lasts": 86400,
+        "used": "once"
+      },
+      "publish": {
+        "lasts": 31536000,
+        "used": "standing"
+      }
+    }
+  },
+  "given": {
+    "algs": [
+      "ed25519",
+      "p256",
+      "secp256k1"
+    ],
+    "asks": 1000,
+    "names": [
+      "node-1",
+      "fleet"
+    ],
+    "now": 1798000200,
+    "revoked": {
+      "from": 0,
+      "ids": [],
+      "seq": 0
+    },
+    "trust": {
+      "changes": {
+        "need": 2,
+        "of": [
+          {
+            "alg": "ed25519",
+            "key": "44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25"
+          },
+          {
+            "alg": "ed25519",
+            "key": "7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef"
+          }
+        ]
+      },
+      "grants": {
+        "need": 2,
+        "of": [
+          {
+            "need": 1,
+            "of": [
+              {
+                "alg": "p256",
+                "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+              },
+              {
+                "alg": "p256",
+                "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+              }
+            ]
+          },
+          {
+            "alg": "ed25519",
+            "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+          },
+          {
+            "alg": "secp256k1",
+            "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+          }
+        ]
+      },
+      "org": "acme",
+      "prev": "",
+      "seq": 1,
+      "v": 1
+    },
+    "used": []
+  },
+  "keys": [
+    {
+      "alg": "p256",
+      "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58",
+      "label": "alice's laptop",
+      "secret": "962809119931835cdcca109a99a30bebb333a60706b3b685ee66ca668863cda3"
+    },
+    {
+      "alg": "p256",
+      "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a",
+      "label": "alice's phone",
+      "secret": "a695d7ad1b8d7e684d3fa03f846b1355306b5599c9f3284c42305fc1a847f264"
+    },
+    {
+      "alg": "ed25519",
+      "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+      "label": "bob",
+      "secret": "32049092c3f90f3bf078fa7c002805ba8c82e4fab8c839f8e521565970caf024"
+    },
+    {
+      "alg": "secp256k1",
+      "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+      "label": "carol",
+      "secret": "775beeafc4ec394c46af0855ddf4c429f75a63f9ab303671ad848d146c039c45"
+    },
+    {
+      "alg": "ed25519",
+      "key": "44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25",
+      "label": "offline 1",
+      "secret": "2bfebdf5d1073778231cd11b80f6d12dc90e4226fd7671fb40162f8eb977da0d"
+    },
+    {
+      "alg": "ed25519",
+      "key": "7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef",
+      "label": "offline 2",
+      "secret": "d1f7dd4d2ea4b425feb38d95ddef4900695417614faf925ea716404fb7c9d364"
+    },
+    {
+      "alg": "ed25519",
+      "key": "c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba",
+      "label": "erin",
+      "secret": "0309d422ed71e4a2b620eae5a494a5bbad893009c3fa711ff2b23480a65209b5"
+    },
+    {
+      "alg": "p256",
+      "key": "03711f3d6aa03f252e69806ab829fa43f6e1443400a9ed10888ff2102b48e6ad65",
+      "label": "agent",
+      "secret": "f96757928f2567fd267df8aaf7418d76384671f1b79551e6299f70c958d9e67f"
+    },
+    {
+      "alg": "secp256k1",
+      "key": "03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982",
+      "label": "tool",
+      "secret": "7fbc49de67e46a1e9c11efdd847c09916219508dd8448e27267b60d5d5808489"
+    },
+    {
+      "alg": "ed25519",
+      "key": "f4b1c581d4ad9a8e411bf600144e2fd12874e974e57a4389bb1774aa9e8ad668",
+      "label": "carried 1",
+      "secret": "f796771c4c6f219921790cb755362865a1b5cf423f62db4dc6a143527b03c4a1"
+    },
+    {
+      "alg": "p256",
+      "key": "035b304edb85997963e019873e7147052434b8b2dd7eab3346e77fe11954ddbdfe",
+      "label": "carried 2",
+      "secret": "fe0e8e0de965d58ebc2f22f61511a9e6fb2c7ece5dc3341f71e63cd9d469339f"
+    },
+    {
+      "alg": "secp256k1",
+      "key": "03ea489f309c5a8b78d6f7af2774d6318465eb0fbabafb4d5728124e996b4a73f8",
+      "label": "carried 3",
+      "secret": "251d3f1522b0c866a68939d96bce3e619af7b60d6912a9896420e800fbe2680a"
+    },
+    {
+      "alg": "ed25519",
+      "key": "25689146abe035eddb5ea7d320a9880814b0d7cf54024682c8c00939c7932057",
+      "label": "stranger",
+      "secret": "d1ca7d6626af35406de0658e6d098ac4e74b46bd9601cf54d2d8027c5c78b300"
+    }
+  ]
+}

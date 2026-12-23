@@ -1,0 +1,12 @@
+*
+!Cargo.toml
+!Cargo.lock
+!crates
+!vendor
+# In a repo of packages, which has this one as a folder:
+!packages
+packages/*/strut
+packages/*/workflows
+!strut-rs/Cargo.toml
+!strut-rs/crates
+!strut-rs/vendor

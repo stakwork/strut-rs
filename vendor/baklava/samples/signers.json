@@ -1,0 +1,1775 @@
+{
+  "samples": [
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 1,
+              "of": [
+                {
+                  "alg": "ed25519",
+                  "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+                },
+                {
+                  "alg": "p256",
+                  "key": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515"
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee"
+                }
+              ]
+            },
+            "id": "4c8bc8f55506b40eb3786a1cf88f0ecba819459c74b4a320131422ac0acf4435",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "ed25519",
+            "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "1 of 4",
+      "rule": "4.need",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"4c8bc8f55506b40eb3786a1cf88f0ecba819459c74b4a320131422ac0acf4435\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"b41b058500fc9a09770cc6a9a96e9992d4f56df56c7b4a67ea9e862db56a75e36ff769aad5d48e927ca75f5ad32e1220e25f4766dc5cef9e725acd30bafd1207\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"3108e714ddd128f9d319059208f76873a2e8d5bdbb2e668247ed3563b03d5d644f0e7abf504b758a1ff25f9d41b406c7ec1732af965830171fa779de33819342\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"5c614624f95150f920be5472eec685532d5de65266b33376f392963d83d35a55c8e5459d20d0441f7b0a86ee1de14097a5a30f28a8ad89f881fa99df7fd4ef00\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "4c8bc8f55506b40eb3786a1cf88f0ecba819459c74b4a320131422ac0acf4435",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "3108e714ddd128f9d319059208f76873a2e8d5bdbb2e668247ed3563b03d5d644f0e7abf504b758a1ff25f9d41b406c7ec1732af965830171fa779de33819342"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "5c614624f95150f920be5472eec685532d5de65266b33376f392963d83d35a55c8e5459d20d0441f7b0a86ee1de14097a5a30f28a8ad89f881fa99df7fd4ef00"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"4c8bc8f55506b40eb3786a1cf88f0ecba819459c74b4a320131422ac0acf4435\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "0b3164c3b55e4fbb0f0ddf116fd479ad165046f910ea9481a3f9aff4ff0cca69",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6",
+              "sig": "b41b058500fc9a09770cc6a9a96e9992d4f56df56c7b4a67ea9e862db56a75e36ff769aad5d48e927ca75f5ad32e1220e25f4766dc5cef9e725acd30bafd1207"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 3,
+              "of": [
+                {
+                  "alg": "ed25519",
+                  "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+                },
+                {
+                  "alg": "p256",
+                  "key": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515"
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee"
+                }
+              ]
+            },
+            "id": "e337b709a461d34e4d6becabe2d46a74f679f5f07d6cb15858604af59461cada",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "secp256k1",
+            "key": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515"
+          },
+          {
+            "alg": "p256",
+            "key": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51"
+          },
+          {
+            "alg": "ed25519",
+            "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "3 of 4",
+      "rule": "4.need",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"e337b709a461d34e4d6becabe2d46a74f679f5f07d6cb15858604af59461cada\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\",\"sig\":\"38bf857abf06c26374bd72aca3cb7d9388acc9e9974b501fc61338906202edd6619a971eb8f19cbff2bd97c039749d2b91b2c34151c4bca74a2a21f53be60e0f\"},{\"by\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\",\"sig\":\"a8b265fec204d54312ea1417215f7a4bf3736f289af8c6907edb76fba669cf76521a2bf63103b1651ba313ff2b2717f2ee851943ad64f2d81eeddb58033e1619\"},{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"0fc9b2c9e5dc7b0f2ebcca80e764a502830c45dd0c01d67488ddec1a52bbff5aa9c620209f769753ccc9107973c657d1032bc86bf845bea89067252672c5750d\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":3,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"f6cc84b275a39a62256715c172c59911585a8b7de08056865f065bb07bdf47335a8cacc9925fdf18b17c5476bee458cde7ae8063ed43762ebbfd3af475321af4\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"d57324e8de69494efcce1fbf8e82abf371ccbf0182324613554a2a3889c3cefe474fa472dacebb339f33b9b5807b1fb8f39aea316eaa2f1d2c16a74264931108\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":3,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "e337b709a461d34e4d6becabe2d46a74f679f5f07d6cb15858604af59461cada",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "f6cc84b275a39a62256715c172c59911585a8b7de08056865f065bb07bdf47335a8cacc9925fdf18b17c5476bee458cde7ae8063ed43762ebbfd3af475321af4"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "d57324e8de69494efcce1fbf8e82abf371ccbf0182324613554a2a3889c3cefe474fa472dacebb339f33b9b5807b1fb8f39aea316eaa2f1d2c16a74264931108"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"e337b709a461d34e4d6becabe2d46a74f679f5f07d6cb15858604af59461cada\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "34b86cd6974aecbb9fcbde51f1f0c20dffe43dda08d4f5eb3a53d0624a98aa94",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515",
+              "sig": "38bf857abf06c26374bd72aca3cb7d9388acc9e9974b501fc61338906202edd6619a971eb8f19cbff2bd97c039749d2b91b2c34151c4bca74a2a21f53be60e0f"
+            },
+            {
+              "by": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51",
+              "sig": "a8b265fec204d54312ea1417215f7a4bf3736f289af8c6907edb76fba669cf76521a2bf63103b1651ba313ff2b2717f2ee851943ad64f2d81eeddb58033e1619"
+            },
+            {
+              "by": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6",
+              "sig": "0fc9b2c9e5dc7b0f2ebcca80e764a502830c45dd0c01d67488ddec1a52bbff5aa9c620209f769753ccc9107973c657d1032bc86bf845bea89067252672c5750d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 4,
+              "of": [
+                {
+                  "alg": "ed25519",
+                  "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+                },
+                {
+                  "alg": "p256",
+                  "key": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515"
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee"
+                }
+              ]
+            },
+            "id": "343b331e133516deeeb5bdb300a19215c7c972f704e8abb1aa1099cf8beaa605",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "secp256k1",
+            "key": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515"
+          },
+          {
+            "alg": "p256",
+            "key": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51"
+          },
+          {
+            "alg": "ed25519",
+            "key": "c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee"
+          },
+          {
+            "alg": "ed25519",
+            "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "4 of 4",
+      "rule": "4.need",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"343b331e133516deeeb5bdb300a19215c7c972f704e8abb1aa1099cf8beaa605\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\",\"sig\":\"91661d903131f6c89834e144c401b6638f77459ec9df18379277eb6fb261983f4f68b82d1dc58302cf47bffe87ca01cd533976ae8b8ec300399a7e5b9622190e\"},{\"by\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\",\"sig\":\"8c75368f45f8640964b380ad45304b232740b56ca330d32df463c74440c17f0d6274bb096cfae97fe006bafd0e3d59200a1b3a24964737e099af7e074945eae0\"},{\"by\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\",\"sig\":\"568dbb3ef9d867836ef326619990b5852889f25c98ff6a3d6b820bfe30b74c605ffb4992e7e71f9c2840cba01a601c49e794298db605c87b7d44fd81a5c88102\"},{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"2aad891cb78755af3fe4750060226fdc4e67be4f3d8849cc28fa2e283534208f8cb31bc88551b4f42ff006fb17bb6b300ecb9ea1491f356a9bd4511c6a419004\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":4,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"f158499dfac44eaeeaa5c8e264f86c13bbcad84e74ba66e1654e7f38f99870f506457569ae360c43c5201a8b91e3070a50bce30f80a0e08598c0286f360c41ec\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"3bc5460b9a3676db7014cbf551d3e01a86683118f82aa7e2c36b983305eb265823a5f53d699c8aa31b5b940b26c56e1d971c8794d9cb17d7528a8554dd82860c\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":4,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "343b331e133516deeeb5bdb300a19215c7c972f704e8abb1aa1099cf8beaa605",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "f158499dfac44eaeeaa5c8e264f86c13bbcad84e74ba66e1654e7f38f99870f506457569ae360c43c5201a8b91e3070a50bce30f80a0e08598c0286f360c41ec"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "3bc5460b9a3676db7014cbf551d3e01a86683118f82aa7e2c36b983305eb265823a5f53d699c8aa31b5b940b26c56e1d971c8794d9cb17d7528a8554dd82860c"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"343b331e133516deeeb5bdb300a19215c7c972f704e8abb1aa1099cf8beaa605\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "26c16d2b7317eece36fe435516b2b277f697cdbfde9463483c852f3e972e62ac",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515",
+              "sig": "91661d903131f6c89834e144c401b6638f77459ec9df18379277eb6fb261983f4f68b82d1dc58302cf47bffe87ca01cd533976ae8b8ec300399a7e5b9622190e"
+            },
+            {
+              "by": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51",
+              "sig": "8c75368f45f8640964b380ad45304b232740b56ca330d32df463c74440c17f0d6274bb096cfae97fe006bafd0e3d59200a1b3a24964737e099af7e074945eae0"
+            },
+            {
+              "by": "c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee",
+              "sig": "568dbb3ef9d867836ef326619990b5852889f25c98ff6a3d6b820bfe30b74c605ffb4992e7e71f9c2840cba01a601c49e794298db605c87b7d44fd81a5c88102"
+            },
+            {
+              "by": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6",
+              "sig": "2aad891cb78755af3fe4750060226fdc4e67be4f3d8849cc28fa2e283534208f8cb31bc88551b4f42ff006fb17bb6b300ecb9ea1491f356a9bd4511c6a419004"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "0 of 4",
+      "rule": "4.need",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"cbc8ab8097550e356b0d5ec2a5cfa07cfcfd288291fe1bf98b6882b23d92222e\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"5d100712de2fed74c45a5652eb5a5cbca1788fe9b6fa8ea927a0a280f990e64822d1cb5118b7a20837036e44705fdd10e98ce568de179e3f69cc101ef8879a04\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":0,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"ab9053f47e0963086578e21c78e79fc2f3fdb6560eb0bb482c77ebe0badae06f427656e9a4cecab65fe52718ad93e718677e4d9833941d29c7cf55d25748ed02\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"4256816200a55d612cee38eaf9040b32c62bfd45ff0cb98964b7b6077cc214ab996fce73b3be09d939017676b3a79d3814bfa51b1af169b84d196dda17fb8e03\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "5 of 4",
+      "rule": "4.need",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"f5bcc2aa3741770fe0a519602b571b9ce7e4a22fd13bb9148b80010966e0d13b\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\",\"sig\":\"55cb544d220d579a94d451358b710fd866e214e8ccb905ac4a972a23367154f83ef81ecf610254f46dd3c9c5bdb4af5387ffa7d1bf65c67e3cce50505eecfe3d\"},{\"by\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\",\"sig\":\"b6d515c4542252ff3d6ca3a1a753fa3f326559cd2ffa8d1861ccfe6648ea8e56057385c415296f30efdb5a5209daaf1467afabdad0a16a95294793312191a125\"},{\"by\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\",\"sig\":\"ba1e626707758db03921f77366856e8b54e9f4e1fdc089e13bfdfa985a0a9e201d26a217f98bd60d08102db7ab7b3d62580d6ac1233fbffcb9fb48466966b60b\"},{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"31ede476bec82e85a58bc516bafd4d4b570f5076f188732ad2a51eee4d1e7da2bf3d4693445c0809336a20a4d599b5053ae2ed1e7ed1d3cb4b9d5f1e99d4a10d\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":5,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"1d2cd41d2d691a42595bdc8a1f96240211dcb8fbf6af968957afa18db2e6415d17c09517d1965a438588d12c003801d7b82a38657db0a0d121ea92ffd9e3c4f3\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"6bf621a94e03d277075ca54b37b427c761ab0fed4f2d9925c508ce23cf74eccfb58d347cbe910992c254e75292c79168b6b092ae28b2fa00478f9928e9f9070e\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "need as text",
+      "rule": "4.need",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"e6f2d5059a5e83adc45042a42ac81d084606a4515d47f6138522d291597f2dd9\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"63be10e9dd97f9d29e972874d323731fe932a6f69c2e12a86b3fd99b399583f7bad70baf66e7ea8b4d844f6bc0609c47c863a75f2c725dfc3f02b95c8445e30f\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":\"1\",\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"49f60e6ce506e6886747bb392bce9ddbfe685f32295f3be1f0da0cd941c31e964c610ee60b77d6976046aad3f92c45356fb7458f144ea0c233ac17542778dd4b\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"cde7d9638c9284d33a33023838c9353df8cbb3004cbbd853729a9c092025d0d2ca2ead910b398e1f73746a56d1c06c4cc2f66c0043b68770c3fa73765f9b430d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 1,
+              "of": [
+                {
+                  "alg": "ed25519",
+                  "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+                }
+              ]
+            },
+            "id": "1a7f859c2dd02a8517df423bad50268d56752af10c15615902347de20b524352",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "ed25519",
+            "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "a group of one",
+      "rule": "4.members",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"1a7f859c2dd02a8517df423bad50268d56752af10c15615902347de20b524352\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"1c5caebc392d3339fed4304eefe8dc274cece241ac2a311ae8531a47d3daf956280eba3faf0866f6c094bbeccfc4234eb592785b1895b20837886cba6f24000d\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"56da08db26f68ad3c85c7db8568db75787252c40d1279c3dc5b4ca5157937d371673cfe670d6baf01323f9d1bb3250e16fadd49acd3697c39a54a1cffee6cc21\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"4ce65875418f902f5d6bdfd85a7ddff7af17bbe3937aeb3111c4d4541ddad019c62f2bb0a6bdea4203823d14edd076b5064749fb8b99032248a738624fabdf09\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "1a7f859c2dd02a8517df423bad50268d56752af10c15615902347de20b524352",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "56da08db26f68ad3c85c7db8568db75787252c40d1279c3dc5b4ca5157937d371673cfe670d6baf01323f9d1bb3250e16fadd49acd3697c39a54a1cffee6cc21"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "4ce65875418f902f5d6bdfd85a7ddff7af17bbe3937aeb3111c4d4541ddad019c62f2bb0a6bdea4203823d14edd076b5064749fb8b99032248a738624fabdf09"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"1a7f859c2dd02a8517df423bad50268d56752af10c15615902347de20b524352\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "7e93fa434be41ac94e64913dc7d33e7aebb28a32cfebc0db357ffd2801c25f68",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6",
+              "sig": "1c5caebc392d3339fed4304eefe8dc274cece241ac2a311ae8531a47d3daf956280eba3faf0866f6c094bbeccfc4234eb592785b1895b20837886cba6f24000d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 9,
+              "of": [
+                {
+                  "alg": "ed25519",
+                  "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+                },
+                {
+                  "alg": "p256",
+                  "key": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515"
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee"
+                },
+                {
+                  "alg": "p256",
+                  "key": "0336282f3d2e1e23692220f25ba7d592660ef87b75ae30d090ffb1e1b9c058fc35"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "0372cf7cb39ed4923fc6fb8ecf1378a1e2e1aa227f8bc4ffb4a4d1952ea6f621ba"
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "bb35305a0a1abba66cb97d5399bc7812826bd45e63f82eb77418e4590ab61f27"
+                },
+                {
+                  "alg": "p256",
+                  "key": "030a8fca6163c4fe8b2cddd9e023fdc7198e0c1b1b8d9fbe631a2567d93dcd95ce"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "02cbb564281e25b93e3467b41d85b2fce17db2c09107a6d241df49d61a69859504"
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "98c03ae3b08628a11ce1c907853329f49bd6f8e2803763e4dabae7a7e7fac92c"
+                },
+                {
+                  "alg": "p256",
+                  "key": "03cb8a67ead366633b65e7e9a686c48093bce12d4a062a7921373f3e41ae1fc3cf"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "03c92ac829ba7433cf2a89a7a9e53e2dca9bdd41605489008fca3578c7d0b76640"
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "261a66b6b445e587d587a5a453727ec5c7e691f71e026f7ca1ffb14e4f864699"
+                },
+                {
+                  "alg": "p256",
+                  "key": "03be5291c7110c5ac7e3615eb9d8d0954cd6e00ecb3cc92ad057c2ea80bc424f9c"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "03b174987f92523bae1007ff3177414b65a9a631e771628ef7a7baf4a659a66889"
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "4f82907d047bf731501cdec3b00e8c41308f3dce6f5edf80a604d325011aab83"
+                }
+              ]
+            },
+            "id": "b88bc71ed353e2f2e499b08e8a4db6ebb9e98fbe59785b79e6f90edf9cc83775",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "secp256k1",
+            "key": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515"
+          },
+          {
+            "alg": "secp256k1",
+            "key": "02cbb564281e25b93e3467b41d85b2fce17db2c09107a6d241df49d61a69859504"
+          },
+          {
+            "alg": "p256",
+            "key": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51"
+          },
+          {
+            "alg": "p256",
+            "key": "030a8fca6163c4fe8b2cddd9e023fdc7198e0c1b1b8d9fbe631a2567d93dcd95ce"
+          },
+          {
+            "alg": "p256",
+            "key": "0336282f3d2e1e23692220f25ba7d592660ef87b75ae30d090ffb1e1b9c058fc35"
+          },
+          {
+            "alg": "secp256k1",
+            "key": "0372cf7cb39ed4923fc6fb8ecf1378a1e2e1aa227f8bc4ffb4a4d1952ea6f621ba"
+          },
+          {
+            "alg": "ed25519",
+            "key": "bb35305a0a1abba66cb97d5399bc7812826bd45e63f82eb77418e4590ab61f27"
+          },
+          {
+            "alg": "ed25519",
+            "key": "c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee"
+          },
+          {
+            "alg": "ed25519",
+            "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "a group of 16",
+      "rule": "4.members",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"b88bc71ed353e2f2e499b08e8a4db6ebb9e98fbe59785b79e6f90edf9cc83775\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\",\"sig\":\"f6f024f7bda251bb6065eb7ff04df7815c6be46c7b7c3c4799b54dc8a84efe13603d1125842f9733ea74e36d3b6d1834a0d8f9ad3485217ab37e611b688099b2\"},{\"by\":\"02cbb564281e25b93e3467b41d85b2fce17db2c09107a6d241df49d61a69859504\",\"sig\":\"78193deb6d50c0202d0b75a9f0228562723f2f6c8cc5a62207938cb974c1e9bb4f90411f44d315bbdb019633ede16d0d03f09dec4705afece3d0c435485c35c8\"},{\"by\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\",\"sig\":\"157e766782306c98b4ce8b5523b94c33e32d565a0f180e8a5d4eb575f0529b340a48d1d76c03bccc604ec5b11c148085a1b638178cc61324c7ee01e8a94001e9\"},{\"by\":\"030a8fca6163c4fe8b2cddd9e023fdc7198e0c1b1b8d9fbe631a2567d93dcd95ce\",\"sig\":\"112c46b29d477c887f4a630e33c9819b1d303dabf2e207ed0f107630bd3d36d87e917cc36c39253e7997b6d40ea26f346888d96bc67dfcdea7bc05c1307ef071\"},{\"by\":\"0336282f3d2e1e23692220f25ba7d592660ef87b75ae30d090ffb1e1b9c058fc35\",\"sig\":\"7b1e22ed24609fb2cc74c382cf547ff614b6271156ebd3584e1f91af870d11dc2c61ac547d8e3f29f57a0d2adee498e7a99d932f156180952762bd0f6ec31e6a\"},{\"by\":\"0372cf7cb39ed4923fc6fb8ecf1378a1e2e1aa227f8bc4ffb4a4d1952ea6f621ba\",\"sig\":\"db9159e83660bb1e563014c2f726a912a66305f9fe3b63a894402a14e1b8b8be2573c61dc5c774f7f867996dc433d6d00b64f0a5ceef61f437402dea87e2db45\"},{\"by\":\"bb35305a0a1abba66cb97d5399bc7812826bd45e63f82eb77418e4590ab61f27\",\"sig\":\"c14d46caef0e1718f157697dea8f9a1aac07c063e51e3d955c110764beca6650d0cc1555a95b43e03819c0b9ce948b6b1c038522e9456222441357138936cc0d\"},{\"by\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\",\"sig\":\"a16bdcdadf58a185945fa1202e64850860050fd0dfcd114b7e24a66b1312471b6a69f6a905fb4acd86450c585e8be040d191c166f81238d777ae3fcdbaaf9d00\"},{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"2e1f5b39ec46acb43717ac282c924c2b55f8aaea3d1eed8ff9300bbc633d2549708e667186f3636b9168b5a55b32fce819849c09112d6cccb49f472738082d06\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":9,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"},{\"alg\":\"p256\",\"key\":\"0336282f3d2e1e23692220f25ba7d592660ef87b75ae30d090ffb1e1b9c058fc35\"},{\"alg\":\"secp256k1\",\"key\":\"0372cf7cb39ed4923fc6fb8ecf1378a1e2e1aa227f8bc4ffb4a4d1952ea6f621ba\"},{\"alg\":\"ed25519\",\"key\":\"bb35305a0a1abba66cb97d5399bc7812826bd45e63f82eb77418e4590ab61f27\"},{\"alg\":\"p256\",\"key\":\"030a8fca6163c4fe8b2cddd9e023fdc7198e0c1b1b8d9fbe631a2567d93dcd95ce\"},{\"alg\":\"secp256k1\",\"key\":\"02cbb564281e25b93e3467b41d85b2fce17db2c09107a6d241df49d61a69859504\"},{\"alg\":\"ed25519\",\"key\":\"98c03ae3b08628a11ce1c907853329f49bd6f8e2803763e4dabae7a7e7fac92c\"},{\"alg\":\"p256\",\"key\":\"03cb8a67ead366633b65e7e9a686c48093bce12d4a062a7921373f3e41ae1fc3cf\"},{\"alg\":\"secp256k1\",\"key\":\"03c92ac829ba7433cf2a89a7a9e53e2dca9bdd41605489008fca3578c7d0b76640\"},{\"alg\":\"ed25519\",\"key\":\"261a66b6b445e587d587a5a453727ec5c7e691f71e026f7ca1ffb14e4f864699\"},{\"alg\":\"p256\",\"key\":\"03be5291c7110c5ac7e3615eb9d8d0954cd6e00ecb3cc92ad057c2ea80bc424f9c\"},{\"alg\":\"secp256k1\",\"key\":\"03b174987f92523bae1007ff3177414b65a9a631e771628ef7a7baf4a659a66889\"},{\"alg\":\"ed25519\",\"key\":\"4f82907d047bf731501cdec3b00e8c41308f3dce6f5edf80a604d325011aab83\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"78d39c04308b7266bf03ef615765fd496b75885c07bffb52f7558c61f2c975c856a31512d1161f4bb5a73d273f0c1fcf2663c08ce35e960389b8e21fcc54e810\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"3676957a1877a510ff89b33630ba258f5f718372ba93bf3fd005736b5b937b0ef2525634d7b6c693feb18849b6f119a4d92419ac88bc2b5dd5272c19cb89b60a\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":9,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"},{\"alg\":\"p256\",\"key\":\"0336282f3d2e1e23692220f25ba7d592660ef87b75ae30d090ffb1e1b9c058fc35\"},{\"alg\":\"secp256k1\",\"key\":\"0372cf7cb39ed4923fc6fb8ecf1378a1e2e1aa227f8bc4ffb4a4d1952ea6f621ba\"},{\"alg\":\"ed25519\",\"key\":\"bb35305a0a1abba66cb97d5399bc7812826bd45e63f82eb77418e4590ab61f27\"},{\"alg\":\"p256\",\"key\":\"030a8fca6163c4fe8b2cddd9e023fdc7198e0c1b1b8d9fbe631a2567d93dcd95ce\"},{\"alg\":\"secp256k1\",\"key\":\"02cbb564281e25b93e3467b41d85b2fce17db2c09107a6d241df49d61a69859504\"},{\"alg\":\"ed25519\",\"key\":\"98c03ae3b08628a11ce1c907853329f49bd6f8e2803763e4dabae7a7e7fac92c\"},{\"alg\":\"p256\",\"key\":\"03cb8a67ead366633b65e7e9a686c48093bce12d4a062a7921373f3e41ae1fc3cf\"},{\"alg\":\"secp256k1\",\"key\":\"03c92ac829ba7433cf2a89a7a9e53e2dca9bdd41605489008fca3578c7d0b76640\"},{\"alg\":\"ed25519\",\"key\":\"261a66b6b445e587d587a5a453727ec5c7e691f71e026f7ca1ffb14e4f864699\"},{\"alg\":\"p256\",\"key\":\"03be5291c7110c5ac7e3615eb9d8d0954cd6e00ecb3cc92ad057c2ea80bc424f9c\"},{\"alg\":\"secp256k1\",\"key\":\"03b174987f92523bae1007ff3177414b65a9a631e771628ef7a7baf4a659a66889\"},{\"alg\":\"ed25519\",\"key\":\"4f82907d047bf731501cdec3b00e8c41308f3dce6f5edf80a604d325011aab83\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "b88bc71ed353e2f2e499b08e8a4db6ebb9e98fbe59785b79e6f90edf9cc83775",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "78d39c04308b7266bf03ef615765fd496b75885c07bffb52f7558c61f2c975c856a31512d1161f4bb5a73d273f0c1fcf2663c08ce35e960389b8e21fcc54e810"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "3676957a1877a510ff89b33630ba258f5f718372ba93bf3fd005736b5b937b0ef2525634d7b6c693feb18849b6f119a4d92419ac88bc2b5dd5272c19cb89b60a"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"b88bc71ed353e2f2e499b08e8a4db6ebb9e98fbe59785b79e6f90edf9cc83775\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "9d1f08bb3d69b6050bfdb71d619483fc76a9fd6268fd9f2c85f57980f2cd63e5",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515",
+              "sig": "f6f024f7bda251bb6065eb7ff04df7815c6be46c7b7c3c4799b54dc8a84efe13603d1125842f9733ea74e36d3b6d1834a0d8f9ad3485217ab37e611b688099b2"
+            },
+            {
+              "by": "02cbb564281e25b93e3467b41d85b2fce17db2c09107a6d241df49d61a69859504",
+              "sig": "78193deb6d50c0202d0b75a9f0228562723f2f6c8cc5a62207938cb974c1e9bb4f90411f44d315bbdb019633ede16d0d03f09dec4705afece3d0c435485c35c8"
+            },
+            {
+              "by": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51",
+              "sig": "157e766782306c98b4ce8b5523b94c33e32d565a0f180e8a5d4eb575f0529b340a48d1d76c03bccc604ec5b11c148085a1b638178cc61324c7ee01e8a94001e9"
+            },
+            {
+              "by": "030a8fca6163c4fe8b2cddd9e023fdc7198e0c1b1b8d9fbe631a2567d93dcd95ce",
+              "sig": "112c46b29d477c887f4a630e33c9819b1d303dabf2e207ed0f107630bd3d36d87e917cc36c39253e7997b6d40ea26f346888d96bc67dfcdea7bc05c1307ef071"
+            },
+            {
+              "by": "0336282f3d2e1e23692220f25ba7d592660ef87b75ae30d090ffb1e1b9c058fc35",
+              "sig": "7b1e22ed24609fb2cc74c382cf547ff614b6271156ebd3584e1f91af870d11dc2c61ac547d8e3f29f57a0d2adee498e7a99d932f156180952762bd0f6ec31e6a"
+            },
+            {
+              "by": "0372cf7cb39ed4923fc6fb8ecf1378a1e2e1aa227f8bc4ffb4a4d1952ea6f621ba",
+              "sig": "db9159e83660bb1e563014c2f726a912a66305f9fe3b63a894402a14e1b8b8be2573c61dc5c774f7f867996dc433d6d00b64f0a5ceef61f437402dea87e2db45"
+            },
+            {
+              "by": "bb35305a0a1abba66cb97d5399bc7812826bd45e63f82eb77418e4590ab61f27",
+              "sig": "c14d46caef0e1718f157697dea8f9a1aac07c063e51e3d955c110764beca6650d0cc1555a95b43e03819c0b9ce948b6b1c038522e9456222441357138936cc0d"
+            },
+            {
+              "by": "c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee",
+              "sig": "a16bdcdadf58a185945fa1202e64850860050fd0dfcd114b7e24a66b1312471b6a69f6a905fb4acd86450c585e8be040d191c166f81238d777ae3fcdbaaf9d00"
+            },
+            {
+              "by": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6",
+              "sig": "2e1f5b39ec46acb43717ac282c924c2b55f8aaea3d1eed8ff9300bbc633d2549708e667186f3636b9168b5a55b32fce819849c09112d6cccb49f472738082d06"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "a group of 17",
+      "rule": "4.members",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"ef8f8454a742c2103fd735027c56ba52657e112a41fd1bbcf962acbe12f21840\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"a53ff4cd40f546f14d07263ce1b3892eae34dbdbb374c1cd06bed82268294b490f2940aca965ed23818ef48b5fa8cfe84b035416b7df9a78b49586f806397705\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"},{\"alg\":\"p256\",\"key\":\"0336282f3d2e1e23692220f25ba7d592660ef87b75ae30d090ffb1e1b9c058fc35\"},{\"alg\":\"secp256k1\",\"key\":\"0372cf7cb39ed4923fc6fb8ecf1378a1e2e1aa227f8bc4ffb4a4d1952ea6f621ba\"},{\"alg\":\"ed25519\",\"key\":\"bb35305a0a1abba66cb97d5399bc7812826bd45e63f82eb77418e4590ab61f27\"},{\"alg\":\"p256\",\"key\":\"030a8fca6163c4fe8b2cddd9e023fdc7198e0c1b1b8d9fbe631a2567d93dcd95ce\"},{\"alg\":\"secp256k1\",\"key\":\"02cbb564281e25b93e3467b41d85b2fce17db2c09107a6d241df49d61a69859504\"},{\"alg\":\"ed25519\",\"key\":\"98c03ae3b08628a11ce1c907853329f49bd6f8e2803763e4dabae7a7e7fac92c\"},{\"alg\":\"p256\",\"key\":\"03cb8a67ead366633b65e7e9a686c48093bce12d4a062a7921373f3e41ae1fc3cf\"},{\"alg\":\"secp256k1\",\"key\":\"03c92ac829ba7433cf2a89a7a9e53e2dca9bdd41605489008fca3578c7d0b76640\"},{\"alg\":\"ed25519\",\"key\":\"261a66b6b445e587d587a5a453727ec5c7e691f71e026f7ca1ffb14e4f864699\"},{\"alg\":\"p256\",\"key\":\"03be5291c7110c5ac7e3615eb9d8d0954cd6e00ecb3cc92ad057c2ea80bc424f9c\"},{\"alg\":\"secp256k1\",\"key\":\"03b174987f92523bae1007ff3177414b65a9a631e771628ef7a7baf4a659a66889\"},{\"alg\":\"ed25519\",\"key\":\"4f82907d047bf731501cdec3b00e8c41308f3dce6f5edf80a604d325011aab83\"},{\"alg\":\"p256\",\"key\":\"025961303e6b7c9abbbdeff67bf95fb7646220df80aa5733e4d4a462bc3eefb6fd\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"bcdad5b3a81e3983cb643c82bfbef35e66258f6f43e520092a6193e0d4bd3b2e528fb73c28f9696298f73934893a1fb6dddef135ce3d1a63a8f096a8a7a9a513\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"8785d14adf2d3da30b79dc8e4ebd86f73fb6d4856f2a95b922feaa725bc2a84ba44d8d8d9829af3ba6eb91bbd39527310ef08074b8d9ee0d26b4de4bdc71520f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "grant",
+      "expect": "malformed",
+      "name": "a group of nobody",
+      "rule": "4.members",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"50880de9cdf61fc6433269022519ed2ac2a7deed1f7a4c77f2e20e2e0e347cab1a7971437d26d95088156b0cf1f4dff932b6746dca186752a590b16395e8dff8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ceb5a64914053101a52c71ebabc450b1b522ccff5b7f6a1191690d351422a45117a2713a0769fdefc0e350b136c5283066ce612603ff6e45a5994f4b63bb9f0b\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 1,
+              "of": [
+                {
+                  "need": 2,
+                  "of": [
+                    {
+                      "alg": "ed25519",
+                      "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51"
+                    }
+                  ]
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515"
+                }
+              ]
+            },
+            "id": "544ab71a6a87cc76ace77612b46f9daf5a543dd456450725d3fee437959e2b0f",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "p256",
+            "key": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51"
+          },
+          {
+            "alg": "ed25519",
+            "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "both of a group inside",
+      "rule": "4.two-deep",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"544ab71a6a87cc76ace77612b46f9daf5a543dd456450725d3fee437959e2b0f\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\",\"sig\":\"e0ef8ca3cb44be0ed26aacbedfe588578b8bc74e9f9feca37073dc0f3f317f510de371da7e962746841a318ec8db6073bc9d5a6f282fb0470ce783643347b16e\"},{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"715c13392e1e1e385c110ac9ab44ea79b56f2e1b89b77b5ae303434433677d45c6fbb443e8c3c9b27cc3b7e45da99a0e6fe924671388b70c0d8d2c9814595600\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"need\":2,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"}]},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"25e44b88750b4ea4f1f4e78de1f75c5b979dd2f61412b1aa35f6b7c8e7111b0741b6e83125a94d0b55090713944ed58c9b879ecc4d285a93f59b1b300db62fa0\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"d08af62629434aadd7ff663e6a23e0db3e36c3423170346cee9a380ef87a229ace3facc6752893bf26d33693f9029ea646771c7b29821688ae544da672cc0e0e\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"need\":2,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"}]},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "544ab71a6a87cc76ace77612b46f9daf5a543dd456450725d3fee437959e2b0f",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "25e44b88750b4ea4f1f4e78de1f75c5b979dd2f61412b1aa35f6b7c8e7111b0741b6e83125a94d0b55090713944ed58c9b879ecc4d285a93f59b1b300db62fa0"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "d08af62629434aadd7ff663e6a23e0db3e36c3423170346cee9a380ef87a229ace3facc6752893bf26d33693f9029ea646771c7b29821688ae544da672cc0e0e"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"544ab71a6a87cc76ace77612b46f9daf5a543dd456450725d3fee437959e2b0f\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "1a942aae646afb69208942bfdc00eccc4e1086192d19d6d37d8fae6b53c80aa5",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51",
+              "sig": "e0ef8ca3cb44be0ed26aacbedfe588578b8bc74e9f9feca37073dc0f3f317f510de371da7e962746841a318ec8db6073bc9d5a6f282fb0470ce783643347b16e"
+            },
+            {
+              "by": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6",
+              "sig": "715c13392e1e1e385c110ac9ab44ea79b56f2e1b89b77b5ae303434433677d45c6fbb443e8c3c9b27cc3b7e45da99a0e6fe924671388b70c0d8d2c9814595600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 1,
+              "of": [
+                {
+                  "need": 2,
+                  "of": [
+                    {
+                      "alg": "ed25519",
+                      "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51"
+                    }
+                  ]
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515"
+                }
+              ]
+            },
+            "id": "544ab71a6a87cc76ace77612b46f9daf5a543dd456450725d3fee437959e2b0f",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "secp256k1",
+            "key": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "the one key beside a group",
+      "rule": "4.two-deep",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"544ab71a6a87cc76ace77612b46f9daf5a543dd456450725d3fee437959e2b0f\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\",\"sig\":\"21652c32f62c8ebc521a3e6d2985d62b1be15b1ff3f7ea29d62365faf317927c6410d35d3942f18f2c0abf32758d16ff1d342521ccc6e38aae481238ab241000\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"need\":2,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"}]},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"25e44b88750b4ea4f1f4e78de1f75c5b979dd2f61412b1aa35f6b7c8e7111b0741b6e83125a94d0b55090713944ed58c9b879ecc4d285a93f59b1b300db62fa0\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"d08af62629434aadd7ff663e6a23e0db3e36c3423170346cee9a380ef87a229ace3facc6752893bf26d33693f9029ea646771c7b29821688ae544da672cc0e0e\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"need\":2,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"}]},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "544ab71a6a87cc76ace77612b46f9daf5a543dd456450725d3fee437959e2b0f",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "25e44b88750b4ea4f1f4e78de1f75c5b979dd2f61412b1aa35f6b7c8e7111b0741b6e83125a94d0b55090713944ed58c9b879ecc4d285a93f59b1b300db62fa0"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "d08af62629434aadd7ff663e6a23e0db3e36c3423170346cee9a380ef87a229ace3facc6752893bf26d33693f9029ea646771c7b29821688ae544da672cc0e0e"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"544ab71a6a87cc76ace77612b46f9daf5a543dd456450725d3fee437959e2b0f\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "1a942aae646afb69208942bfdc00eccc4e1086192d19d6d37d8fae6b53c80aa5",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515",
+              "sig": "21652c32f62c8ebc521a3e6d2985d62b1be15b1ff3f7ea29d62365faf317927c6410d35d3942f18f2c0abf32758d16ff1d342521ccc6e38aae481238ab241000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "groups three deep",
+      "rule": "4.two-deep",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b071a6a222d78e30f66dedbb5a1202ee8af0546ffba85ed334c5dc60197f958\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\",\"sig\":\"58825e26a72c80ffdddb2b027da2f0558e5126d46e80aa750236fde7bf714eb3335e7fa888d02a0ac6fb7bb54a8d0ade2974c02028a8e2268db88ea68aa7320b\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"need\":1,\"of\":[{\"need\":2,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"}]},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"}]},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"58c30c9c21c90a1d10da6ccfab174848a3b3e8f2490509c96a1cc7a229260bb46fec4d04629441cfa4d15e679c3467aac9598ff89abe17120d2ef3abe7a5d28a\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"145bd1579483fac9b86be23ed74b434b5d36fc27da6264054129a2ebc09c4645f6e583ead7193eee95c719187610963f62891831ed7b5dfa34740ac6373cef0d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "a group inside that needs more than it has, beside a good key",
+      "rule": "4.need",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"82c39c5cbf9c26c4a5999c0317d9ae4a0a3a9e7c1abddb5bf5910a59217269ce\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"ceb8b989cc2283f8b754f5d6187e1e941b6d6109e584f85b75febbf5aa61c377b8295787ec5677ba2266b354bf815a04dcd270632e97afe4b93300c6fe2d0200\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},{\"need\":3,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"}]}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"12c4bf830ef997ec2ae70bfe874ae8983a2b5f183f025561c5c2547fcbbc63b40b158f47ecf11f2f184345c8ab61eaff48f8fc397da43ec45dbdd221a0370817\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"232f401f0f28cc9cf853dba0321099a345186a16edabc45b71bcd52fea2737b41005c5c0115ffb12e3297b8ee38c39c9c67f72eb447abdcebf0d7ff3f061cf0f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "a group inside that needs nobody, beside a good key",
+      "rule": "4.need",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"43decce6a4c7d57178beb629e6ae961e8cab44f08a90412817ce1d872e307701\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"7fb750090b7f73f90e217af993c1afbb25bee022b61a15d2ac1a47d3c7382ba98e370917faa157010e298617a2146d373916fe641d0f59c279cb0035be62fa02\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},{\"need\":0,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"}]}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"c7b5e2ac8d72c79971a213ffeea5d8e24a1b189ceff7fe8a15c125a3f0ce42990214795f22d31c6f939af9225aa80ddecda42bae874e22bfa81a08071ae1837a\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"3160802b1c9c13ab4ef10f94578a0048dbdf62bc60881c6c91c41c9483ecef0c8edd666c9fd5300b108db7dddc564057709e0766080a2e687b63da191a843207\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "a group of nobody inside, beside a good key",
+      "rule": "4.members",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"7763ca0c782df60d7a72507ec29bd180a11bd092ad405ef5b86613a94c1ce99e\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"e31be9bf80f95102882dbef73b810afa5d6ea0ec0fb6598401fc231c78bfe823a8ab5dcf5220d39f0cda8306e79bab58ee2af0c20c95c2689828bbc765ea050f\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},{\"need\":1,\"of\":[]}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"a9341d061e2851b4fc2f88fc404593361c56b835fa3df805c4173de6c48f4fd512725b664c39147e14dd42a593a8386e9363ad8e3d159d37671765f819356a90\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ea3c601047ebab55055cd71e3a48c237a603fae0052d9cb882ba6fc13a0cdb5d9f1fb64dffac2c1ba44b85bcd79e17116975066d841787ff3efb1985699e0400\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "grant",
+      "expect": "malformed",
+      "name": "a holder that is only a key's text",
+      "rule": "4.signer",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"096f05233661fd8aed6c4a2056d563e8d0ee195323b56f9273f7a44f9d86801b13808b742d6c8eb16c523a02ad005a6a7452cdafa961a32d73a9643a5f44c3e6\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"e0f9f415239e34838dac8ac1c2a44c34de8b4da36d072d3e80bde1ae2a40bf981f5a68356908ee2fc6f11ee417e274d99cb8b777c03c40c709beb4fd52bc910f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    },
+    {
+      "check": "grant",
+      "expect": "malformed",
+      "name": "a holder that is a list of keys",
+      "rule": "4.signer",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":[{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}],\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"378cecb54ee8298935b7b6ef967088768f1b435cecf675dd215cdd3487467957269ef567af7072bf4949b1155f52502b53c2fb3235f8032b8c928f69c829fe82\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"736992489b281c195b42eb47cabc40bb68281fe229086a29229350cb5e1cd9081820339d4175add0a76e3f4e8757c1d837663568022ac9d17e85f028d338e70e\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    },
+    {
+      "check": "grant",
+      "expect": "malformed",
+      "name": "a holder that is a key and a group at once",
+      "rule": "4.signer",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"06d3752c3476186088dad31db8dbcc233a746f8b278df2f3989b4d47bdeec79c6982f6cfb8f1bea8b75086889e569ce77fe199cbdb546716ec55d478a5f607c0\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"c7d607cca6ca45354aa1a7b49043c723c0e29b770fbaedc2a54940c8631f3ef6e83c444cbe8968ee811f288f2af136d002be6f4cb89c071e97346bde1a0b1704\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 1,
+              "of": [
+                {
+                  "need": 1,
+                  "of": [
+                    {
+                      "alg": "ed25519",
+                      "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51"
+                    },
+                    {
+                      "alg": "secp256k1",
+                      "key": "02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515"
+                    },
+                    {
+                      "alg": "ed25519",
+                      "key": "c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "0336282f3d2e1e23692220f25ba7d592660ef87b75ae30d090ffb1e1b9c058fc35"
+                    },
+                    {
+                      "alg": "secp256k1",
+                      "key": "0372cf7cb39ed4923fc6fb8ecf1378a1e2e1aa227f8bc4ffb4a4d1952ea6f621ba"
+                    },
+                    {
+                      "alg": "ed25519",
+                      "key": "bb35305a0a1abba66cb97d5399bc7812826bd45e63f82eb77418e4590ab61f27"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "030a8fca6163c4fe8b2cddd9e023fdc7198e0c1b1b8d9fbe631a2567d93dcd95ce"
+                    },
+                    {
+                      "alg": "secp256k1",
+                      "key": "02cbb564281e25b93e3467b41d85b2fce17db2c09107a6d241df49d61a69859504"
+                    },
+                    {
+                      "alg": "ed25519",
+                      "key": "98c03ae3b08628a11ce1c907853329f49bd6f8e2803763e4dabae7a7e7fac92c"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "03cb8a67ead366633b65e7e9a686c48093bce12d4a062a7921373f3e41ae1fc3cf"
+                    },
+                    {
+                      "alg": "secp256k1",
+                      "key": "03c92ac829ba7433cf2a89a7a9e53e2dca9bdd41605489008fca3578c7d0b76640"
+                    },
+                    {
+                      "alg": "ed25519",
+                      "key": "261a66b6b445e587d587a5a453727ec5c7e691f71e026f7ca1ffb14e4f864699"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "03be5291c7110c5ac7e3615eb9d8d0954cd6e00ecb3cc92ad057c2ea80bc424f9c"
+                    },
+                    {
+                      "alg": "secp256k1",
+                      "key": "03b174987f92523bae1007ff3177414b65a9a631e771628ef7a7baf4a659a66889"
+                    },
+                    {
+                      "alg": "ed25519",
+                      "key": "4f82907d047bf731501cdec3b00e8c41308f3dce6f5edf80a604d325011aab83"
+                    }
+                  ]
+                },
+                {
+                  "need": 1,
+                  "of": [
+                    {
+                      "alg": "p256",
+                      "key": "025961303e6b7c9abbbdeff67bf95fb7646220df80aa5733e4d4a462bc3eefb6fd"
+                    },
+                    {
+                      "alg": "secp256k1",
+                      "key": "02b86125ea1a3c7e8685442c1263502219ebc7a30dbeadf8c33dae0e84e9882b2c"
+                    },
+                    {
+                      "alg": "ed25519",
+                      "key": "3958305df7d0e49604d65c73f342d7802e1d4d18de51bb4610b057b37c7cfa0a"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "02883d321c425f45e939402c40281c7d8afe14b4d9824ede554d7c355ed986f2a0"
+                    },
+                    {
+                      "alg": "secp256k1",
+                      "key": "03afe988c6680f1f07666f60a35a421c917e3d1b5d0aa0172a121e73aca168dad7"
+                    },
+                    {
+                      "alg": "ed25519",
+                      "key": "c9231a3437cb25150f22a00319ecfe97d53bbed1e3b1807b7b843b50bb006888"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "0334a94121923d6ee943ee1485fdc989a0c5d0855bec3a8c3170724db191819187"
+                    },
+                    {
+                      "alg": "secp256k1",
+                      "key": "03ffbbc839dbc61cd772d15c7f535e6cd0bfdf26d4338718cc6dae366a29a87a09"
+                    },
+                    {
+                      "alg": "ed25519",
+                      "key": "9dc93ad1b8fd202a6d80541fb0c82be16f1f92dd310b6dc69f3a0bbfa8e720f3"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "037f70457bc25303760497f0c58992292af0d0d52c2c1846700096db4f3888663b"
+                    },
+                    {
+                      "alg": "secp256k1",
+                      "key": "03f1d856d6278abc83e3321ee911f43ad740dd95344a31658c19413e82e5153ee5"
+                    },
+                    {
+                      "alg": "ed25519",
+                      "key": "bf30485f2e4b5ed9c64b11ec1e6aa3c3ec575f9ebca139604dc27397d3738013"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "02abafeac8690371bfbc534bfb875b802d03257bf628c9d2d51a7201672982d4b3"
+                    },
+                    {
+                      "alg": "secp256k1",
+                      "key": "0362bf862217e680930464e6b304f507bd5265d0d74c9aedb1a640e204f609aa5e"
+                    },
+                    {
+                      "alg": "ed25519",
+                      "key": "4e6daef2aa42d8a7e72ab0d3e1064212772fd10597760be38cb49544b947592a"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "034246fd8c75c049168f87b875e64f8ed619586c7ee14c981a109825d5fa2c7f43"
+                    }
+                  ]
+                }
+              ]
+            },
+            "id": "006d32b11c9b16818d5875508b2185f24fa1da918b301320122129482c101e65",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "ed25519",
+            "key": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "32 keys in all",
+      "rule": "4.keys",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"006d32b11c9b16818d5875508b2185f24fa1da918b301320122129482c101e65\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"3ee7cd818a89233e37621045f3239501966e4bb357dbb5a78d76ed35d643f77a4bfe08d7ed983e8799de618d84576f7c69c44eb3c2ec2d4e4ffcc5224f655d0e\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"},{\"alg\":\"p256\",\"key\":\"0336282f3d2e1e23692220f25ba7d592660ef87b75ae30d090ffb1e1b9c058fc35\"},{\"alg\":\"secp256k1\",\"key\":\"0372cf7cb39ed4923fc6fb8ecf1378a1e2e1aa227f8bc4ffb4a4d1952ea6f621ba\"},{\"alg\":\"ed25519\",\"key\":\"bb35305a0a1abba66cb97d5399bc7812826bd45e63f82eb77418e4590ab61f27\"},{\"alg\":\"p256\",\"key\":\"030a8fca6163c4fe8b2cddd9e023fdc7198e0c1b1b8d9fbe631a2567d93dcd95ce\"},{\"alg\":\"secp256k1\",\"key\":\"02cbb564281e25b93e3467b41d85b2fce17db2c09107a6d241df49d61a69859504\"},{\"alg\":\"ed25519\",\"key\":\"98c03ae3b08628a11ce1c907853329f49bd6f8e2803763e4dabae7a7e7fac92c\"},{\"alg\":\"p256\",\"key\":\"03cb8a67ead366633b65e7e9a686c48093bce12d4a062a7921373f3e41ae1fc3cf\"},{\"alg\":\"secp256k1\",\"key\":\"03c92ac829ba7433cf2a89a7a9e53e2dca9bdd41605489008fca3578c7d0b76640\"},{\"alg\":\"ed25519\",\"key\":\"261a66b6b445e587d587a5a453727ec5c7e691f71e026f7ca1ffb14e4f864699\"},{\"alg\":\"p256\",\"key\":\"03be5291c7110c5ac7e3615eb9d8d0954cd6e00ecb3cc92ad057c2ea80bc424f9c\"},{\"alg\":\"secp256k1\",\"key\":\"03b174987f92523bae1007ff3177414b65a9a631e771628ef7a7baf4a659a66889\"},{\"alg\":\"ed25519\",\"key\":\"4f82907d047bf731501cdec3b00e8c41308f3dce6f5edf80a604d325011aab83\"}]},{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"025961303e6b7c9abbbdeff67bf95fb7646220df80aa5733e4d4a462bc3eefb6fd\"},{\"alg\":\"secp256k1\",\"key\":\"02b86125ea1a3c7e8685442c1263502219ebc7a30dbeadf8c33dae0e84e9882b2c\"},{\"alg\":\"ed25519\",\"key\":\"3958305df7d0e49604d65c73f342d7802e1d4d18de51bb4610b057b37c7cfa0a\"},{\"alg\":\"p256\",\"key\":\"02883d321c425f45e939402c40281c7d8afe14b4d9824ede554d7c355ed986f2a0\"},{\"alg\":\"secp256k1\",\"key\":\"03afe988c6680f1f07666f60a35a421c917e3d1b5d0aa0172a121e73aca168dad7\"},{\"alg\":\"ed25519\",\"key\":\"c9231a3437cb25150f22a00319ecfe97d53bbed1e3b1807b7b843b50bb006888\"},{\"alg\":\"p256\",\"key\":\"0334a94121923d6ee943ee1485fdc989a0c5d0855bec3a8c3170724db191819187\"},{\"alg\":\"secp256k1\",\"key\":\"03ffbbc839dbc61cd772d15c7f535e6cd0bfdf26d4338718cc6dae366a29a87a09\"},{\"alg\":\"ed25519\",\"key\":\"9dc93ad1b8fd202a6d80541fb0c82be16f1f92dd310b6dc69f3a0bbfa8e720f3\"},{\"alg\":\"p256\",\"key\":\"037f70457bc25303760497f0c58992292af0d0d52c2c1846700096db4f3888663b\"},{\"alg\":\"secp256k1\",\"key\":\"03f1d856d6278abc83e3321ee911f43ad740dd95344a31658c19413e82e5153ee5\"},{\"alg\":\"ed25519\",\"key\":\"bf30485f2e4b5ed9c64b11ec1e6aa3c3ec575f9ebca139604dc27397d3738013\"},{\"alg\":\"p256\",\"key\":\"02abafeac8690371bfbc534bfb875b802d03257bf628c9d2d51a7201672982d4b3\"},{\"alg\":\"secp256k1\",\"key\":\"0362bf862217e680930464e6b304f507bd5265d0d74c9aedb1a640e204f609aa5e\"},{\"alg\":\"ed25519\",\"key\":\"4e6daef2aa42d8a7e72ab0d3e1064212772fd10597760be38cb49544b947592a\"},{\"alg\":\"p256\",\"key\":\"034246fd8c75c049168f87b875e64f8ed619586c7ee14c981a109825d5fa2c7f43\"}]}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"be06b1f9fd1f26ea5147121bd1c2ce17f6d4141d95194dd199d8d5f9705b0cc766683fbcd575f5fa9cb2a9db54c3dca779c20118129cf3f84500185ec66b6749\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"472749ec600f740eddc20161ba1cf9a363d9f9aee7a68a9f37119fea4c5fdc1509d815295b06e3bd81d5973d5157e0447a52798b01a1aacfe19347af7c50070e\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"},{\"alg\":\"p256\",\"key\":\"0336282f3d2e1e23692220f25ba7d592660ef87b75ae30d090ffb1e1b9c058fc35\"},{\"alg\":\"secp256k1\",\"key\":\"0372cf7cb39ed4923fc6fb8ecf1378a1e2e1aa227f8bc4ffb4a4d1952ea6f621ba\"},{\"alg\":\"ed25519\",\"key\":\"bb35305a0a1abba66cb97d5399bc7812826bd45e63f82eb77418e4590ab61f27\"},{\"alg\":\"p256\",\"key\":\"030a8fca6163c4fe8b2cddd9e023fdc7198e0c1b1b8d9fbe631a2567d93dcd95ce\"},{\"alg\":\"secp256k1\",\"key\":\"02cbb564281e25b93e3467b41d85b2fce17db2c09107a6d241df49d61a69859504\"},{\"alg\":\"ed25519\",\"key\":\"98c03ae3b08628a11ce1c907853329f49bd6f8e2803763e4dabae7a7e7fac92c\"},{\"alg\":\"p256\",\"key\":\"03cb8a67ead366633b65e7e9a686c48093bce12d4a062a7921373f3e41ae1fc3cf\"},{\"alg\":\"secp256k1\",\"key\":\"03c92ac829ba7433cf2a89a7a9e53e2dca9bdd41605489008fca3578c7d0b76640\"},{\"alg\":\"ed25519\",\"key\":\"261a66b6b445e587d587a5a453727ec5c7e691f71e026f7ca1ffb14e4f864699\"},{\"alg\":\"p256\",\"key\":\"03be5291c7110c5ac7e3615eb9d8d0954cd6e00ecb3cc92ad057c2ea80bc424f9c\"},{\"alg\":\"secp256k1\",\"key\":\"03b174987f92523bae1007ff3177414b65a9a631e771628ef7a7baf4a659a66889\"},{\"alg\":\"ed25519\",\"key\":\"4f82907d047bf731501cdec3b00e8c41308f3dce6f5edf80a604d325011aab83\"}]},{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"025961303e6b7c9abbbdeff67bf95fb7646220df80aa5733e4d4a462bc3eefb6fd\"},{\"alg\":\"secp256k1\",\"key\":\"02b86125ea1a3c7e8685442c1263502219ebc7a30dbeadf8c33dae0e84e9882b2c\"},{\"alg\":\"ed25519\",\"key\":\"3958305df7d0e49604d65c73f342d7802e1d4d18de51bb4610b057b37c7cfa0a\"},{\"alg\":\"p256\",\"key\":\"02883d321c425f45e939402c40281c7d8afe14b4d9824ede554d7c355ed986f2a0\"},{\"alg\":\"secp256k1\",\"key\":\"03afe988c6680f1f07666f60a35a421c917e3d1b5d0aa0172a121e73aca168dad7\"},{\"alg\":\"ed25519\",\"key\":\"c9231a3437cb25150f22a00319ecfe97d53bbed1e3b1807b7b843b50bb006888\"},{\"alg\":\"p256\",\"key\":\"0334a94121923d6ee943ee1485fdc989a0c5d0855bec3a8c3170724db191819187\"},{\"alg\":\"secp256k1\",\"key\":\"03ffbbc839dbc61cd772d15c7f535e6cd0bfdf26d4338718cc6dae366a29a87a09\"},{\"alg\":\"ed25519\",\"key\":\"9dc93ad1b8fd202a6d80541fb0c82be16f1f92dd310b6dc69f3a0bbfa8e720f3\"},{\"alg\":\"p256\",\"key\":\"037f70457bc25303760497f0c58992292af0d0d52c2c1846700096db4f3888663b\"},{\"alg\":\"secp256k1\",\"key\":\"03f1d856d6278abc83e3321ee911f43ad740dd95344a31658c19413e82e5153ee5\"},{\"alg\":\"ed25519\",\"key\":\"bf30485f2e4b5ed9c64b11ec1e6aa3c3ec575f9ebca139604dc27397d3738013\"},{\"alg\":\"p256\",\"key\":\"02abafeac8690371bfbc534bfb875b802d03257bf628c9d2d51a7201672982d4b3\"},{\"alg\":\"secp256k1\",\"key\":\"0362bf862217e680930464e6b304f507bd5265d0d74c9aedb1a640e204f609aa5e\"},{\"alg\":\"ed25519\",\"key\":\"4e6daef2aa42d8a7e72ab0d3e1064212772fd10597760be38cb49544b947592a\"},{\"alg\":\"p256\",\"key\":\"034246fd8c75c049168f87b875e64f8ed619586c7ee14c981a109825d5fa2c7f43\"}]}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "006d32b11c9b16818d5875508b2185f24fa1da918b301320122129482c101e65",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "be06b1f9fd1f26ea5147121bd1c2ce17f6d4141d95194dd199d8d5f9705b0cc766683fbcd575f5fa9cb2a9db54c3dca779c20118129cf3f84500185ec66b6749"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "472749ec600f740eddc20161ba1cf9a363d9f9aee7a68a9f37119fea4c5fdc1509d815295b06e3bd81d5973d5157e0447a52798b01a1aacfe19347af7c50070e"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"006d32b11c9b16818d5875508b2185f24fa1da918b301320122129482c101e65\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "7d03f98c1e82282405cf01e0b78f636c5687423065b5c99328f7952e7af18d0c",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6",
+              "sig": "3ee7cd818a89233e37621045f3239501966e4bb357dbb5a78d76ed35d643f77a4bfe08d7ed983e8799de618d84576f7c69c44eb3c2ec2d4e4ffcc5224f655d0e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "33 keys in all",
+      "rule": "4.keys",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"9bb2e0656985665dcf44e7e716e2900ca0f9e4b99190d0cbe9840eb07c354f15\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"697639ead221c58ea431526ebcaed006e83b120aa3403cd79b8e50c21e1068009a997cf96d7fabc34d0c94e41541194febf5e9161876445c38e96f06e01b4c00\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"},{\"alg\":\"ed25519\",\"key\":\"c83b889addb361e350a38e5c26835a74d8ea0679df812991703d459368515bee\"},{\"alg\":\"p256\",\"key\":\"0336282f3d2e1e23692220f25ba7d592660ef87b75ae30d090ffb1e1b9c058fc35\"},{\"alg\":\"secp256k1\",\"key\":\"0372cf7cb39ed4923fc6fb8ecf1378a1e2e1aa227f8bc4ffb4a4d1952ea6f621ba\"},{\"alg\":\"ed25519\",\"key\":\"bb35305a0a1abba66cb97d5399bc7812826bd45e63f82eb77418e4590ab61f27\"},{\"alg\":\"p256\",\"key\":\"030a8fca6163c4fe8b2cddd9e023fdc7198e0c1b1b8d9fbe631a2567d93dcd95ce\"},{\"alg\":\"secp256k1\",\"key\":\"02cbb564281e25b93e3467b41d85b2fce17db2c09107a6d241df49d61a69859504\"},{\"alg\":\"ed25519\",\"key\":\"98c03ae3b08628a11ce1c907853329f49bd6f8e2803763e4dabae7a7e7fac92c\"},{\"alg\":\"p256\",\"key\":\"03cb8a67ead366633b65e7e9a686c48093bce12d4a062a7921373f3e41ae1fc3cf\"}]},{\"need\":1,\"of\":[{\"alg\":\"secp256k1\",\"key\":\"03c92ac829ba7433cf2a89a7a9e53e2dca9bdd41605489008fca3578c7d0b76640\"},{\"alg\":\"ed25519\",\"key\":\"261a66b6b445e587d587a5a453727ec5c7e691f71e026f7ca1ffb14e4f864699\"},{\"alg\":\"p256\",\"key\":\"03be5291c7110c5ac7e3615eb9d8d0954cd6e00ecb3cc92ad057c2ea80bc424f9c\"},{\"alg\":\"secp256k1\",\"key\":\"03b174987f92523bae1007ff3177414b65a9a631e771628ef7a7baf4a659a66889\"},{\"alg\":\"ed25519\",\"key\":\"4f82907d047bf731501cdec3b00e8c41308f3dce6f5edf80a604d325011aab83\"},{\"alg\":\"p256\",\"key\":\"025961303e6b7c9abbbdeff67bf95fb7646220df80aa5733e4d4a462bc3eefb6fd\"},{\"alg\":\"secp256k1\",\"key\":\"02b86125ea1a3c7e8685442c1263502219ebc7a30dbeadf8c33dae0e84e9882b2c\"},{\"alg\":\"ed25519\",\"key\":\"3958305df7d0e49604d65c73f342d7802e1d4d18de51bb4610b057b37c7cfa0a\"},{\"alg\":\"p256\",\"key\":\"02883d321c425f45e939402c40281c7d8afe14b4d9824ede554d7c355ed986f2a0\"},{\"alg\":\"secp256k1\",\"key\":\"03afe988c6680f1f07666f60a35a421c917e3d1b5d0aa0172a121e73aca168dad7\"},{\"alg\":\"ed25519\",\"key\":\"c9231a3437cb25150f22a00319ecfe97d53bbed1e3b1807b7b843b50bb006888\"}]},{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0334a94121923d6ee943ee1485fdc989a0c5d0855bec3a8c3170724db191819187\"},{\"alg\":\"secp256k1\",\"key\":\"03ffbbc839dbc61cd772d15c7f535e6cd0bfdf26d4338718cc6dae366a29a87a09\"},{\"alg\":\"ed25519\",\"key\":\"9dc93ad1b8fd202a6d80541fb0c82be16f1f92dd310b6dc69f3a0bbfa8e720f3\"},{\"alg\":\"p256\",\"key\":\"037f70457bc25303760497f0c58992292af0d0d52c2c1846700096db4f3888663b\"},{\"alg\":\"secp256k1\",\"key\":\"03f1d856d6278abc83e3321ee911f43ad740dd95344a31658c19413e82e5153ee5\"},{\"alg\":\"ed25519\",\"key\":\"bf30485f2e4b5ed9c64b11ec1e6aa3c3ec575f9ebca139604dc27397d3738013\"},{\"alg\":\"p256\",\"key\":\"02abafeac8690371bfbc534bfb875b802d03257bf628c9d2d51a7201672982d4b3\"},{\"alg\":\"secp256k1\",\"key\":\"0362bf862217e680930464e6b304f507bd5265d0d74c9aedb1a640e204f609aa5e\"},{\"alg\":\"ed25519\",\"key\":\"4e6daef2aa42d8a7e72ab0d3e1064212772fd10597760be38cb49544b947592a\"},{\"alg\":\"p256\",\"key\":\"034246fd8c75c049168f87b875e64f8ed619586c7ee14c981a109825d5fa2c7f43\"},{\"alg\":\"secp256k1\",\"key\":\"0340b3458fe425e6fab5c377bcefe8a9e4bf04278b128a180ffca95f6e4eff327b\"}]}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"7edeaae13a431eba2baeb1a1c9b444b9a60a6f45f6dc50be66431d7529e03a5e3deafc4163dde25a68a32bb31493323e666d8fba7f5ac2bd40b048c0a8454fdf\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"9ffd6833e595ba7d5991451a5c919b70ea13ecab901e3527f2370d93be0ecbf2ddf09f02f3daa6e3dc3e8fee5630e22622f3e07323180e7d76ea2ef9ed93a104\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 2,
+              "of": [
+                {
+                  "need": 1,
+                  "of": [
+                    {
+                      "alg": "p256",
+                      "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+                    }
+                  ]
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+                }
+              ]
+            },
+            "id": "2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "p256",
+            "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+          },
+          {
+            "alg": "ed25519",
+            "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "one person's phone, and another person",
+      "rule": "4.person",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\",\"sig\":\"6861ac6e840a5034ae8d0c879737baf59e7b3bd576f12f958febf1b20c7962b6467c8c3ee6dd921e34df3ed5aca313fdf3ab6be9556ef22379ac30c8d5175179\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "b3562d369982b0afaeff572f8b78ddeec173fbb1e1a7ff0a66e9b45933c4bc7c",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a",
+              "sig": "6861ac6e840a5034ae8d0c879737baf59e7b3bd576f12f958febf1b20c7962b6467c8c3ee6dd921e34df3ed5aca313fdf3ab6be9556ef22379ac30c8d5175179"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "not_enough",
+      "name": "one person twice, by phone and laptop",
+      "rule": "4.person",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\",\"sig\":\"6501da9cb8bc5ed65c91850ef2bdf02ff71d1c858ed3d1442e47353ccd2bf70147e09807742930b6ab1c4d3f1d60b30966d40f3e0e0e71c183e68f697e1d7bb0\"},{\"by\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\",\"sig\":\"6861ac6e840a5034ae8d0c879737baf59e7b3bd576f12f958febf1b20c7962b6467c8c3ee6dd921e34df3ed5aca313fdf3ab6be9556ef22379ac30c8d5175179\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 2,
+              "of": [
+                {
+                  "need": 1,
+                  "of": [
+                    {
+                      "alg": "p256",
+                      "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+                    }
+                  ]
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+                }
+              ]
+            },
+            "id": "2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "p256",
+            "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+          },
+          {
+            "alg": "p256",
+            "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+          },
+          {
+            "alg": "ed25519",
+            "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "one person by phone and laptop, and another",
+      "rule": "4.person",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\",\"sig\":\"6501da9cb8bc5ed65c91850ef2bdf02ff71d1c858ed3d1442e47353ccd2bf70147e09807742930b6ab1c4d3f1d60b30966d40f3e0e0e71c183e68f697e1d7bb0\"},{\"by\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\",\"sig\":\"6861ac6e840a5034ae8d0c879737baf59e7b3bd576f12f958febf1b20c7962b6467c8c3ee6dd921e34df3ed5aca313fdf3ab6be9556ef22379ac30c8d5175179\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "b3562d369982b0afaeff572f8b78ddeec173fbb1e1a7ff0a66e9b45933c4bc7c",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58",
+              "sig": "6501da9cb8bc5ed65c91850ef2bdf02ff71d1c858ed3d1442e47353ccd2bf70147e09807742930b6ab1c4d3f1d60b30966d40f3e0e0e71c183e68f697e1d7bb0"
+            },
+            {
+              "by": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a",
+              "sig": "6861ac6e840a5034ae8d0c879737baf59e7b3bd576f12f958febf1b20c7962b6467c8c3ee6dd921e34df3ed5aca313fdf3ab6be9556ef22379ac30c8d5175179"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "not_enough",
+      "name": "one of a person's two keys, both needed",
+      "rule": "4.all",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"544ab71a6a87cc76ace77612b46f9daf5a543dd456450725d3fee437959e2b0f\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\",\"sig\":\"715c13392e1e1e385c110ac9ab44ea79b56f2e1b89b77b5ae303434433677d45c6fbb443e8c3c9b27cc3b7e45da99a0e6fe924671388b70c0d8d2c9814595600\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"need\":2,\"of\":[{\"alg\":\"ed25519\",\"key\":\"e881311fee2762441abdf9c880174f612a4d063e8f2398383805f12ebf7407b6\"},{\"alg\":\"p256\",\"key\":\"02e2d47c423b85b0153dad45cd4eb0a095b81736672ec333f171bd5c61ed2b0e51\"}]},{\"alg\":\"secp256k1\",\"key\":\"02024775a65bc78b56e27313d5d4f690a36086a2e9b16c30d45ea67d9d516ed515\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"25e44b88750b4ea4f1f4e78de1f75c5b979dd2f61412b1aa35f6b7c8e7111b0741b6e83125a94d0b55090713944ed58c9b879ecc4d285a93f59b1b300db62fa0\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"d08af62629434aadd7ff663e6a23e0db3e36c3423170346cee9a380ef87a229ace3facc6752893bf26d33693f9029ea646771c7b29821688ae544da672cc0e0e\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "a key twice in a group",
+      "rule": "4.twice",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"09de9d74fab66e05f5d9fb897af55f6021ca901d6e844e138ed9db554332860b\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"70ae1f4be8301bdceadff5a78779009a13386bde89c5e86864e1cd7b4dadd5ace38dd1417d4b8099d45a8f029048e33b4fce538bf23f67eeb5d55f52355fe10b\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"6c47014427ca8ca56ecd42f9c690235b9f976eed0e5938e53d0a3e24e34e0aa803ce075447754299c64e518149dd2b7d3e4e4f04dd697e4a9388c67b9e967e90\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"3d4949b521a4feb3461765a08a5d4b76c00fbcfcd7149b88c4b86b8f964570602a18c9c4e814ae6effa79d6910cb1ec220875758a1cac9c781f429d3b1609a06\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "a key twice, once in a group inside",
+      "rule": "4.twice",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"cce9ad4abd392057f921e62af96da424be9b25333b4626ae3ebca518148c82b7\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"c8c2980b81aa9e73fefefca96a4eeefd7cf13f32a798aa9eea05c7f53d8ae6f183b995ecc4af3e6df9e0df57a1e6903b7b0a816b6fab0f559a1022ab0654f506\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"need\":1,\"of\":[{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"}]}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"632decbaaacc7c9cb2a903ef75c6483e661cdf341d3fe904788d6546eb88dbd33667c29ab468e69e4a93ca3083c0d4aabb1df4849697a3deceb7b9418f3ce0fe\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"b6dbb32a89ba0a1ff0fbf2794cca79b4522e5fa0cea5b98790ed86d7f68996ab877ab37951dd24ed0a2d0bcb44e6c284c442432a2d4cde4e50cc193bf3b7580d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "one key text as two kinds",
+      "rule": "4.twice",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"d12a731af18e975b4a8127fa174c04a7e91db01fa800ff6d7e42f753b8204b76\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"c4f8a4239ee6983c1cd025430c72be795b4d953e58468fcc87ab864adf292937a91de8d20ba8fe9709fd3bc9108bad0a5a519ab939f86a3c22ff4496253ae502\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},{\"alg\":\"p256\",\"key\":\"0251628c7442e48bd4f8476fe269642adcd21459e3765e17da390877997a260469\"},{\"alg\":\"secp256k1\",\"key\":\"0251628c7442e48bd4f8476fe269642adcd21459e3765e17da390877997a260469\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"ae4d184d30529e16d2a20f44bb1f2ff22a931b13f010ad26fd1c88f12d076d007236e6aa12eba86f412bf65aeb68c0589c1c138989093d040a0edf6ae2c981c3\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"19810e5a04122b0367bea11620e23363fbe23697d077b086a33adbf87ad62048c229f13ad9473b0348877fb43bbee66d0b75aed2f7adae5dde613d8e81bf9108\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "a signature by itself, not in a list",
+      "rule": "4.list",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"e15c52f827cc6066afcda627d6578553af2afd63ee5379715701f0f6b5679bce0e91cf90123ba3611fb6ddf55f733d65ac4f30cba790bd57dd50ea7118b6830b\"},\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "signatures not sorted",
+      "rule": "4.sorted",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"},{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"d49cb8582c2fa4a2339236f2554ce5ccd2450baa236400354c0d9b0dd44a62df386fb34a09e4489dec89f12ac38ecffdb230202837fb0093178014f636974cdc\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "a signature twice",
+      "rule": "4.sorted",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "malformed",
+      "name": "a signature twice beside enough others",
+      "rule": "4.sorted",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"d49cb8582c2fa4a2339236f2554ce5ccd2450baa236400354c0d9b0dd44a62df386fb34a09e4489dec89f12ac38ecffdb230202837fb0093178014f636974cdc\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "bad_signature",
+      "name": "a signature by a stranger",
+      "rule": "4.by",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"25689146abe035eddb5ea7d320a9880814b0d7cf54024682c8c00939c7932057\",\"sig\":\"d2d4c27c96a6f71fb80bfaa7e45e4afbb15714cf2acaffca449fe0a5eca1af6f59290e297e1b038659350cc86979172a2c3a0615a787fe50b038e8aac4a70605\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "bad_signature",
+      "name": "a stranger's signature beside enough good ones",
+      "rule": "4.by",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"d49cb8582c2fa4a2339236f2554ce5ccd2450baa236400354c0d9b0dd44a62df386fb34a09e4489dec89f12ac38ecffdb230202837fb0093178014f636974cdc\"},{\"by\":\"25689146abe035eddb5ea7d320a9880814b0d7cf54024682c8c00939c7932057\",\"sig\":\"17844a7d431466b9eb3ca8eb1d2fb1d8b57b85aa8aae900513628072afc348e431bb9a0cbba9e9140d3cdeea1368d2ba92280bf17264bd1185389797409d0d08\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "bad_signature",
+      "name": "a good signature under another member's key",
+      "rule": "4.by",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"d49cb8582c2fa4a2339236f2554ce5ccd2450baa236400354c0d9b0dd44a62df386fb34a09e4489dec89f12ac38ecffdb230202837fb0093178014f636974cdc\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "bad_signature",
+      "name": "a bad signature beside enough good ones",
+      "rule": "4.beside",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"d49cb8582c2fa4a2339236f2554ce5ccd2450baa236400354c0d9b0dd44a62df386fb34a09e4489dec89f12ac38ecffdb230202837fb0093178014f636974cdc\"},{\"by\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\",\"sig\":\"cf6ce20954c7f52fd5a0e93eda6839273d5221f89178d6db2ccb2dfdb717be4a66b70bd7b5251435e66741e6bd41d46aab4f0eaf19f7d330563888e07eed60bb\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "not_enough",
+      "name": "one of two",
+      "rule": "4.enough",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "not_enough",
+      "name": "no signature at all",
+      "rule": "4.enough",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "not_enough",
+      "name": "no signature by a single key",
+      "rule": "4.enough",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "grant",
+      "expect": "not_enough",
+      "name": "one of the organization's two on a layer",
+      "rule": "4.enough",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"a7954125cf4f43c76d9590f5f7803b63c7b9c176fae6767c693588df7ad8066f0789df03cf2f3a303f717ee4c8cdd13363b88d90f158c2821b0f5fe71b6f8301\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    },
+    {
+      "check": "action",
+      "expect": "bad_signature",
+      "name": "a signature over the JSON alone",
+      "rule": "5.bytes",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"a60abe36da528944beebc60dd9ac1f1642ce148ccda742042a4af0d5db8177724a6a0045e52b63d358b1ca79301dfc937b4f31b6d83ad75cf8f2ecaf6774c70c\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "bad_signature",
+      "name": "a signature for another version",
+      "rule": "5.bytes",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"ee97a0fd7d3522c5ff072e57365cfb74374f79de7a352b8a08b81767b55d9981a92dcc5c9b3389d5039b4b48aa6a2d8380784dc65bb200292be63142c45e3b08\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "bad_signature",
+      "name": "a signature without the line end after the kind",
+      "rule": "5.bytes",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"dafe081dddc3a705d1fccd8955a722436d614dfe0a2ee02ffea499b429931287777719a761b3eb92f837540b8993c7c954273a95bd3a50e28bc6960e86a25700\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "bad_signature",
+      "name": "an action signed as a layer",
+      "rule": "5.kind",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"45e2955dbc6f0dcc13f7d2e02d71ef7441f3321d5ce7d840e3b9e9cdc6dc8d0329d478ecbea3e54d9a6d5b687f2b9123c0974f2e675a2a7a5a5a84939b10ba0a\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "bad_signature",
+      "name": "an action signed as a root",
+      "rule": "5.kind",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"6b1093bcece8c20da45b2120b239c1fc479ccdf689cf674311829662b80887103fb4a4ec8b0adb02f7ffa826535e163679b6603903b16d799c7e6deb22f0a50f\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "bad_signature",
+      "name": "an action signed as a revoke",
+      "rule": "5.kind",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"45756fe66523d136d3a019c704f91f5052b53c0b49999896973d706663a9a3c460fd84cb206e5ba3dcfe09275609922920c8bbf2df2cb4810a9c95ebf2097a02\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "action",
+      "expect": "bad_signature",
+      "name": "an action signed as a revoked",
+      "rule": "5.kind",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"c478d4d7b78e28a4fb7e4aae050e4442c3716f17cc6ffc0afeb6679fd3ba92498f120c3dfb5204aeca34e8672b76a4c6aca989f46d6c8f04abee455d3daa4203\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}"
+    },
+    {
+      "check": "grant",
+      "expect": "bad_signature",
+      "name": "a layer signed as an action",
+      "rule": "5.kind",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"1981b5be77c9ec5aacaa3b04bc401deef188cb76adad800c990559a99cc3aa0c235b55f0700144d1ea476c04796ef84ae4213a975f865094089d808828869f58\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"9998164067369e9c7c1bcc1b369324549336f37704b9bf4a6ba9e067ce3e96a2dee8be11ccf9d0338a2db915bda80f0cdecc579e23b2343167d65503c6d64d0f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    },
+    {
+      "check": "revoke",
+      "expect": "bad_signature",
+      "name": "a revocation signed as a revoked list",
+      "rule": "5.kind",
+      "sent": "{\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1},\"revoke\":{\"id\":\"5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c\",\"org\":\"acme\",\"sigs\":[{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"1a6e57871a7fce88857f6176e9aee839baba591478ead243c711cfbd7fd1fb7a34c567c2905fabb1913e2d53e97569439b1f17f4e6d63a85add6df49ce72b706\"}],\"v\":1}}"
+    },
+    {
+      "check": "revoked",
+      "expect": "bad_signature",
+      "name": "a revoked list signed as a revocation",
+      "rule": "5.kind",
+      "sent": "{\"from\":1798000200,\"ids\":[{\"id\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"until\":1798600000},{\"id\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"until\":1798600000}],\"org\":\"acme\",\"seq\":7,\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"5da798cc723da8713f90028d9cb145eb1f898b7679713cf9676917be73ea7f437397da05b1a58e58a46f308babfd0ba82d88d2d6dca9c46e48cc4f224a0321b7\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"54c4a77b2a4437a9dd510463f5a668fb541dbd9a5146069c1f501c01e388e383b6f704c7657aec7ba90bbdfd8835204bbe40f955c6f847541f2a8e6704f68a07\"}],\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "bad_signature",
+      "name": "a trust record signed as a layer",
+      "rule": "5.kind",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"e81a44b89663832cd49e903f90f8101429b077c1105b6d1774c782ffa72750ab5f7d65bd513c52a60a76d4a95faa3c8dd39c7340faa5dc299145b6c14e20099d\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"f49142f6da22358ae53801ba5c02a1a6d8fb495748b4e5f0a4245e11d2b32b606a4b0f5c7678782cd280c53e793b4d9e4accecb6c05f8fb11cf6b8d2ef601a0e\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"888e6d71b474ddef2db051a984935eee1d0d25a27f5a76d69a07e084ef3b85cfa38fc39e9ba13782420742c871bf2b0be01dcf9907765250353f6144e0837e05\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"916f40d3b02173e38ab7c1c58fd477296a48a2bd7ab9d92bdf5eb98e3e4b54569cb656b13b764d6e02db4ad74c6577a49c0385a94f83949f1cb8c3b37a77dc07\"}],\"v\":1}"
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 2,
+              "of": [
+                {
+                  "need": 1,
+                  "of": [
+                    {
+                      "alg": "p256",
+                      "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+                    }
+                  ]
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+                }
+              ]
+            },
+            "id": "2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "p256",
+            "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+          },
+          {
+            "alg": "ed25519",
+            "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "an action signed by two of three",
+      "rule": "5.id",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\",\"sig\":\"6501da9cb8bc5ed65c91850ef2bdf02ff71d1c858ed3d1442e47353ccd2bf70147e09807742930b6ab1c4d3f1d60b30966d40f3e0e0e71c183e68f697e1d7bb0\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "b3562d369982b0afaeff572f8b78ddeec173fbb1e1a7ff0a66e9b45933c4bc7c",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58",
+              "sig": "6501da9cb8bc5ed65c91850ef2bdf02ff71d1c858ed3d1442e47353ccd2bf70147e09807742930b6ab1c4d3f1d60b30966d40f3e0e0e71c183e68f697e1d7bb0"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 2,
+              "of": [
+                {
+                  "need": 1,
+                  "of": [
+                    {
+                      "alg": "p256",
+                      "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+                    }
+                  ]
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+                }
+              ]
+            },
+            "id": "2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "secp256k1",
+            "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+          },
+          {
+            "alg": "ed25519",
+            "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "the same action signed by another two",
+      "rule": "5.id",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"d49cb8582c2fa4a2339236f2554ce5ccd2450baa236400354c0d9b0dd44a62df386fb34a09e4489dec89f12ac38ecffdb230202837fb0093178014f636974cdc\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "b3562d369982b0afaeff572f8b78ddeec173fbb1e1a7ff0a66e9b45933c4bc7c",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "d49cb8582c2fa4a2339236f2554ce5ccd2450baa236400354c0d9b0dd44a62df386fb34a09e4489dec89f12ac38ecffdb230202837fb0093178014f636974cdc"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "action",
+      "expect": "ok",
+      "gives": {
+        "app": "demo",
+        "body": {
+          "sats": 1000,
+          "to": "the shop"
+        },
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "need": 2,
+              "of": [
+                {
+                  "need": 1,
+                  "of": [
+                    {
+                      "alg": "p256",
+                      "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+                    },
+                    {
+                      "alg": "p256",
+                      "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+                    }
+                  ]
+                },
+                {
+                  "alg": "ed25519",
+                  "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+                },
+                {
+                  "alg": "secp256k1",
+                  "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+                }
+              ]
+            },
+            "id": "2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme",
+        "records": {
+          "app": "demo",
+          "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "keep_until": 1798003760,
+          "org": "acme"
+        },
+        "signed_by": [
+          {
+            "alg": "p256",
+            "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+          },
+          {
+            "alg": "secp256k1",
+            "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+          },
+          {
+            "alg": "ed25519",
+            "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+          }
+        ],
+        "type": "pay"
+      },
+      "name": "the same action signed by all three",
+      "rule": "7.anyone",
+      "sent": "{\"action\":{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"sigs\":[{\"by\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\",\"sig\":\"6501da9cb8bc5ed65c91850ef2bdf02ff71d1c858ed3d1442e47353ccd2bf70147e09807742930b6ab1c4d3f1d60b30966d40f3e0e0e71c183e68f697e1d7bb0\"},{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"d49cb8582c2fa4a2339236f2554ce5ccd2450baa236400354c0d9b0dd44a62df386fb34a09e4489dec89f12ac38ecffdb230202837fb0093178014f636974cdc\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00\"}],\"type\":\"pay\",\"until\":1798003700,\"v\":1},\"grant\":{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"01010101010101010101010101010101\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "4b6997c73c4f9c29cbe66dc6df39b939a2cc3cf1aab700076a16e33cb4f6e0ef0486408ebffe8ee00813326f2592fac382d2ebbf11cb60a481def13d405928c1"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "f267ddfdf22d9ef640fbc826c786dcbf420c4fad003fa2c6dd04c5b3b68576413af4e21c062dfd2ba875e291a860a50df5bc860c9e93fc5aa41a760a1863d60d"
+            }
+          ]
+        },
+        {
+          "bytes": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"sats\":1000,\"to\":\"the shop\"},\"from\":1798000100,\"grant\":\"2b4699026411ac3b33e87d7474104833ad0277ad84490441790b69cbc0e66bf2\",\"id\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"type\":\"pay\",\"until\":1798003700,\"v\":1}",
+          "id": "b3562d369982b0afaeff572f8b78ddeec173fbb1e1a7ff0a66e9b45933c4bc7c",
+          "kind": "action",
+          "sigs": [
+            {
+              "by": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58",
+              "sig": "6501da9cb8bc5ed65c91850ef2bdf02ff71d1c858ed3d1442e47353ccd2bf70147e09807742930b6ab1c4d3f1d60b30966d40f3e0e0e71c183e68f697e1d7bb0"
+            },
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "d49cb8582c2fa4a2339236f2554ce5ccd2450baa236400354c0d9b0dd44a62df386fb34a09e4489dec89f12ac38ecffdb230202837fb0093178014f636974cdc"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "f9c20424f3e863a102c4ac7f02b3ec56dfa628c35c67fe2a48182ce9ea561f7185efa0d7d44e2e746b5b960c165894b11c620da6a13c3f11e29340e18c0dde00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+#!/bin/sh
+# Who may use the tunnel.
+#
+#   mac add <name> <its WireGuard public key>   what to paste on that Mac
+#   mac remove <name>                           cut off at once
+#   mac list
+#   mac clear                                   drop all that people stored
+#
+# The private key stays on the Mac: WireGuard makes it there.
+set -eu
+umask 077
+NET=${TUNNEL_NET:-10.77.0}
+MACS=/tunnel/macs
+# Their files are nobody's, and root has no right here to read another's.
+nobody() { setpriv --reuid 65532 --regid 65532 --clear-groups "$@"; }
+die() { echo "$1" >&2; exit 1; }
+name() {
+  case "$1" in '' | *[!a-z0-9-]*) die "a name is a-z, 0-9 and -" ;; esac
+  [ ${#1} -le 40 ] || die "that name is too long"
+}
+
+case "${1:-}" in
+  add)
+    [ $# = 3 ] || die "usage: mac add <name> <WireGuard public key>"
+    name "$2"
+    case "$3" in *[!A-Za-z0-9+/=]*) key='' ;; *) key=$3 ;; esac
+    echo "$key" | grep -Eqx '[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=' || die "that is not a WireGuard public key"
+    [ "$3" != "$(wg show wg0 public-key)" ] || die "that is this server's own key"
+    [ -n "${ENDPOINT:-}" ] || die "ENDPOINT is not set: this server's address as a Mac reaches it, host:port"
+    runner=$(nobody cat /runner/runner.json | tr -d '\n')
+    server=$(echo "$runner" | sed -n 's/.*"server": *"\([a-z0-9-]*\)".*/\1/p')
+    key=$(echo "$runner" | sed -n 's/.*"sign_key": *"\([0-9a-f]*\)".*/\1/p')
+    [ -n "$server" ] && [ ${#key} = 64 ] || die "the runner has not made its keys yet"
+    token=$(nobody cat /config/store-token)
+    if grep -q "^$2 " "$MACS"; then
+      grep -Fqx "$2 $3 $(sed -n "s/^$2 .* //p" "$MACS")" "$MACS" || die "$2 is there with another key: mac remove $2"
+    else
+      # One key has one address: a second name for it would move the first's.
+      ! grep -Fq " $3 " "$MACS" || die "that key is there under another name"
+      host=2
+      while grep -q " $host\$" "$MACS"; do host=$((host + 1)); done
+      [ "$host" -lt 255 ] || die "no room for another"
+      wg set wg0 peer "$3" allowed-ips "$NET.$host/32"
+      echo "$2 $3 $host" >>"$MACS"
+    fi
+    host=$(sed -n "s/^$2 .* //p" "$MACS")
+    ours=$(wg show wg0 public-key)
+    tunnel=$(printf '{"address":"%s.%s","peer":"%s","endpoint":"%s"}' "$NET" "$host" "$ours" "$ENDPOINT")
+    code=$(printf '{"url":"http://%s.1:8080","token":"%s","server":"%s","key":"%s","tunnel":%s}' "$NET" "$token" "$server" "$key" "$tunnel" |
+      base64 | tr -d '\n=' | tr '+/' '-_')
+    cat <<TXT
+The connection code. In Peel, paste it under Account > Connections > Add
+server, and that is all. Keep it to yourself:
+
+srun1_$code
+
+Without Peel: the same code goes in strut, and this in the WireGuard app,
+below the PrivateKey line of a new tunnel:
+
+Address = $NET.$host/32
+
+[Peer]
+PublicKey = $ours
+Endpoint = $ENDPOINT
+AllowedIPs = $NET.1/32
+TXT
+    ;;
+  remove)
+    [ $# = 2 ] || die "usage: mac remove <name>"
+    name "$2"
+    key=$(sed -n "s/^$2 \([^ ]*\) .*/\1/p" "$MACS")
+    [ -n "$key" ] || die "no $2 here"
+    grep -v "^$2 " "$MACS" >"$MACS.new" || true
+    mv "$MACS.new" "$MACS"
+    wg set wg0 peer "$key" remove
+    echo "$2 is cut off"
+    ;;
+  list)
+    while read -r who key _; do
+      at=$(wg show wg0 latest-handshakes | awk -v k="$key" '$1 == k { print $2 }')
+      [ "${at:-0}" = 0 ] && seen=never || seen=$(date -u -d "@$at" '+%Y-%m-%d %H:%M UTC')
+      echo "$who  last seen: $seen"
+    done <"$MACS"
+    ;;
+  clear)
+    # Not the reports, which only the runner writes.
+    for what in workflows secrets proposals requests declined revokes revoked.json; do
+      nobody rm -rf "/data/servers/${SERVER:?}/$what"
+    done
+    cat <<TXT
+Cleared. Now restart this container, which counts what is left, and publish
+what the runner does and what was revoked again.
+TXT
+    ;;
+  *) die "usage: mac add <name> <WireGuard public key> | mac remove <name> | mac list | mac clear" ;;
+esac

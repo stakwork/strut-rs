@@ -1,0 +1,454 @@
+[
+  {
+    "grant": {
+      "app": "strut-run",
+      "layers": [
+        {
+          "from": 1796040000,
+          "holder": {
+            "alg": "ed25519",
+            "key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+          },
+          "nonce": "01010101010101010101010101010101",
+          "pass": 2,
+          "proof": "sign",
+          "sigs": [
+            {
+              "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+              "sig": "f68556a13adc34e7e0b5c1aa792a80c23833bd0470e47c034818967fc86a763f71c78c25a168526b4d6bcd5d9a1a17a3ffb3d3b1579e6497e929e1eaa437c10d"
+            }
+          ],
+          "terms": {
+            "levels": [
+              "look",
+              "fix",
+              "author"
+            ],
+            "servers": [
+              "lsp"
+            ],
+            "who": "Alice"
+          },
+          "until": 1827489600
+        }
+      ],
+      "org": "demo",
+      "v": 1
+    },
+    "layers": [
+      {
+        "id": "322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80",
+        "signing_text": "baklava/v1/layer\n{\"app\":\"strut-run\",\"layer\":{\"from\":1796040000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"terms\":{\"levels\":[\"look\",\"fix\",\"author\"],\"servers\":[\"lsp\"],\"who\":\"Alice\"},\"until\":1827489600},\"org\":\"demo\",\"prev\":\"\",\"v\":1}"
+      }
+    ],
+    "name": "a person",
+    "signers": [
+      "alice"
+    ]
+  },
+  {
+    "grant": {
+      "app": "strut-run",
+      "layers": [
+        {
+          "from": 1796040000,
+          "holder": {
+            "alg": "ed25519",
+            "key": "204040e364c10f2bec9c1fe500a1cd4c247c89d650a01ed7e82caba867877c21"
+          },
+          "nonce": "02020202020202020202020202020202",
+          "pass": 1,
+          "proof": "sign",
+          "sigs": [
+            {
+              "by": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+              "sig": "4d607c5f42735df61fbfc57d8d8276ce17e57188d4b335de96cbd525031103550b424dca3b6b2f9d2d1f814ebc127c10a7c506a61a7804e364ddbb8784509a08"
+            }
+          ],
+          "terms": {
+            "levels": [
+              "look",
+              "fix",
+              "author"
+            ],
+            "servers": [
+              "lsp"
+            ],
+            "who": "Bob"
+          },
+          "until": 1827489600
+        }
+      ],
+      "org": "demo",
+      "v": 1
+    },
+    "layers": [
+      {
+        "id": "8b9ebf7bf9851bba385a9b4b8f2763adac01af60368a7a8e01651bfe43f88365",
+        "signing_text": "baklava/v1/layer\n{\"app\":\"strut-run\",\"layer\":{\"from\":1796040000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"204040e364c10f2bec9c1fe500a1cd4c247c89d650a01ed7e82caba867877c21\"},\"nonce\":\"02020202020202020202020202020202\",\"pass\":1,\"proof\":\"sign\",\"terms\":{\"levels\":[\"look\",\"fix\",\"author\"],\"servers\":[\"lsp\"],\"who\":\"Bob\"},\"until\":1827489600},\"org\":\"demo\",\"prev\":\"\",\"v\":1}"
+      }
+    ],
+    "name": "the other person",
+    "signers": [
+      "bob"
+    ]
+  },
+  {
+    "grant": {
+      "app": "strut-run",
+      "layers": [
+        {
+          "from": 1796040000,
+          "holder": {
+            "alg": "ed25519",
+            "key": "884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b"
+          },
+          "nonce": "03030303030303030303030303030303",
+          "pass": 0,
+          "proof": "sign",
+          "sigs": [
+            {
+              "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+              "sig": "3022ca1a82a53a0658466c83ca86b329ace2e9ce72c8014729a13ec84ba5533628bc6151ece0d38e1e3927341282fef7c7e5535f662596956a262b39959a8901"
+            }
+          ],
+          "terms": {
+            "levels": [
+              "look"
+            ],
+            "servers": [
+              "lsp"
+            ],
+            "who": "Watcher"
+          },
+          "until": 1827489600
+        }
+      ],
+      "org": "demo",
+      "v": 1
+    },
+    "layers": [
+      {
+        "id": "a5aaaeba346f4ceeddea2e60ba207aa1f45e7445999fee6d527327e9f8b7e75d",
+        "signing_text": "baklava/v1/layer\n{\"app\":\"strut-run\",\"layer\":{\"from\":1796040000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b\"},\"nonce\":\"03030303030303030303030303030303\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"levels\":[\"look\"],\"servers\":[\"lsp\"],\"who\":\"Watcher\"},\"until\":1827489600},\"org\":\"demo\",\"prev\":\"\",\"v\":1}"
+      }
+    ],
+    "name": "an agent that may look",
+    "signers": [
+      "agent"
+    ]
+  },
+  {
+    "grant": {
+      "app": "strut-run",
+      "layers": [
+        {
+          "from": 1796040000,
+          "holder": {
+            "alg": "ed25519",
+            "key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+          },
+          "nonce": "01010101010101010101010101010101",
+          "pass": 2,
+          "proof": "sign",
+          "sigs": [
+            {
+              "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+              "sig": "f68556a13adc34e7e0b5c1aa792a80c23833bd0470e47c034818967fc86a763f71c78c25a168526b4d6bcd5d9a1a17a3ffb3d3b1579e6497e929e1eaa437c10d"
+            }
+          ],
+          "terms": {
+            "levels": [
+              "look",
+              "fix",
+              "author"
+            ],
+            "servers": [
+              "lsp"
+            ],
+            "who": "Alice"
+          },
+          "until": 1827489600
+        },
+        {
+          "from": 1796040000,
+          "holder": {
+            "alg": "ed25519",
+            "key": "884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b"
+          },
+          "nonce": "04040404040404040404040404040404",
+          "pass": 0,
+          "proof": "sign",
+          "sigs": [
+            {
+              "by": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+              "sig": "24b62050bddd81479034c239c168d163ce5c706bac167e81fee0856fac87c253cff9c9c9d09d0d126d1962d9777319b7f73c298937857d0cefbe9d58deea8f07"
+            }
+          ],
+          "terms": {
+            "levels": [
+              "look",
+              "fix"
+            ],
+            "limits": {
+              "sats": 50000
+            },
+            "servers": [
+              "lsp"
+            ],
+            "who": "Night shift",
+            "workflows": [
+              "open-channel"
+            ]
+          },
+          "until": 1827489600
+        }
+      ],
+      "org": "demo",
+      "v": 1
+    },
+    "layers": [
+      {
+        "id": "322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80",
+        "signing_text": "baklava/v1/layer\n{\"app\":\"strut-run\",\"layer\":{\"from\":1796040000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"terms\":{\"levels\":[\"look\",\"fix\",\"author\"],\"servers\":[\"lsp\"],\"who\":\"Alice\"},\"until\":1827489600},\"org\":\"demo\",\"prev\":\"\",\"v\":1}"
+      },
+      {
+        "id": "30b6ed48b6c4112c08afc16b5c0690ef06e206d638b174359382e5f1f5d5e0ff",
+        "signing_text": "baklava/v1/layer\n{\"app\":\"strut-run\",\"layer\":{\"from\":1796040000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b\"},\"nonce\":\"04040404040404040404040404040404\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"levels\":[\"look\",\"fix\"],\"limits\":{\"sats\":50000},\"servers\":[\"lsp\"],\"who\":\"Night shift\",\"workflows\":[\"open-channel\"]},\"until\":1827489600},\"org\":\"demo\",\"prev\":\"322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80\",\"v\":1}"
+      }
+    ],
+    "name": "a person passes less on to an agent",
+    "signers": [
+      "agent"
+    ]
+  },
+  {
+    "grant": {
+      "app": "strut-run",
+      "layers": [
+        {
+          "from": 1796040000,
+          "holder": {
+            "alg": "secp256k1",
+            "key": "031d16453b3ab3132acb0a5bc16cc49690d819a585267a15cd5a064e2a0ad40599"
+          },
+          "nonce": "05050505050505050505050505050505",
+          "pass": 1,
+          "proof": "sign",
+          "sigs": [
+            {
+              "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+              "sig": "13b42322640e891e142110383f889ae71d49e3befc4881ae89b545b09b4c12c72ce817f85f9a499f201a9d5a09b511223902cdc5f1b32d8696eb051a834a600f"
+            }
+          ],
+          "terms": {
+            "levels": [
+              "look",
+              "fix"
+            ],
+            "servers": [
+              "lsp"
+            ],
+            "who": "Carol"
+          },
+          "until": 1827489600
+        }
+      ],
+      "org": "demo",
+      "v": 1
+    },
+    "layers": [
+      {
+        "id": "3f845b46735cee18b61f18c8c2b9591ab280a9de96489c23df8892043027db85",
+        "signing_text": "baklava/v1/layer\n{\"app\":\"strut-run\",\"layer\":{\"from\":1796040000,\"holder\":{\"alg\":\"secp256k1\",\"key\":\"031d16453b3ab3132acb0a5bc16cc49690d819a585267a15cd5a064e2a0ad40599\"},\"nonce\":\"05050505050505050505050505050505\",\"pass\":1,\"proof\":\"sign\",\"terms\":{\"levels\":[\"look\",\"fix\"],\"servers\":[\"lsp\"],\"who\":\"Carol\"},\"until\":1827489600},\"org\":\"demo\",\"prev\":\"\",\"v\":1}"
+      }
+    ],
+    "name": "a secp256k1 key",
+    "signers": [
+      "carol"
+    ]
+  },
+  {
+    "grant": {
+      "app": "strut-run",
+      "layers": [
+        {
+          "from": 1796040000,
+          "holder": {
+            "alg": "secp256k1",
+            "key": "031d16453b3ab3132acb0a5bc16cc49690d819a585267a15cd5a064e2a0ad40599"
+          },
+          "nonce": "05050505050505050505050505050505",
+          "pass": 1,
+          "proof": "sign",
+          "sigs": [
+            {
+              "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+              "sig": "13b42322640e891e142110383f889ae71d49e3befc4881ae89b545b09b4c12c72ce817f85f9a499f201a9d5a09b511223902cdc5f1b32d8696eb051a834a600f"
+            }
+          ],
+          "terms": {
+            "levels": [
+              "look",
+              "fix"
+            ],
+            "servers": [
+              "lsp"
+            ],
+            "who": "Carol"
+          },
+          "until": 1827489600
+        },
+        {
+          "from": 1796040000,
+          "holder": {
+            "alg": "ed25519",
+            "key": "884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b"
+          },
+          "nonce": "06060606060606060606060606060606",
+          "pass": 0,
+          "proof": "sign",
+          "sigs": [
+            {
+              "by": "031d16453b3ab3132acb0a5bc16cc49690d819a585267a15cd5a064e2a0ad40599",
+              "sig": "725b802e5b086541597930d73e6e077d6d44f2036d400d5fd869e1254958896665418a39795f75e91d4353aefcb3a1771756331808239d2cfa13f0a624504509"
+            }
+          ],
+          "terms": {
+            "levels": [
+              "look"
+            ],
+            "servers": [
+              "lsp"
+            ],
+            "who": "Carol's agent"
+          },
+          "until": 1827489600
+        }
+      ],
+      "org": "demo",
+      "v": 1
+    },
+    "layers": [
+      {
+        "id": "3f845b46735cee18b61f18c8c2b9591ab280a9de96489c23df8892043027db85",
+        "signing_text": "baklava/v1/layer\n{\"app\":\"strut-run\",\"layer\":{\"from\":1796040000,\"holder\":{\"alg\":\"secp256k1\",\"key\":\"031d16453b3ab3132acb0a5bc16cc49690d819a585267a15cd5a064e2a0ad40599\"},\"nonce\":\"05050505050505050505050505050505\",\"pass\":1,\"proof\":\"sign\",\"terms\":{\"levels\":[\"look\",\"fix\"],\"servers\":[\"lsp\"],\"who\":\"Carol\"},\"until\":1827489600},\"org\":\"demo\",\"prev\":\"\",\"v\":1}"
+      },
+      {
+        "id": "191d435df78dc6cb09972bb7be0f6da7083f7220faa9839890d28ea01792860e",
+        "signing_text": "baklava/v1/layer\n{\"app\":\"strut-run\",\"layer\":{\"from\":1796040000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b\"},\"nonce\":\"06060606060606060606060606060606\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"levels\":[\"look\"],\"servers\":[\"lsp\"],\"who\":\"Carol's agent\"},\"until\":1827489600},\"org\":\"demo\",\"prev\":\"3f845b46735cee18b61f18c8c2b9591ab280a9de96489c23df8892043027db85\",\"v\":1}"
+      }
+    ],
+    "name": "a layer signed by a secp256k1 key",
+    "signers": [
+      "agent"
+    ]
+  },
+  {
+    "grant": {
+      "app": "strut-run",
+      "layers": [
+        {
+          "from": 1796040000,
+          "holder": {
+            "alg": "p256",
+            "key": "03a4770848014af24384a48447138088f330be23e6a25409539c54527ba6aa6ce0"
+          },
+          "nonce": "07070707070707070707070707070707",
+          "pass": 0,
+          "proof": "sign",
+          "sigs": [
+            {
+              "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+              "sig": "bdaca19b43d3e9fb40b3e31b6823d2ba847c89cf68a156fca92bd28d04274eda621bbd0cd46506799e100799aa091ecc9e8695c8a45328be31fc63b6787ff10d"
+            }
+          ],
+          "terms": {
+            "levels": [
+              "look",
+              "fix"
+            ],
+            "servers": [
+              "lsp"
+            ],
+            "who": "Dave"
+          },
+          "until": 1827489600
+        }
+      ],
+      "org": "demo",
+      "v": 1
+    },
+    "layers": [
+      {
+        "id": "d791df2930fe8476fea344157029d06d5bcb0aa29d787589a434b7239dc98950",
+        "signing_text": "baklava/v1/layer\n{\"app\":\"strut-run\",\"layer\":{\"from\":1796040000,\"holder\":{\"alg\":\"p256\",\"key\":\"03a4770848014af24384a48447138088f330be23e6a25409539c54527ba6aa6ce0\"},\"nonce\":\"07070707070707070707070707070707\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"levels\":[\"look\",\"fix\"],\"servers\":[\"lsp\"],\"who\":\"Dave\"},\"until\":1827489600},\"org\":\"demo\",\"prev\":\"\",\"v\":1}"
+      }
+    ],
+    "name": "a P-256 key",
+    "signers": [
+      "dave"
+    ]
+  },
+  {
+    "grant": {
+      "app": "strut-run",
+      "layers": [
+        {
+          "from": 1796040000,
+          "holder": {
+            "need": 2,
+            "of": [
+              {
+                "alg": "ed25519",
+                "key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+              },
+              {
+                "alg": "secp256k1",
+                "key": "031d16453b3ab3132acb0a5bc16cc49690d819a585267a15cd5a064e2a0ad40599"
+              },
+              {
+                "alg": "p256",
+                "key": "03a4770848014af24384a48447138088f330be23e6a25409539c54527ba6aa6ce0"
+              }
+            ]
+          },
+          "nonce": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "pass": 0,
+          "proof": "sign",
+          "sigs": [
+            {
+              "by": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd",
+              "sig": "e1882116a09b61789856b9bc9eb2188b0a22b020242bf2021b9a231828a3216f8307890615dd4c993b048df1065c8f1468f14f95ecf4f59ecbc82492781c7908"
+            }
+          ],
+          "terms": {
+            "levels": [
+              "look",
+              "fix",
+              "author"
+            ],
+            "servers": [
+              "lsp"
+            ],
+            "who": "Two of three"
+          },
+          "until": 1827489600
+        }
+      ],
+      "org": "demo",
+      "v": 1
+    },
+    "layers": [
+      {
+        "id": "e494f0bcb388ba10dbd30beb2e39f354836fc7da099d4b40797cb0f903096ace",
+        "signing_text": "baklava/v1/layer\n{\"app\":\"strut-run\",\"layer\":{\"from\":1796040000,\"holder\":{\"need\":2,\"of\":[{\"alg\":\"ed25519\",\"key\":\"d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737\"},{\"alg\":\"secp256k1\",\"key\":\"031d16453b3ab3132acb0a5bc16cc49690d819a585267a15cd5a064e2a0ad40599\"},{\"alg\":\"p256\",\"key\":\"03a4770848014af24384a48447138088f330be23e6a25409539c54527ba6aa6ce0\"}]},\"nonce\":\"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"levels\":[\"look\",\"fix\",\"author\"],\"servers\":[\"lsp\"],\"who\":\"Two of three\"},\"until\":1827489600},\"org\":\"demo\",\"prev\":\"\",\"v\":1}"
+      }
+    ],
+    "name": "two of three together",
+    "signers": [
+      "alice",
+      "dave"
+    ]
+  }
+]

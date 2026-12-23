@@ -1,0 +1,1421 @@
+{
+  "rules": [
+    {
+      "good": [
+        "a payment as it must be written",
+        "every kind of character in text",
+        "text that no form changes: two ways to write one letter",
+        "an empty object",
+        "text by itself",
+        "keys sorted"
+      ],
+      "id": "2.same",
+      "refused": [
+        "a space after a colon",
+        "a line end after it all",
+        "a space before it all",
+        "a byte order mark before it all",
+        "something more after it all",
+        "cut short by one character",
+        "keys in another order",
+        "a letter written as an escape",
+        "a letter of a key written as an escape",
+        "a key twice, with the same value",
+        "a key twice, the last one right",
+        "a key twice, the first one right",
+        "a whole number with a point",
+        "a whole number with an exponent",
+        "a number with a plus",
+        "a number that starts with 0",
+        "a zero below zero",
+        "a slash with an escape it does not need",
+        "a control character in capitals",
+        "a line end written the long way",
+        "a delete character written as an escape",
+        "a pair of escapes for one character",
+        "nothing at all",
+        "keys not sorted",
+        "single quotes",
+        "a comma too many",
+        "a comment"
+      ],
+      "says": "refuse them unless the two are identical"
+    },
+    {
+      "good": [],
+      "id": "2.utf8",
+      "refused": [
+        "a byte that is not UTF-8",
+        "a character in more bytes than it needs",
+        "half a pair as bytes",
+        "the first half of a pair alone",
+        "the second half of a pair alone"
+      ],
+      "says": "bytes that are not UTF-8, and strings with a lone surrogate"
+    },
+    {
+      "good": [],
+      "id": "2.null",
+      "refused": [
+        "a null",
+        "a null in a list"
+      ],
+      "says": "`null`, and any number"
+    },
+    {
+      "good": [],
+      "id": "2.whole",
+      "refused": [
+        "a fraction",
+        "a number too small to see",
+        "not a number"
+      ],
+      "says": "any number that is not whole"
+    },
+    {
+      "good": [
+        "the largest number",
+        "the smallest number"
+      ],
+      "id": "2.big",
+      "refused": [
+        "one more than the largest number",
+        "one less than the smallest number",
+        "a number past 64 bits"
+      ],
+      "says": "beyond 2^53 - 1 either way"
+    },
+    {
+      "good": [
+        "a key with every kind of character",
+        "a key of 128 characters"
+      ],
+      "id": "2.key",
+      "refused": [
+        "a key of 129 characters",
+        "an empty key",
+        "a key with a space",
+        "a key with a letter that is not ASCII"
+      ],
+      "says": "an object key that does not match `[A-Za-z0-9_.:/-]{1,128}`"
+    },
+    {
+      "good": [
+        "16 deep"
+      ],
+      "id": "2.deep",
+      "refused": [
+        "17 deep",
+        "17 deep, by objects"
+      ],
+      "says": "nesting deeper than 16"
+    },
+    {
+      "good": [
+        "a message of 64 KiB"
+      ],
+      "id": "2.size",
+      "refused": [
+        "a message of one byte more"
+      ],
+      "says": "more than 64 KiB in all"
+    },
+    {
+      "good": [],
+      "id": "2.field",
+      "refused": [
+        "the message with a field nobody named",
+        "a grant with a field nobody named",
+        "a layer with a field nobody named",
+        "a key with a field nobody named",
+        "a group with a field nobody named",
+        "a signature with a field nobody named",
+        "an action with a field nobody named",
+        "a revocation's message with a field nobody named",
+        "a revocation with a field nobody named",
+        "a revoked list with a field nobody named",
+        "an entry of a revoked list with a field nobody named",
+        "a trust record with a field nobody named",
+        "a token with a field nobody named",
+        "a trust record put there by hand with sigs"
+      ],
+      "says": "a field this document does not name"
+    },
+    {
+      "good": [],
+      "id": "2.missing",
+      "refused": [
+        "the message without its action",
+        "the message without its grant",
+        "a grant without its v",
+        "a grant without its org",
+        "a grant without its app",
+        "a grant without its layers",
+        "a layer without its nonce",
+        "a layer without its from",
+        "a layer without its until",
+        "a layer without its holder",
+        "a layer without its proof",
+        "a layer without its pass",
+        "a layer without its terms",
+        "a key without its alg",
+        "a key without its key",
+        "a group without its need",
+        "a group without its of",
+        "a signature without its by",
+        "a signature without its sig",
+        "an action without its v",
+        "an action without its grant",
+        "an action without its at",
+        "an action without its type",
+        "an action without its id",
+        "an action without its from",
+        "an action without its until",
+        "an action without its body",
+        "a revocation's message without its grant",
+        "a revocation's message without its revoke",
+        "a revocation without its v",
+        "a revocation without its org",
+        "a revocation without its id",
+        "a revoked list without its v",
+        "a revoked list without its org",
+        "a revoked list without its seq",
+        "a revoked list without its from",
+        "a revoked list without its ids",
+        "an entry of a revoked list without its id",
+        "an entry of a revoked list without its until",
+        "a trust record without its v",
+        "a trust record without its org",
+        "a trust record without its seq",
+        "a trust record without its prev",
+        "a trust record without its grants",
+        "a trust record without its changes",
+        "a token without its grant",
+        "a token without its secret",
+        "a layer without its sigs",
+        "an action without its sigs",
+        "a revoked list without its sigs",
+        "a trust record without its sigs"
+      ],
+      "says": "or a missing one. Every field is required unless it says otherwise"
+    },
+    {
+      "good": [],
+      "id": "2.time",
+      "refused": [
+        "a time before 1970",
+        "a time as text",
+        "an action's time as text"
+      ],
+      "says": "Times are whole seconds since 1970, UTC"
+    },
+    {
+      "good": [],
+      "id": "2.hex",
+      "refused": [
+        "a key in capitals",
+        "a nonce in capitals",
+        "an action's id in capitals",
+        "an action's grant in capitals",
+        "a signature's by in capitals",
+        "a signature's sig in capitals",
+        "an odd number of hex characters",
+        "a revoked id in capitals"
+      ],
+      "says": "Binary is lowercase hex"
+    },
+    {
+      "good": [
+        "an organization with a name of 64 characters"
+      ],
+      "id": "2.name",
+      "refused": [
+        "an organization's name with a capital letter",
+        "an app's name with a capital letter",
+        "a place with a capital letter",
+        "a type with a capital letter",
+        "a kind of key with a capital letter",
+        "a revocation for a name with a capital letter",
+        "a list for a name with a capital letter",
+        "a trust record for a name with a capital letter",
+        "an organization's name that starts with a dash",
+        "an app's name that starts with a dash",
+        "a place that starts with a dash",
+        "a type that starts with a dash",
+        "a kind of key that starts with a dash",
+        "a revocation for a name that starts with a dash",
+        "a list for a name that starts with a dash",
+        "a trust record for a name that starts with a dash",
+        "an organization's name with a space",
+        "an app's name with a space",
+        "a place with a space",
+        "a type with a space",
+        "a kind of key with a space",
+        "a revocation for a name with a space",
+        "a list for a name with a space",
+        "a trust record for a name with a space",
+        "an organization's name that is empty",
+        "an app's name that is empty",
+        "a place that is empty",
+        "a type that is empty",
+        "a kind of key that is empty",
+        "a revocation for a name that is empty",
+        "a list for a name that is empty",
+        "a trust record for a name that is empty",
+        "an organization's name of 65 characters",
+        "an app's name of 65 characters",
+        "a place of 65 characters",
+        "a type of 65 characters",
+        "a kind of key of 65 characters",
+        "a revocation for a name of 65 characters",
+        "a list for a name of 65 characters",
+        "a trust record for a name of 65 characters"
+      ],
+      "says": "`org`, `app`, `at`, `type` and `alg` are names"
+    },
+    {
+      "good": [],
+      "id": "3.key",
+      "refused": [
+        "an ed25519 key one byte short",
+        "an ed25519 key one byte long",
+        "an ed25519 key that is not on the curve",
+        "a p256 key, not compressed",
+        "a p256 key in the hybrid form",
+        "a p256 key in the compact form",
+        "a p256 key without its first byte",
+        "a p256 key that is not on the curve",
+        "a p256 key that is the point at infinity",
+        "a secp256k1 key, not compressed",
+        "a secp256k1 key in the hybrid form",
+        "a secp256k1 key in the compact form",
+        "a secp256k1 key by its x alone",
+        "a secp256k1 key that is not on the curve",
+        "a key said to be of another kind"
+      ],
+      "says": "the exact form of its keys and signatures, and their lengths"
+    },
+    {
+      "good": [],
+      "id": "3.sig",
+      "refused": [
+        "a signature by ed25519 one byte short",
+        "a signature by ed25519 one byte long",
+        "a signature by ed25519 that is all zero",
+        "a signature by p256 one byte short",
+        "a signature by p256 one byte long",
+        "a signature by p256 that is all zero",
+        "a signature by secp256k1 one byte short",
+        "a signature by secp256k1 one byte long",
+        "a signature by secp256k1 that is all zero",
+        "a signature by p256 as DER",
+        "a signature by p256 with s before r",
+        "a signature by secp256k1 as DER",
+        "a signature by secp256k1 with s before r"
+      ],
+      "says": "`r` then `s`, 32 bytes each"
+    },
+    {
+      "good": [
+        "signed by a key of kind ed25519",
+        "signed by a key of kind p256",
+        "signed by a key of kind secp256k1"
+      ],
+      "id": "3.over",
+      "refused": [
+        "a signature by ed25519 over the hash instead of the bytes",
+        "a signature by p256 over the hash instead of the bytes",
+        "a signature by secp256k1 over the hash instead of the bytes"
+      ],
+      "says": "| their SHA-256 |"
+    },
+    {
+      "good": [],
+      "id": "3.no-alg",
+      "refused": [
+        "a signature that names its kind"
+      ],
+      "says": "A signature never names one"
+    },
+    {
+      "good": [],
+      "id": "3.low-s",
+      "refused": [
+        "a signature by p256 with the upper s",
+        "a signature by secp256k1 with the upper s"
+      ],
+      "says": "`s` MUST be in the lower half"
+    },
+    {
+      "good": [],
+      "id": "3.big-s",
+      "refused": [
+        "a signature by ed25519 with S past the group order"
+      ],
+      "says": "`S` MUST be below the group order"
+    },
+    {
+      "good": [],
+      "id": "3.small",
+      "refused": [
+        "an ed25519 key of small order: 1",
+        "an ed25519 key of small order: 8",
+        "an ed25519 key of small order: 4",
+        "an ed25519 key of small order: 8, another",
+        "an ed25519 key of small order: 2",
+        "a signature anyone can make, by a key of small order"
+      ],
+      "says": "a verifier MUST refuse a key of small order"
+    },
+    {
+      "good": [],
+      "id": "3.short",
+      "refused": [
+        "a key of kind ed25519 with a coordinate past the field's end",
+        "a key of kind p256 with a coordinate past the field's end",
+        "a key of kind secp256k1 with a coordinate past the field's end"
+      ],
+      "says": "and one that is not in its shortest form"
+    },
+    {
+      "good": [],
+      "id": "3.libraries",
+      "refused": [
+        "a signature by ed25519 whose R is of small order",
+        "a signature by ed25519 that holds only when multiplied by 8"
+      ],
+      "says": "Libraries differ here, so the samples (section 12) must cover it"
+    },
+    {
+      "good": [
+        "a kind of key this app takes"
+      ],
+      "id": "3.takes",
+      "refused": [
+        "a kind of key this app does not take",
+        "a trust record with a kind of key this app does not take"
+      ],
+      "says": "A verifier's app says which algorithms it takes"
+    },
+    {
+      "good": [],
+      "id": "3.rest",
+      "refused": [
+        "a kind this app does not take, beside a good key that is enough",
+        "a change to keys this app does not take"
+      ],
+      "says": "the rest of its group too"
+    },
+    {
+      "good": [],
+      "id": "3.lacks",
+      "refused": [
+        "a kind of key nobody here knows",
+        "a kind nobody here knows, beside a good key that is enough"
+      ],
+      "says": "A verifier that lacks one refuses it, as it does any its app did not list"
+    },
+    {
+      "good": [],
+      "id": "4.signer",
+      "refused": [
+        "a holder that is only a key's text",
+        "a holder that is a list of keys",
+        "a holder that is a key and a group at once"
+      ],
+      "says": "A signer is a key, or a group"
+    },
+    {
+      "good": [
+        "1 of 4",
+        "3 of 4",
+        "4 of 4"
+      ],
+      "id": "4.need",
+      "refused": [
+        "0 of 4",
+        "5 of 4",
+        "need as text",
+        "a group inside that needs more than it has, beside a good key",
+        "a group inside that needs nobody, beside a good key"
+      ],
+      "says": "`need` is any number from 1 to the number of members"
+    },
+    {
+      "good": [
+        "a group of one",
+        "a group of 16"
+      ],
+      "id": "4.members",
+      "refused": [
+        "a group of 17",
+        "a group of nobody",
+        "a group of nobody inside, beside a good key"
+      ],
+      "says": "`of` has 1 to 16 of them"
+    },
+    {
+      "good": [
+        "both of a group inside",
+        "the one key beside a group"
+      ],
+      "id": "4.two-deep",
+      "refused": [
+        "groups three deep"
+      ],
+      "says": "groups go two deep"
+    },
+    {
+      "good": [
+        "32 keys in all"
+      ],
+      "id": "4.keys",
+      "refused": [
+        "33 keys in all"
+      ],
+      "says": "with at most 32 keys in all"
+    },
+    {
+      "good": [
+        "one person's phone, and another person",
+        "one person by phone and laptop, and another"
+      ],
+      "id": "4.person",
+      "refused": [
+        "one person twice, by phone and laptop"
+      ],
+      "says": "A group inside counts as one member, once"
+    },
+    {
+      "good": [],
+      "id": "4.all",
+      "refused": [
+        "one of a person's two keys, both needed"
+      ],
+      "says": "With all needed it is one person's two keys"
+    },
+    {
+      "good": [],
+      "id": "4.twice",
+      "refused": [
+        "a key twice in a group",
+        "a key twice, once in a group inside",
+        "one key text as two kinds"
+      ],
+      "says": "No `key` text may appear twice anywhere in a signer, whatever its `alg`"
+    },
+    {
+      "good": [],
+      "id": "4.list",
+      "refused": [
+        "a signature by itself, not in a list"
+      ],
+      "says": "Signatures are always a list, for a single key too"
+    },
+    {
+      "good": [],
+      "id": "4.sorted",
+      "refused": [
+        "signatures not sorted",
+        "a signature twice",
+        "a signature twice beside enough others"
+      ],
+      "says": "It is sorted by `by` and names no key twice"
+    },
+    {
+      "good": [],
+      "id": "4.by",
+      "refused": [
+        "a layer taken back by its holder and a stranger",
+        "a signature by a stranger",
+        "a stranger's signature beside enough good ones",
+        "a good signature under another member's key"
+      ],
+      "says": "**Every** entry MUST be by a key in the signer"
+    },
+    {
+      "good": [],
+      "id": "4.beside",
+      "refused": [
+        "a bad signature on a change beside all three",
+        "a bad signature beside enough good ones"
+      ],
+      "says": "one bad entry refuses the whole, even if enough others are good"
+    },
+    {
+      "good": [],
+      "id": "4.enough",
+      "refused": [
+        "one of two",
+        "no signature at all",
+        "no signature by a single key",
+        "one of the organization's two on a layer"
+      ],
+      "says": "at least `need` members are satisfied"
+    },
+    {
+      "good": [],
+      "id": "5.bytes",
+      "refused": [
+        "a grant of another organization with the same keys, renamed",
+        "a signature over the JSON alone",
+        "a signature for another version",
+        "a signature without the line end after the kind"
+      ],
+      "says": "utf8(\"baklava/v1/\" + kind + \"\\n\") ++ utf8(JCS(content))"
+    },
+    {
+      "good": [],
+      "id": "5.kind",
+      "refused": [
+        "an action signed as a layer",
+        "an action signed as a root",
+        "an action signed as a revoke",
+        "an action signed as a revoked",
+        "a layer signed as an action",
+        "a revocation signed as a revoked list",
+        "a revoked list signed as a revocation",
+        "a trust record signed as a layer"
+      ],
+      "says": "a signature of one kind is never good for another"
+    },
+    {
+      "good": [
+        "an action signed by two of three",
+        "the same action signed by another two"
+      ],
+      "id": "5.id",
+      "none_refused": "It allows something: its samples are good ones.",
+      "refused": [],
+      "says": "the same action signed by other members of the group keeps its id"
+    },
+    {
+      "good": [],
+      "id": "6.nonce",
+      "refused": [
+        "a nonce of 15 bytes"
+      ],
+      "says": "\"nonce\": \"<32 hex, random>\""
+    },
+    {
+      "good": [],
+      "id": "6.prev",
+      "refused": [
+        "a layer moved onto another grant of the same holder",
+        "a second layer signed as a first",
+        "a first layer signed as if one came before"
+      ],
+      "says": "`prev` is the id of the layer before, or `\"\"` for the first"
+    },
+    {
+      "good": [],
+      "id": "6.never-sent",
+      "refused": [
+        "a layer that sends its prev"
+      ],
+      "says": "`prev` is worked out, never sent"
+    },
+    {
+      "good": [
+        "16 layers"
+      ],
+      "id": "6.layers",
+      "refused": [
+        "17 layers",
+        "no layers"
+      ],
+      "says": "A grant has 1 to 16 layers"
+    },
+    {
+      "good": [
+        "one layer"
+      ],
+      "id": "6.first",
+      "refused": [
+        "a first layer signed by a stranger",
+        "a first layer signed by its own holder",
+        "a token whose terms were changed"
+      ],
+      "says": "The **first** layer is signed by the organization"
+    },
+    {
+      "good": [
+        "two layers",
+        "three layers"
+      ],
+      "id": "6.next",
+      "refused": [
+        "a second layer signed by the organization",
+        "a second layer signed by its own holder",
+        "a third layer signed by the first's holder"
+      ],
+      "says": "each later one by the `holder` of the layer before"
+    },
+    {
+      "good": [],
+      "id": "6.after",
+      "refused": [
+        "a layer that ends as it starts",
+        "a layer that ends before it starts",
+        "an action that ends before it starts"
+      ],
+      "says": "`until` is after `from`"
+    },
+    {
+      "good": [],
+      "id": "6.now",
+      "refused": [
+        "a second layer that has ended",
+        "a first layer that has ended, under one that has not",
+        "a second layer that has not started",
+        "a token that has ended"
+      ],
+      "says": "Each layer MUST be good at the verifier's own time"
+    },
+    {
+      "good": [
+        "a second layer that ends after the first"
+      ],
+      "id": "6.longer",
+      "none_refused": "It allows something: its samples are good ones.",
+      "refused": [],
+      "says": "No layer needs to end before the one it stands on"
+    },
+    {
+      "good": [
+        "15 more layers"
+      ],
+      "id": "6.pass-range",
+      "refused": [
+        "16 more layers",
+        "fewer than no more layers"
+      ],
+      "says": "`pass` is how many more layers may follow, 0 to 15"
+    },
+    {
+      "good": [],
+      "id": "6.pass",
+      "refused": [
+        "a second layer that passes on as much as the first",
+        "a second layer that passes on more",
+        "a layer on one that may not be passed on"
+      ],
+      "says": "Each layer's MUST be less than the one before"
+    },
+    {
+      "good": [],
+      "id": "6.proof",
+      "refused": [
+        "a proof nobody knows"
+      ],
+      "says": "one a verifier does not know is refused"
+    },
+    {
+      "good": [],
+      "id": "6.carry-one",
+      "refused": [
+        "a group that carries its key"
+      ],
+      "says": "A `carry` layer's `holder` is a single key"
+    },
+    {
+      "good": [
+        "a layer that is carried, on one that signs"
+      ],
+      "id": "6.carry-then",
+      "refused": [
+        "a layer that signs, on one that is carried"
+      ],
+      "says": "After a `carry` layer, only `carry` may follow"
+    },
+    {
+      "good": [],
+      "id": "6.app",
+      "refused": [
+        "a grant for another app, renamed"
+      ],
+      "says": "`app` is signed into every layer"
+    },
+    {
+      "good": [
+        "a payment by the first layer's holder",
+        "a payment by the second layer's holder"
+      ],
+      "id": "7.holder",
+      "refused": [
+        "an action signed by the holder of a lower layer",
+        "an action signed by the organization"
+      ],
+      "says": "It is signed by the `holder` of the last layer"
+    },
+    {
+      "good": [],
+      "id": "7.proof",
+      "refused": [
+        "an action under a grant whose key is carried"
+      ],
+      "says": "whose `proof` MUST be `sign`"
+    },
+    {
+      "good": [],
+      "id": "7.travels",
+      "refused": [
+        "an action sent by itself"
+      ],
+      "says": "It travels with its grant"
+    },
+    {
+      "good": [],
+      "id": "7.grant",
+      "refused": [
+        "an action signed under another grant of the same holder",
+        "an action that names a lower layer",
+        "an action that names its grant one byte short"
+      ],
+      "says": "`grant` ties it to that whole stack"
+    },
+    {
+      "good": [],
+      "id": "7.id",
+      "refused": [
+        "an action's id of 15 bytes"
+      ],
+      "says": "\"id\": \"<32 hex, random>\""
+    },
+    {
+      "good": [],
+      "id": "7.at",
+      "refused": [
+        "an action for another place",
+        "an action for a group this verifier is not in"
+      ],
+      "says": "it refuses any other"
+    },
+    {
+      "good": [
+        "an action for the whole group"
+      ],
+      "id": "7.at-group",
+      "none_refused": "It allows something: its samples are good ones.",
+      "refused": [],
+      "says": "MAY answer to a group's as well, such as `fleet`"
+    },
+    {
+      "good": [],
+      "id": "7.type",
+      "refused": [
+        "a type nobody knows"
+      ],
+      "says": "One the app does not know MUST be refused"
+    },
+    {
+      "good": [],
+      "id": "7.body",
+      "refused": [
+        "a body changed after it was signed",
+        "a body that is not an object"
+      ],
+      "says": "`body` is the app's"
+    },
+    {
+      "good": [
+        "a payment as long as it may last",
+        "something that stands, as long as it may"
+      ],
+      "id": "7.lasts",
+      "refused": [
+        "a payment that lasts a second too long",
+        "something that stands a second too long"
+      ],
+      "says": "`until - from` is at most what the app allows for its `type`"
+    },
+    {
+      "good": [],
+      "id": "7.should",
+      "none_refused": "It is advice to an app, which says how long.",
+      "refused": [],
+      "says": "SHOULD: 10 minutes for one person"
+    },
+    {
+      "good": [],
+      "id": "7.once",
+      "refused": [
+        "a payment that was made before"
+      ],
+      "says": "in one step that fails if it is already there"
+    },
+    {
+      "good": [
+        "an id another app used",
+        "an id another organization used"
+      ],
+      "id": "7.under",
+      "none_refused": "It allows something: its samples are good ones.",
+      "refused": [],
+      "says": "under its organization and app"
+    },
+    {
+      "good": [],
+      "id": "7.survives",
+      "none_refused": "It is about what a verifier keeps or does, which nothing sent can show.",
+      "refused": [],
+      "says": "in storage that survives a crash"
+    },
+    {
+      "good": [],
+      "id": "7.keeps",
+      "none_refused": "It is about what a verifier keeps or does, which nothing sent can show.",
+      "refused": [],
+      "says": "It keeps it until `until` plus the clock allowance"
+    },
+    {
+      "good": [],
+      "id": "7.field",
+      "refused": [
+        "a payment another person made before, under a grant of their own"
+      ],
+      "says": "It is the field that is recorded, not the hash of section 5"
+    },
+    {
+      "good": [
+        "something that stands, checked again"
+      ],
+      "id": "7.standing",
+      "none_refused": "It allows something: its samples are good ones.",
+      "refused": [],
+      "says": "may be checked any number of times"
+    },
+    {
+      "good": [],
+      "id": "7.ends",
+      "refused": [
+        "something that stands, after its grant has ended"
+      ],
+      "says": "It ends with its grant"
+    },
+    {
+      "good": [],
+      "id": "7.newer",
+      "none_refused": "A version is in `body`, which is the app's.",
+      "refused": [],
+      "says": "which one counts is the app's"
+    },
+    {
+      "good": [
+        "the same action signed by all three"
+      ],
+      "id": "7.anyone",
+      "none_refused": "It allows something: its samples are good ones.",
+      "refused": [],
+      "says": "anyone may put the signatures in one list"
+    },
+    {
+      "good": [],
+      "id": "7.too-few",
+      "refused": [
+        "a payment that one of two has signed"
+      ],
+      "says": "Too few is `not_enough`, not a bad signature, and does not use the `id` up"
+    },
+    {
+      "good": [],
+      "id": "7.shown",
+      "none_refused": "It is for the software that makes or shows a thing, not for a verifier.",
+      "refused": [],
+      "says": "MUST refuse to sign what it cannot show whole"
+    },
+    {
+      "good": [],
+      "id": "8.prefix",
+      "refused": [
+        "a token without its prefix",
+        "a token of another version",
+        "a prefix in capitals"
+      ],
+      "says": "\"bklv1_\" ++ base64url(JCS({ \"grant\": ..., \"secret\": \"<hex>\" }))"
+    },
+    {
+      "good": [],
+      "id": "8.proof",
+      "refused": [
+        "a token under a grant whose holder signs"
+      ],
+      "says": "The last layer's `proof` MUST be `carry`"
+    },
+    {
+      "good": [
+        "a token with a key of kind ed25519",
+        "a token with a key of kind p256",
+        "a token with a key of kind secp256k1"
+      ],
+      "id": "8.secret",
+      "refused": [
+        "a stranger's secret",
+        "the secret of a lower layer"
+      ],
+      "says": "`secret` is the private half of its `holder`'s key"
+    },
+    {
+      "good": [
+        "a small p256 secret",
+        "a small secp256k1 secret"
+      ],
+      "id": "8.form",
+      "refused": [
+        "a secret in capitals",
+        "a secret one byte short",
+        "an ed25519 secret with its public key behind it",
+        "the same p256 secret with the group order added",
+        "the same secp256k1 secret with the group order added"
+      ],
+      "says": "in the form section 3 gives"
+    },
+    {
+      "good": [
+        "a token that needs two more characters, without them",
+        "a token that needs one more character, without it"
+      ],
+      "id": "8.padding",
+      "refused": [
+        "a token with ==",
+        "a token with ="
+      ],
+      "says": "The base64url has no padding"
+    },
+    {
+      "good": [],
+      "id": "8.spelling",
+      "refused": [
+        "a token with something in the bits that say nothing, 2 characters over",
+        "a token with something in the bits that say nothing, 3 characters over",
+        "a token in the letters of plain base64",
+        "a token with a line end",
+        "a token with a space before it",
+        "a token whose JSON has a space"
+      ],
+      "says": "a token has one spelling"
+    },
+    {
+      "good": [],
+      "id": "8.encrypted",
+      "none_refused": "It is for the software that makes or shows a thing, not for a verifier.",
+      "refused": [],
+      "says": "A token MUST only travel encrypted"
+    },
+    {
+      "good": [],
+      "id": "8.day",
+      "none_refused": "It is for the software that makes or shows a thing, not for a verifier.",
+      "refused": [],
+      "says": "SHOULD end within a day"
+    },
+    {
+      "good": [],
+      "id": "8.made-for",
+      "refused": [
+        "a carried key that holds the layer below too",
+        "a carried key in the group that holds the layer below",
+        "a carried key carried twice",
+        "a carried key that signs for the organization",
+        "a carried key that changes the organization's keys"
+      ],
+      "says": "A carried key MUST be made for its one layer"
+    },
+    {
+      "good": [
+        "a token passed on with a smaller layer",
+        "a token under a layer that signs"
+      ],
+      "id": "8.adds",
+      "refused": [
+        "a token passed on that may not be"
+      ],
+      "says": "Its holder can add a layer (if `pass` allows) with a fresh key"
+    },
+    {
+      "good": [],
+      "id": "8.off",
+      "refused": [
+        "a token with its last layer taken off"
+      ],
+      "says": "so the layer cannot be taken off"
+    },
+    {
+      "good": [],
+      "id": "8.decides",
+      "refused": [
+        "a token where an action is asked for",
+        "an action where a token is asked for"
+      ],
+      "says": "Nothing in a grant or token can ask for the weaker one"
+    },
+    {
+      "good": [],
+      "id": "9.holds",
+      "refused": [
+        "terms that are a list"
+      ],
+      "says": "`terms` holds everything only the app understands"
+    },
+    {
+      "good": [
+        "no terms at all"
+      ],
+      "id": "9.unknown",
+      "refused": [
+        "a term nobody knows",
+        "a term nobody knows in the second layer",
+        "a term in capitals"
+      ],
+      "says": "A term the app does not know MUST be refused, never skipped"
+    },
+    {
+      "good": [],
+      "id": "9.written",
+      "refused": [
+        "a term written another way",
+        "a term below zero",
+        "a term that is a list with something else in it"
+      ],
+      "says": "the terms it knows and how each is written"
+    },
+    {
+      "good": [
+        "exactly what a layer allows",
+        "a list in both layers with this server in both",
+        "a token asked for all it allows"
+      ],
+      "id": "9.every",
+      "refused": [
+        "a second layer that allows more than the first",
+        "a second layer that allows less than the first",
+        "a second layer that says nothing of a limit in the first",
+        "a list in both layers with this server in the second only",
+        "a list in both layers with this server in the first only",
+        "a token asked for more than it allows"
+      ],
+      "says": "allow something only if every layer does"
+    },
+    {
+      "good": [],
+      "id": "9.first",
+      "none_refused": "It is about what a verifier keeps or does, which nothing sent can show.",
+      "refused": [],
+      "says": "reads it from the first layer, which the organization signed"
+    },
+    {
+      "good": [],
+      "id": "9.counts",
+      "none_refused": "It is about what a verifier keeps or does, which nothing sent can show.",
+      "refused": [],
+      "says": "It must reserve before it acts"
+    },
+    {
+      "good": [],
+      "id": "10.version",
+      "refused": [
+        "an action of version 2",
+        "a grant of version 2",
+        "a trust record of version 2",
+        "a revocation of version 2",
+        "a list of version 2"
+      ],
+      "says": "`malformed`, `wrong_version`"
+    },
+    {
+      "good": [],
+      "id": "10.org",
+      "refused": [
+        "a grant of another organization with the same keys",
+        "a change for another organization with the same keys",
+        "a revocation for another organization",
+        "a list for another organization"
+      ],
+      "says": "`org` and `app` are the ones expected"
+    },
+    {
+      "good": [],
+      "id": "10.app",
+      "refused": [
+        "a grant for another app",
+        "a revocation with a grant for another app"
+      ],
+      "says": "2. `org` and `app`"
+    },
+    {
+      "good": [
+        "a payment under three layers",
+        "a layer revoked above the one that is used"
+      ],
+      "id": "10.revoked",
+      "refused": [
+        "its last layer revoked",
+        "a token whose layer is revoked"
+      ],
+      "says": "its id is not revoked"
+    },
+    {
+      "good": [
+        "an action that starts in 60 seconds",
+        "a layer that starts in 60 seconds",
+        "a list from 60 seconds ahead"
+      ],
+      "id": "10.ahead",
+      "refused": [
+        "an action that starts in 61 seconds",
+        "something that stands and starts in 61 seconds",
+        "a layer that starts in 61 seconds",
+        "a list from 61 seconds ahead"
+      ],
+      "says": "`from` may be up to 60 seconds ahead of the verifier's clock"
+    },
+    {
+      "good": [
+        "an action in its last second",
+        "a layer in its last second"
+      ],
+      "id": "10.until",
+      "refused": [
+        "an action that ends now",
+        "something that stands and ends now, under a grant that does not",
+        "a layer that ends now"
+      ],
+      "says": "`until` gets no allowance"
+    },
+    {
+      "good": [],
+      "id": "11.grants",
+      "refused": [
+        "a layer signed by the grants keys and a changes key"
+      ],
+      "says": "`grants` signs first layers and revocations"
+    },
+    {
+      "good": [],
+      "id": "11.changes",
+      "refused": [
+        "a change signed by the old grants keys as well",
+        "a layer signed by the changes keys"
+      ],
+      "says": "`changes` signs only the next record"
+    },
+    {
+      "good": [],
+      "id": "11.differ",
+      "none_refused": "It is advice to an organization.",
+      "refused": [],
+      "says": "They SHOULD differ"
+    },
+    {
+      "good": [
+        "the change after that one"
+      ],
+      "id": "11.seq",
+      "refused": [
+        "a change that skips one",
+        "a seq of 0",
+        "a change with the seq the verifier has"
+      ],
+      "says": "with `seq` one higher"
+    },
+    {
+      "good": [],
+      "id": "11.prev",
+      "refused": [
+        "a change that follows another record",
+        "a change made for a verifier with another first record"
+      ],
+      "says": "`prev` the id of the record the verifier holds"
+    },
+    {
+      "good": [],
+      "id": "11.first",
+      "refused": [
+        "a first record that names one before it",
+        "a second record that names none before it"
+      ],
+      "says": "`prev` is the id of the record before, and `\"\"` in the first"
+    },
+    {
+      "good": [
+        "a change of keys signed by all three signers",
+        "one signature that counts for more than one signer"
+      ],
+      "id": "11.three",
+      "refused": [
+        "a change without the old changes keys",
+        "a change with one of two old changes keys",
+        "a change without the new grants keys",
+        "a change without the new changes key"
+      ],
+      "says": "MUST satisfy the `changes` signer of the record before **and** both signers of the new one"
+    },
+    {
+      "good": [],
+      "id": "11.any",
+      "refused": [
+        "a stranger's signature on a change beside all three"
+      ],
+      "says": "Here alone, the list may hold signatures from all three"
+    },
+    {
+      "good": [],
+      "id": "11.restart",
+      "none_refused": "It is about what a verifier keeps or does, which nothing sent can show.",
+      "refused": [],
+      "says": "MUST keep the last it took where it survives a restart"
+    },
+    {
+      "good": [
+        "a grant signed again after the change"
+      ],
+      "id": "11.stop",
+      "refused": [
+        "a grant signed by the keys before the change",
+        "a grant by two, now that three are needed"
+      ],
+      "says": "First layers that do not satisfy the new `grants` signer stop working at once"
+    },
+    {
+      "good": [
+        "a layer taken back with the grant cut off above it"
+      ],
+      "id": "11.beside",
+      "refused": [
+        "a layer that is not in the grant beside it",
+        "a layer taken back without its grant"
+      ],
+      "says": "It travels with the grant, up to that layer at least"
+    },
+    {
+      "good": [
+        "a layer taken back after it ended"
+      ],
+      "id": "11.good",
+      "refused": [
+        "a layer nobody granted, taken back by its holder"
+      ],
+      "says": "It counts if the grant's signatures are good (whether or not its times hold)"
+    },
+    {
+      "good": [
+        "a layer taken back by the organization"
+      ],
+      "id": "11.org",
+      "refused": [
+        "a layer taken back by one of the organization's two",
+        "a layer taken back by the changes keys"
+      ],
+      "says": "the organization's `grants` signer;"
+    },
+    {
+      "good": [
+        "a layer taken back by whoever passed it on",
+        "a third layer taken back by the first's holder"
+      ],
+      "id": "11.below",
+      "refused": [
+        "a layer taken back by a holder above it",
+        "a layer taken back by a stranger"
+      ],
+      "says": "the `holder` of any layer below it"
+    },
+    {
+      "good": [
+        "a layer given up by its holder",
+        "a layer given up from the phone, the laptop lost"
+      ],
+      "id": "11.own",
+      "none_refused": "It allows something: its samples are good ones.",
+      "refused": [],
+      "says": "the layer's own `holder`: giving up what one holds"
+    },
+    {
+      "good": [
+        "a revoked list",
+        "a revoked list with nothing in it"
+      ],
+      "id": "11.by-grants",
+      "refused": [
+        "a revoked list signed by a stranger",
+        "a revoked list signed by the changes keys",
+        "a revoked list signed by one of two"
+      ],
+      "says": "Signed by `grants`"
+    },
+    {
+      "good": [],
+      "id": "11.sorted",
+      "refused": [
+        "a revoked list that is not sorted",
+        "a revoked list with an id twice"
+      ],
+      "says": "`ids` is sorted by `id`"
+    },
+    {
+      "good": [],
+      "id": "11.own-until",
+      "none_refused": "A list does not hold the layer, so a verifier cannot compare.",
+      "refused": [],
+      "says": "`until` is the layer's own, after which its entry can go"
+    },
+    {
+      "good": [],
+      "id": "11.all",
+      "none_refused": "It is for the organization. A verifier drops nothing that a later list leaves out.",
+      "refused": [],
+      "says": "Each list holds all that are still in force"
+    },
+    {
+      "good": [
+        "a list newer than the one before",
+        "the same seq again"
+      ],
+      "id": "11.higher",
+      "refused": [
+        "a list older than the one before"
+      ],
+      "says": "keeps the highest it has seen and refuses a lower one"
+    },
+    {
+      "good": [
+        "a list past 64 KiB, as large as this app takes"
+      ],
+      "id": "11.larger",
+      "refused": [
+        "a list larger than this app takes"
+      ],
+      "says": "A list may be larger than section 2 allows; the app says how large"
+    },
+    {
+      "good": [],
+      "id": "11.above",
+      "refused": [
+        "a layer under it revoked",
+        "the first layer revoked"
+      ],
+      "says": "takes everything above it with it, for good"
+    },
+    {
+      "good": [
+        "a layer that ends after the one under it"
+      ],
+      "id": "11.keeps",
+      "none_refused": "It is about what a verifier keeps or does, which nothing sent can show.",
+      "refused": [],
+      "says": "a single one until the earliest `until` among its layer and those under it"
+    },
+    {
+      "good": [
+        "word of an hour ago"
+      ],
+      "id": "11.age",
+      "refused": [
+        "word of more than an hour ago",
+        "no word yet",
+        "a token, and word of more than an hour ago"
+      ],
+      "says": "refuses everything (`list_too_old`) past it"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "now": 1797854400,
+  "server": "lsp",
+  "trust": {
+    "changes": {
+      "need": 2,
+      "of": [
+        {
+          "alg": "ed25519",
+          "key": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd"
+        },
+        {
+          "alg": "ed25519",
+          "key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9"
+        }
+      ]
+    },
+    "grants": {
+      "need": 1,
+      "of": [
+        {
+          "alg": "ed25519",
+          "key": "48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd"
+        },
+        {
+          "alg": "ed25519",
+          "key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9"
+        }
+      ]
+    },
+    "org": "demo",
+    "prev": "",
+    "seq": 1,
+    "v": 1
+  }
+}

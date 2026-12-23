@@ -1,0 +1,17 @@
+[package]
+name = "sr-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait.workspace = true
+saphyr-parser = "0.4.1"
+serde.workspace = true
+# float_roundtrip: read numbers exactly, as JSON.parse does.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+tokio.workspace = true

@@ -1,0 +1,11 @@
+# Curve arithmetic without optimization makes the tests crawl. Here and not in
+# Cargo.toml, which another workspace may take in: only its root has profiles.
+[profile.dev.package]
+curve25519-dalek.opt-level = 3
+k256.opt-level = 3
+p256.opt-level = 3
+primeorder.opt-level = 3
+primefield.opt-level = 3
+crypto-bigint.opt-level = 3
+elliptic-curve.opt-level = 3
+sha2.opt-level = 3

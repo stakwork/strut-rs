@@ -1,0 +1,101 @@
+//! Runs signed workflows, and nothing else (PLAN.md). It listens on no port:
+//! it reads a store it doesn't trust and writes signed answers back.
+//!
+//! What it can do to a server is in packages (`packages/`). Each has a program
+//! of its own, which is [`main`] with that package's steps.
+
+mod config;
+mod crash;
+mod disk;
+mod log;
+mod packages;
+mod runner;
+mod send;
+mod steps;
+
+use std::path::Path;
+use std::sync::Arc;
+use std::time::Duration;
+
+use anyhow::{Context, Result, bail};
+use serde_json::json;
+use sr_core::Package;
+use sr_trust::RunnerKeys;
+use tokio::signal::unix::{SignalKind, signal};
+
+use config::File;
+use disk::Disk;
+use packages::Packages;
+use runner::Runner;
+
+/// Longer than any one step takes, so a payment isn't cut off by a restart.
+const STOP: Duration = Duration::from_secs(100);
+
+pub fn main(packages: &[Package]) -> Result<()> {
+    // A panic's own words could quote anything, so only its place is told.
+    std::panic::set_hook(Box::new(|p| match p.location() {
+        Some(at) => eprintln!("crashed at {at}"),
+        None => eprintln!("crashed"),
+    }));
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
+        ["init", config] => init(&File::read(Path::new(config))?, packages),
+        ["run", config] => run(&File::read(Path::new(config))?, packages),
+        _ => bail!("usage: strut-run init <config.json> | strut-run run <config.json>"),
+    }
+}
+
+/// Makes the keys, or finds the ones that are there, and tells the public ones.
+fn init(file: &File, packages: &[Package]) -> Result<()> {
+    let keys = Disk::init(&file.data)?;
+    tell_keys(&keys, &Packages::open(packages, &keys)?, file)
+}
+
+fn tell_keys(keys: &RunnerKeys, packages: &Packages, file: &File) -> Result<()> {
+    let public = json!({
+        "v": 1, "server": file.server, "sign_key": keys.sign_key(),
+        "seal_key": keys.seal_key(), "ids": packages.ids,
+    });
+    println!("{public}");
+    if let Some(path) = &file.public_file {
+        disk::write_public(path, &public).with_context(|| path.display().to_string())?;
+    }
+    Ok(())
+}
+
+#[tokio::main]
+async fn run(file: &File, packages: &[Package]) -> Result<()> {
+    let mut end = signal(SignalKind::terminate())?;
+    let mut interrupt = signal(SignalKind::interrupt())?;
+    let disk = Disk::open(&file.data, &file.server)?;
+    let packages = Packages::open(packages, disk.keys())?;
+    tell_keys(disk.keys(), &packages, file)?;
+    // Whoever sets up the org needs the keys first, so its file may be late.
+    tokio::select! {
+        _ = end.recv() => return Ok(()),
+        _ = interrupt.recv() => return Ok(()),
+        () = file.wait_for_trust() => {}
+    }
+    let runner = Runner::new(file.check()?, disk, packages)?;
+    let mut work = tokio::task::JoinSet::new();
+    work.spawn(runner.clone().poll());
+    work.spawn(runner.clone().schedule());
+    work.spawn(send::store_forever(Arc::clone(&runner)));
+    work.spawn(send::push_forever(Arc::clone(&runner)));
+    tokio::select! {
+        _ = end.recv() => {}
+        _ = interrupt.recv() => {}
+        // None of them ends by itself: better to stop than to limp on.
+        _ = work.join_next() => bail!("a part of the runner stopped"),
+    }
+    println!("stopping");
+    runner.stop(STOP).await;
+    // The sender still runs: give it a moment for the last results.
+    for _ in 0..50 {
+        if runner.disk.all_sent() {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    Ok(())
+}

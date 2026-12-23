@@ -1,0 +1,153 @@
+{
+  "about": "A payment approved by two of three people. Test keys, made from public text: never use them.",
+  "trust": {
+    "v": 1,
+    "org": "acme",
+    "seq": 1,
+    "prev": "",
+    "grants": {
+      "need": 2,
+      "of": [
+        {
+          "need": 1,
+          "of": [
+            {
+              "alg": "p256",
+              "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+            },
+            {
+              "alg": "p256",
+              "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+            }
+          ]
+        },
+        {
+          "alg": "ed25519",
+          "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+        },
+        {
+          "alg": "secp256k1",
+          "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+        }
+      ]
+    },
+    "changes": {
+      "need": 2,
+      "of": [
+        {
+          "alg": "ed25519",
+          "key": "44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25"
+        },
+        {
+          "alg": "ed25519",
+          "key": "7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef"
+        }
+      ]
+    }
+  },
+  "sent": {
+    "action": {
+      "v": 1,
+      "grant": "336c45d07d9a0fde9f002391d297319fc630b5d639fcf9d36a2c771822465e0f",
+      "at": "node-1",
+      "type": "run",
+      "id": "101112131415161718191a1b1c1d1e1f",
+      "from": 1798000100,
+      "until": 1798003700,
+      "body": {
+        "input": {
+          "invoice": "lnbcrt...",
+          "sats": 120000
+        },
+        "workflow": "pay-invoice"
+      },
+      "sigs": [
+        {
+          "by": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a",
+          "sig": "eeb3d2b955a61a2228ce4172d41eb92d4694556cd525071894134eddd12815fc6893201aef7ef0efb990898de789ba531faec82a98cef5095da53f282b94e47b"
+        },
+        {
+          "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+          "sig": "98a0e9063142e0aceedb0eadbe09545f41e4dbfd3523d5b88062fe3645f91dc7a7e0b5b5da4af5114c9ae536b466956fc369cacaf2460650f0eb8348afe48c08"
+        }
+      ]
+    },
+    "grant": {
+      "v": 1,
+      "org": "acme",
+      "app": "strut-run",
+      "layers": [
+        {
+          "nonce": "000102030405060708090a0b0c0d0e0f",
+          "from": 1798000000,
+          "until": 1798600000,
+          "holder": {
+            "need": 2,
+            "of": [
+              {
+                "need": 1,
+                "of": [
+                  {
+                    "alg": "p256",
+                    "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+                  },
+                  {
+                    "alg": "p256",
+                    "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+                  }
+                ]
+              },
+              {
+                "alg": "ed25519",
+                "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+              },
+              {
+                "alg": "secp256k1",
+                "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+              }
+            ]
+          },
+          "proof": "sign",
+          "pass": 0,
+          "terms": {
+            "levels": [
+              "fix"
+            ],
+            "sats": 500000,
+            "servers": [
+              "node-1"
+            ]
+          },
+          "sigs": [
+            {
+              "by": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b",
+              "sig": "521b313f1f95cbab439b94c07c164b1ea893f6c5c38c0e8bf498906c111c40f91dbb3185d8a49b770a7dfc521a04b591dfca8225557e0d2e02b468960c98d12b"
+            },
+            {
+              "by": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8",
+              "sig": "3fa2c6cd5a8bd285f633e891c284e1e8e5e42e968a2189d21199ee734a3e43c13ed52d2b981f2d155f8fc4006bc2938a6bedddd0aee6dd2859e3fcbf9f7dd505"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "one_person": [
+    {
+      "by": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58",
+      "sig": "10bf8da4d64c59687f5174908bd0dbfbb5bf43ebf74f4c227c8184d93bd352b11bd2d153a6b2e13569d8f6dd65348d25083eedc3388a1b25b18775720500c629"
+    },
+    {
+      "by": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a",
+      "sig": "de5a312d5449ce29ba577036a1b516a77db54796bbc7fbf2cc4bad24f06ef8f356afd45ae3dd34b7dd6a07eaad726c49f6312e1f41e7afd678fcfd3e0537ee53"
+    }
+  ],
+  "signed_text": {
+    "layer": "baklava/v1/layer\n{\"app\":\"strut-run\",\"layer\":{\"from\":1798000000,\"holder\":{\"need\":2,\"of\":[{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"p256\",\"key\":\"03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a\"}]},{\"alg\":\"ed25519\",\"key\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\"},{\"alg\":\"secp256k1\",\"key\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\"}]},\"nonce\":\"000102030405060708090a0b0c0d0e0f\",\"pass\":0,\"proof\":\"sign\",\"terms\":{\"levels\":[\"fix\"],\"sats\":500000,\"servers\":[\"node-1\"]},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+    "action": "baklava/v1/action\n{\"at\":\"node-1\",\"body\":{\"input\":{\"invoice\":\"lnbcrt...\",\"sats\":120000},\"workflow\":\"pay-invoice\"},\"from\":1798000100,\"grant\":\"336c45d07d9a0fde9f002391d297319fc630b5d639fcf9d36a2c771822465e0f\",\"id\":\"101112131415161718191a1b1c1d1e1f\",\"type\":\"run\",\"until\":1798003700,\"v\":1}"
+  },
+  "ids": {
+    "layer": "336c45d07d9a0fde9f002391d297319fc630b5d639fcf9d36a2c771822465e0f",
+    "action": "5380280d7bf3af31d98466cf94cd80aea528f12642157cffa270ef74ca5e26d4"
+  }
+}

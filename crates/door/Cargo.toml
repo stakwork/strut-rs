@@ -1,0 +1,21 @@
+[package]
+name = "strut-run-door"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# `tests::Dir` and `tests::serve`, for the tests of other programs that use the store.
+testing = []
+
+[dependencies]
+sr-trust.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true

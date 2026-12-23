@@ -1,0 +1,29 @@
+[package]
+name = "baklava"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+description = "Signed permissions for systems that must not be fooled (SPEC.md)"
+
+# Nothing here comes from a parent workspace, so the folder can be copied into
+# another repository as it is.
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+base64 = { version = "0.23", default-features = false, features = ["std"] }
+ed25519-dalek = { version = "3", default-features = false, features = ["fast", "zeroize"] }
+hex = "0.4"
+k256 = { version = "0.14", default-features = false, features = ["ecdsa", "std"] }
+p256 = { version = "0.14", default-features = false, features = ["ecdsa", "std"] }
+serde = "1"
+serde_json = "1"
+sha2 = "0.11"
+zeroize = "1"
+
+[dev-dependencies]
+curve25519-dalek = { version = "5", default-features = false }
+proptest = { version = "1", default-features = false, features = ["std"] }

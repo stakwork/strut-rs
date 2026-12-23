@@ -1,0 +1,615 @@
+{
+  "samples": [
+    {
+      "check": "root",
+      "expect": "ok",
+      "gives": {
+        "id": "c652dd9457dcd3f57c23aca7af2ce4bb651d3085230738b4aaeeea736e27c939",
+        "trust": {
+          "changes": {
+            "alg": "secp256k1",
+            "key": "03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982"
+          },
+          "grants": {
+            "need": 1,
+            "of": [
+              {
+                "alg": "p256",
+                "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+              },
+              {
+                "alg": "ed25519",
+                "key": "c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba"
+              }
+            ]
+          },
+          "org": "acme",
+          "prev": "95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994",
+          "seq": 2,
+          "v": 1
+        }
+      },
+      "name": "a change of keys signed by all three signers",
+      "rule": "11.three",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"0673f47e3a655e0afe2c9e6d2ba972cc427f0433ace8012371e400727ad85236686dde40a7ddf3b5a03e1a911e110f854810f284ca5f50d30c1bab43dbf6403c\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"0b1d5fd63bb65eb4c6557d658cdf33bf44b7ee68aa3ba28bc81e615b935b9cb468042c94c491db0fe40fac011b7c3770828af745f8a5f1eae242e2015c75d700\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"d19166e8f1a8c9274c205b0e3b8953254c4bb974e60967d94fbdf3b47fcbd6d02b6211ffaf8bfe761b3aafa57bb5b6cbcd7004a3b8dfdd013197a8da421a8205\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"49bf238d3792e20818d0842b77a112df7fc094a2aa71b5a187a4b88ecc106b822e5b056decbd578241e7ed8875cea62ddff669a9d5199dca881b33c073e46d0f\"}],\"v\":1}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/root\n{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"v\":1}",
+          "id": "c652dd9457dcd3f57c23aca7af2ce4bb651d3085230738b4aaeeea736e27c939",
+          "kind": "root",
+          "sigs": [
+            {
+              "by": "03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982",
+              "sig": "0673f47e3a655e0afe2c9e6d2ba972cc427f0433ace8012371e400727ad85236686dde40a7ddf3b5a03e1a911e110f854810f284ca5f50d30c1bab43dbf6403c"
+            },
+            {
+              "by": "44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25",
+              "sig": "0b1d5fd63bb65eb4c6557d658cdf33bf44b7ee68aa3ba28bc81e615b935b9cb468042c94c491db0fe40fac011b7c3770828af745f8a5f1eae242e2015c75d700"
+            },
+            {
+              "by": "7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef",
+              "sig": "d19166e8f1a8c9274c205b0e3b8953254c4bb974e60967d94fbdf3b47fcbd6d02b6211ffaf8bfe761b3aafa57bb5b6cbcd7004a3b8dfdd013197a8da421a8205"
+            },
+            {
+              "by": "c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba",
+              "sig": "49bf238d3792e20818d0842b77a112df7fc094a2aa71b5a187a4b88ecc106b822e5b056decbd578241e7ed8875cea62ddff669a9d5199dca881b33c073e46d0f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "root",
+      "expect": "ok",
+      "gives": {
+        "id": "c88acaa4c8f925196a640393d5d3195b6db7ea8e6f768378a9a11eab225d67dc",
+        "trust": {
+          "changes": {
+            "need": 2,
+            "of": [
+              {
+                "alg": "ed25519",
+                "key": "44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25"
+              },
+              {
+                "alg": "ed25519",
+                "key": "7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef"
+              }
+            ]
+          },
+          "grants": {
+            "need": 1,
+            "of": [
+              {
+                "alg": "ed25519",
+                "key": "44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25"
+              },
+              {
+                "alg": "ed25519",
+                "key": "c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba"
+              }
+            ]
+          },
+          "org": "acme",
+          "prev": "95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994",
+          "seq": 2,
+          "v": 1
+        }
+      },
+      "name": "one signature that counts for more than one signer",
+      "rule": "11.three",
+      "sent": "{\"changes\":{\"need\":2,\"of\":[{\"alg\":\"ed25519\",\"key\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\"},{\"alg\":\"ed25519\",\"key\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\"}]},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"8fbb0cdb85982e6872e3c224dde52cf8295fda91d06108d336eb3cdb152fff9decef85ccc227bc75d85e864ef4e1ef6670f34b3dc88bc7eff97e30350e89090e\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"10995a7e52956bb92e45ebb5460f71f43ef2d611285641f1665fa3cdb5e672ad2b53332f0e45fb35f64ed57453075c1573654f16a419269697e456b7edb5cf0e\"}],\"v\":1}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/root\n{\"changes\":{\"need\":2,\"of\":[{\"alg\":\"ed25519\",\"key\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\"},{\"alg\":\"ed25519\",\"key\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\"}]},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"ed25519\",\"key\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"v\":1}",
+          "id": "c88acaa4c8f925196a640393d5d3195b6db7ea8e6f768378a9a11eab225d67dc",
+          "kind": "root",
+          "sigs": [
+            {
+              "by": "44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25",
+              "sig": "8fbb0cdb85982e6872e3c224dde52cf8295fda91d06108d336eb3cdb152fff9decef85ccc227bc75d85e864ef4e1ef6670f34b3dc88bc7eff97e30350e89090e"
+            },
+            {
+              "by": "7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef",
+              "sig": "10995a7e52956bb92e45ebb5460f71f43ef2d611285641f1665fa3cdb5e672ad2b53332f0e45fb35f64ed57453075c1573654f16a419269697e456b7edb5cf0e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "root",
+      "expect": "not_enough",
+      "name": "a change without the old changes keys",
+      "rule": "11.three",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"0673f47e3a655e0afe2c9e6d2ba972cc427f0433ace8012371e400727ad85236686dde40a7ddf3b5a03e1a911e110f854810f284ca5f50d30c1bab43dbf6403c\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"49bf238d3792e20818d0842b77a112df7fc094a2aa71b5a187a4b88ecc106b822e5b056decbd578241e7ed8875cea62ddff669a9d5199dca881b33c073e46d0f\"}],\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "not_enough",
+      "name": "a change with one of two old changes keys",
+      "rule": "11.three",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"0673f47e3a655e0afe2c9e6d2ba972cc427f0433ace8012371e400727ad85236686dde40a7ddf3b5a03e1a911e110f854810f284ca5f50d30c1bab43dbf6403c\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"0b1d5fd63bb65eb4c6557d658cdf33bf44b7ee68aa3ba28bc81e615b935b9cb468042c94c491db0fe40fac011b7c3770828af745f8a5f1eae242e2015c75d700\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"49bf238d3792e20818d0842b77a112df7fc094a2aa71b5a187a4b88ecc106b822e5b056decbd578241e7ed8875cea62ddff669a9d5199dca881b33c073e46d0f\"}],\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "not_enough",
+      "name": "a change without the new grants keys",
+      "rule": "11.three",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"0673f47e3a655e0afe2c9e6d2ba972cc427f0433ace8012371e400727ad85236686dde40a7ddf3b5a03e1a911e110f854810f284ca5f50d30c1bab43dbf6403c\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"0b1d5fd63bb65eb4c6557d658cdf33bf44b7ee68aa3ba28bc81e615b935b9cb468042c94c491db0fe40fac011b7c3770828af745f8a5f1eae242e2015c75d700\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"d19166e8f1a8c9274c205b0e3b8953254c4bb974e60967d94fbdf3b47fcbd6d02b6211ffaf8bfe761b3aafa57bb5b6cbcd7004a3b8dfdd013197a8da421a8205\"}],\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "not_enough",
+      "name": "a change without the new changes key",
+      "rule": "11.three",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"0b1d5fd63bb65eb4c6557d658cdf33bf44b7ee68aa3ba28bc81e615b935b9cb468042c94c491db0fe40fac011b7c3770828af745f8a5f1eae242e2015c75d700\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"d19166e8f1a8c9274c205b0e3b8953254c4bb974e60967d94fbdf3b47fcbd6d02b6211ffaf8bfe761b3aafa57bb5b6cbcd7004a3b8dfdd013197a8da421a8205\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"49bf238d3792e20818d0842b77a112df7fc094a2aa71b5a187a4b88ecc106b822e5b056decbd578241e7ed8875cea62ddff669a9d5199dca881b33c073e46d0f\"}],\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "bad_signature",
+      "name": "a stranger's signature on a change beside all three",
+      "rule": "11.any",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"0673f47e3a655e0afe2c9e6d2ba972cc427f0433ace8012371e400727ad85236686dde40a7ddf3b5a03e1a911e110f854810f284ca5f50d30c1bab43dbf6403c\"},{\"by\":\"25689146abe035eddb5ea7d320a9880814b0d7cf54024682c8c00939c7932057\",\"sig\":\"523cee6a6439717f032ecf7510e02e0a1d33a8f1e2ed44fa66eeab3acd65ca773923fb4e4aa434069059feca6940b0d49021754d89fffd6c969dc9c88da70f07\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"0b1d5fd63bb65eb4c6557d658cdf33bf44b7ee68aa3ba28bc81e615b935b9cb468042c94c491db0fe40fac011b7c3770828af745f8a5f1eae242e2015c75d700\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"d19166e8f1a8c9274c205b0e3b8953254c4bb974e60967d94fbdf3b47fcbd6d02b6211ffaf8bfe761b3aafa57bb5b6cbcd7004a3b8dfdd013197a8da421a8205\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"49bf238d3792e20818d0842b77a112df7fc094a2aa71b5a187a4b88ecc106b822e5b056decbd578241e7ed8875cea62ddff669a9d5199dca881b33c073e46d0f\"}],\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "bad_signature",
+      "name": "a bad signature on a change beside all three",
+      "rule": "4.beside",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\",\"sig\":\"aa11daa2d2062db45d9568ac0242e76584507773368ca864ad72c17f5d416ad636438bc1594f40fd6994aa3842f740dc3efc053dbc2d2ac63a7b945d630d1b72\"},{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"0673f47e3a655e0afe2c9e6d2ba972cc427f0433ace8012371e400727ad85236686dde40a7ddf3b5a03e1a911e110f854810f284ca5f50d30c1bab43dbf6403c\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"0b1d5fd63bb65eb4c6557d658cdf33bf44b7ee68aa3ba28bc81e615b935b9cb468042c94c491db0fe40fac011b7c3770828af745f8a5f1eae242e2015c75d700\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"d19166e8f1a8c9274c205b0e3b8953254c4bb974e60967d94fbdf3b47fcbd6d02b6211ffaf8bfe761b3aafa57bb5b6cbcd7004a3b8dfdd013197a8da421a8205\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"49bf238d3792e20818d0842b77a112df7fc094a2aa71b5a187a4b88ecc106b822e5b056decbd578241e7ed8875cea62ddff669a9d5199dca881b33c073e46d0f\"}],\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "bad_signature",
+      "name": "a change signed by the old grants keys as well",
+      "rule": "11.changes",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"0673f47e3a655e0afe2c9e6d2ba972cc427f0433ace8012371e400727ad85236686dde40a7ddf3b5a03e1a911e110f854810f284ca5f50d30c1bab43dbf6403c\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"0b1d5fd63bb65eb4c6557d658cdf33bf44b7ee68aa3ba28bc81e615b935b9cb468042c94c491db0fe40fac011b7c3770828af745f8a5f1eae242e2015c75d700\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"56a97ececab99a883944a1de69ebb4f93a9f5131f4b0d68b5360a60706f3de8712f6396693b1fe9a9111bbc7bb92fef16137357bdd4f10f0460468b241bb4a03\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"d19166e8f1a8c9274c205b0e3b8953254c4bb974e60967d94fbdf3b47fcbd6d02b6211ffaf8bfe761b3aafa57bb5b6cbcd7004a3b8dfdd013197a8da421a8205\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"49bf238d3792e20818d0842b77a112df7fc094a2aa71b5a187a4b88ecc106b822e5b056decbd578241e7ed8875cea62ddff669a9d5199dca881b33c073e46d0f\"}],\"v\":1}"
+    },
+    {
+      "check": "grant",
+      "expect": "bad_signature",
+      "name": "a layer signed by the changes keys",
+      "rule": "11.changes",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"60b6fa4c624fcbd2acfe9cabdf9246483388a2bff58ab45e6cd485bcab07a798d0afda9f145b96cdbe416759d32178038e8383b8646bf7531ddea65f8e811b0c\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"b5c859550f92bdfa8725370b7e1be37a072d67556885a4dde85afce225121e23d5b2ecd3d7c4b7c64fe72b78d02b7ae4366037960c71898d1defd9dc60622002\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    },
+    {
+      "check": "grant",
+      "expect": "bad_signature",
+      "name": "a layer signed by the grants keys and a changes key",
+      "rule": "11.grants",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"60b6fa4c624fcbd2acfe9cabdf9246483388a2bff58ab45e6cd485bcab07a798d0afda9f145b96cdbe416759d32178038e8383b8646bf7531ddea65f8e811b0c\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "bad_signature",
+      "name": "a change that skips one",
+      "rule": "11.seq",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":3,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"43fcd578e573da059c7e545634b96b9ff6ec3a66fca46309986e2c33179a00403d0714df48840a58125e9aa4900814c28fa8f7f108104cc5791c4f324e277173\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"e1f935f368a8ff4f5d2398f42b3dddd3e51ba71bf82c67c7978ad0cd8170eaca889a1a0c52fa41412f6522848f821f669e81354dfeccc758f709dffbbf056405\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"5da76f9859fdae00fedd762de3463ce366790149ca2ab53a4b253b659118d4993ff29ea9b49fa1390f4511893e46275e78bf164fe90459285d403bb1870be30b\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"2b54dffa3a4719fdf28318a8b0c5746e651bf98cc3aa2d363e01ae10884d1d1e01f7af871997065c098882159e700cffc441d603654f48ff3458854801270506\"}],\"v\":1}"
+    },
+    {
+      "check": "revoked",
+      "expect": "malformed",
+      "name": "a seq of 0",
+      "rule": "11.seq",
+      "sent": "{\"from\":1798000200,\"ids\":[{\"id\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"until\":1798600000},{\"id\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"until\":1798600000}],\"org\":\"acme\",\"seq\":0,\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"4937f11a363edff7890304e395ef3912cbdd8441a5ed1cf6cdf82efcaa8e87431ae8c775386e35ea20546420de8b30856dfade55638f53a37d09e63928e16863\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"bf1e956f17947e2e3ca4e9f8d8d9492bcb05e46ffa2e7694202fe08bf31a5f71a1c0ca6e139a48cc3569f890610193e557aa50dfc03f21a89ae6da82348ce70b\"}],\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "bad_signature",
+      "given": {
+        "trust": {
+          "changes": {
+            "alg": "secp256k1",
+            "key": "03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982"
+          },
+          "grants": {
+            "need": 1,
+            "of": [
+              {
+                "alg": "p256",
+                "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+              },
+              {
+                "alg": "ed25519",
+                "key": "c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba"
+              }
+            ]
+          },
+          "org": "acme",
+          "prev": "95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994",
+          "seq": 2,
+          "v": 1
+        }
+      },
+      "name": "a change with the seq the verifier has",
+      "rule": "11.seq",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"c652dd9457dcd3f57c23aca7af2ce4bb651d3085230738b4aaeeea736e27c939\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"6b00b9c6d836f8793690583483dbd54c0247deda51ac51bb8b47721374d55bd206c83bacc7ab92c6bb68e448094ed6e379956f374bf5a5f3fa00caab00094d65\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"095de74af8a320bee453cb1ae144d496139f1908b0ca098e3935384e5bdc4854604402456f32df79630bbb038f427684c412c66ce07c8daa4891fcdc5df5d306\"}],\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "ok",
+      "given": {
+        "trust": {
+          "changes": {
+            "alg": "secp256k1",
+            "key": "03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982"
+          },
+          "grants": {
+            "need": 1,
+            "of": [
+              {
+                "alg": "p256",
+                "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+              },
+              {
+                "alg": "ed25519",
+                "key": "c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba"
+              }
+            ]
+          },
+          "org": "acme",
+          "prev": "95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994",
+          "seq": 2,
+          "v": 1
+        }
+      },
+      "gives": {
+        "id": "6e6b87bbe5d09c00261ed85a2e55c8bb5f03378e0a0da31f1820b05da944db77",
+        "trust": {
+          "changes": {
+            "alg": "secp256k1",
+            "key": "03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982"
+          },
+          "grants": {
+            "need": 1,
+            "of": [
+              {
+                "alg": "p256",
+                "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+              },
+              {
+                "alg": "ed25519",
+                "key": "c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba"
+              }
+            ]
+          },
+          "org": "acme",
+          "prev": "c652dd9457dcd3f57c23aca7af2ce4bb651d3085230738b4aaeeea736e27c939",
+          "seq": 3,
+          "v": 1
+        }
+      },
+      "name": "the change after that one",
+      "rule": "11.seq",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"c652dd9457dcd3f57c23aca7af2ce4bb651d3085230738b4aaeeea736e27c939\",\"seq\":3,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"b6acb6f1437a15bc5a84153d086d74659f29ab17506be4c1e6d37943e6d41be81fe0a5d790994613cbdfcf3f6ee9acec46e0067d46c6d7d4aa6ea808e96f3511\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"2362b593eb7a927069e1231430a506dbfabb4d2a4f1e283f8b07ee151f048e4fc24ab8c74e8dd9e953629c67f5413e7a067e436cd615e0e1f6f201923a2b060d\"}],\"v\":1}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/root\n{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"c652dd9457dcd3f57c23aca7af2ce4bb651d3085230738b4aaeeea736e27c939\",\"seq\":3,\"v\":1}",
+          "id": "6e6b87bbe5d09c00261ed85a2e55c8bb5f03378e0a0da31f1820b05da944db77",
+          "kind": "root",
+          "sigs": [
+            {
+              "by": "03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982",
+              "sig": "b6acb6f1437a15bc5a84153d086d74659f29ab17506be4c1e6d37943e6d41be81fe0a5d790994613cbdfcf3f6ee9acec46e0067d46c6d7d4aa6ea808e96f3511"
+            },
+            {
+              "by": "c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba",
+              "sig": "2362b593eb7a927069e1231430a506dbfabb4d2a4f1e283f8b07ee151f048e4fc24ab8c74e8dd9e953629c67f5413e7a067e436cd615e0e1f6f201923a2b060d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "root",
+      "expect": "bad_signature",
+      "name": "a change that follows another record",
+      "rule": "11.prev",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"58a86dcd93e064128a020b1fc9fe02534c5fe180eacb1c69c96bca91137e099175dc8434cdd31e2cbcb6643cba9d664144fe94825351d8258108bc752cc425c3\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"c07b3f770ac6d0b5ebba61578e497d097be4cb5c516839289ceb3b4c3ab912cbe8e828c623ae7292160e94720a5cc09d5ca598481e183778538f627da8db5a0c\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"29285a0f7046eae886738f8e0f0c2eca63585f717270b030792df50fca5d28bb3f910b14bf238d5d8b346ff9814b3cea99f8feb70cd4084ea2f298d418bc0406\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"c3a9449109e2d7fcb883ceaa00d1be3f39329b977a3c475788da72b0915860a8dc75dfd47fe39907d1428a49ff8a87096925913716f691aebcf03ab0cd7ec401\"}],\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "bad_signature",
+      "given": {
+        "trust": {
+          "changes": {
+            "need": 2,
+            "of": [
+              {
+                "alg": "ed25519",
+                "key": "44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25"
+              },
+              {
+                "alg": "ed25519",
+                "key": "7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef"
+              }
+            ]
+          },
+          "grants": {
+            "alg": "ed25519",
+            "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+          },
+          "org": "acme",
+          "prev": "",
+          "seq": 1,
+          "v": 1
+        }
+      },
+      "name": "a change made for a verifier with another first record",
+      "rule": "11.prev",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"0673f47e3a655e0afe2c9e6d2ba972cc427f0433ace8012371e400727ad85236686dde40a7ddf3b5a03e1a911e110f854810f284ca5f50d30c1bab43dbf6403c\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"0b1d5fd63bb65eb4c6557d658cdf33bf44b7ee68aa3ba28bc81e615b935b9cb468042c94c491db0fe40fac011b7c3770828af745f8a5f1eae242e2015c75d700\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"d19166e8f1a8c9274c205b0e3b8953254c4bb974e60967d94fbdf3b47fcbd6d02b6211ffaf8bfe761b3aafa57bb5b6cbcd7004a3b8dfdd013197a8da421a8205\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"49bf238d3792e20818d0842b77a112df7fc094a2aa71b5a187a4b88ecc106b822e5b056decbd578241e7ed8875cea62ddff669a9d5199dca881b33c073e46d0f\"}],\"v\":1}"
+    },
+    {
+      "check": "grant",
+      "expect": "malformed",
+      "given": {
+        "trust": {
+          "changes": {
+            "need": 2,
+            "of": [
+              {
+                "alg": "ed25519",
+                "key": "44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25"
+              },
+              {
+                "alg": "ed25519",
+                "key": "7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef"
+              }
+            ]
+          },
+          "grants": {
+            "need": 2,
+            "of": [
+              {
+                "need": 1,
+                "of": [
+                  {
+                    "alg": "p256",
+                    "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+                  },
+                  {
+                    "alg": "p256",
+                    "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+                  }
+                ]
+              },
+              {
+                "alg": "ed25519",
+                "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+              },
+              {
+                "alg": "secp256k1",
+                "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+              }
+            ]
+          },
+          "org": "acme",
+          "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+          "seq": 1,
+          "v": 1
+        }
+      },
+      "name": "a first record that names one before it",
+      "rule": "11.first",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    },
+    {
+      "check": "grant",
+      "expect": "malformed",
+      "given": {
+        "trust": {
+          "changes": {
+            "need": 2,
+            "of": [
+              {
+                "alg": "ed25519",
+                "key": "44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25"
+              },
+              {
+                "alg": "ed25519",
+                "key": "7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef"
+              }
+            ]
+          },
+          "grants": {
+            "need": 2,
+            "of": [
+              {
+                "need": 1,
+                "of": [
+                  {
+                    "alg": "p256",
+                    "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+                  },
+                  {
+                    "alg": "p256",
+                    "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+                  }
+                ]
+              },
+              {
+                "alg": "ed25519",
+                "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+              },
+              {
+                "alg": "secp256k1",
+                "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+              }
+            ]
+          },
+          "org": "acme",
+          "prev": "",
+          "seq": 2,
+          "v": 1
+        }
+      },
+      "name": "a second record that names none before it",
+      "rule": "11.first",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "wrong_org",
+      "name": "a change for another organization with the same keys",
+      "rule": "10.org",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"other\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"6f2486e804b8950019d097209aea364bdc7c50f45b019d8456bd1cb28425faf6758401ee5872bc06b6ed7f9122279851001a7cfe6e04a579052715f6957d2cc3\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"a02ac2a12df80b7e3424139d001ba86ebd3c58aa6a1ee436c9af769dad1ebe1d44f3b98525034f0de6c23e4d7973be988063a510f7254ca5741ebf7d55de190b\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"fe3f0c3a268d297e4b21ad141ef07539da4c11911f59d371ba0219798b97690e9a0a7370dd7ce5f0349a18814c631091c912095b65a5c5a4f387a1b73e0ec00b\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"47802deb8c1bd03ce1b47da85e183efb519725869fbba38b7f69ce8c1067ca81a2cefa4916ef98e6d5f9f83966cea5b63cc69cb1955b9d04b6466d8ee9b6f80c\"}],\"v\":1}"
+    },
+    {
+      "check": "root",
+      "expect": "wrong_version",
+      "name": "a trust record of version 2",
+      "rule": "10.version",
+      "sent": "{\"changes\":{\"alg\":\"secp256k1\",\"key\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\"},\"grants\":{\"need\":1,\"of\":[{\"alg\":\"p256\",\"key\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\"},{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"}]},\"org\":\"acme\",\"prev\":\"95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994\",\"seq\":2,\"sigs\":[{\"by\":\"03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982\",\"sig\":\"0131e902da1ccd0bc1a478f46f25261d5d0e079ac4e21a058aedb8aa3dc2cae1215d18889df9cb153ac9e04ddb1ce201b667b353c1391e8c5fdc609d27b758d0\"},{\"by\":\"44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25\",\"sig\":\"6019fd85718eee12cbe0c8f3c7a4c7b5cd72e45048f3e810d2d73b909b2485ac418313fe02a3b962247a0036bf4ec95ccc5712bb042f5f19f3ff7779d07bac08\"},{\"by\":\"7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef\",\"sig\":\"dbb3ebcb6622239f0e4b195ca688e7d615c082b636d19aa8325992e87c117213653cecce0e520e900b0a289a284a68c426d436789f3f1ecc498ee6d1950c8b0c\"},{\"by\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\",\"sig\":\"729ad28d13eda227482c713c1763c44ec6bd4ddad5829b87a39e3944f68f3d98c9070135939e9eaefa87a44579363b15ad10528e7e0a9bfb5eb7ee036347c105\"}],\"v\":2}"
+    },
+    {
+      "check": "grant",
+      "expect": "bad_signature",
+      "given": {
+        "trust": {
+          "changes": {
+            "alg": "secp256k1",
+            "key": "03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982"
+          },
+          "grants": {
+            "need": 1,
+            "of": [
+              {
+                "alg": "p256",
+                "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+              },
+              {
+                "alg": "ed25519",
+                "key": "c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba"
+              }
+            ]
+          },
+          "org": "acme",
+          "prev": "95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994",
+          "seq": 2,
+          "v": 1
+        }
+      },
+      "name": "a grant signed by the keys before the change",
+      "rule": "11.stop",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    },
+    {
+      "check": "grant",
+      "expect": "ok",
+      "given": {
+        "trust": {
+          "changes": {
+            "alg": "secp256k1",
+            "key": "03e4d6da3460623ee7a11e899452873c8995f8b706f88709ea0bc68852b8bfd982"
+          },
+          "grants": {
+            "need": 1,
+            "of": [
+              {
+                "alg": "p256",
+                "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+              },
+              {
+                "alg": "ed25519",
+                "key": "c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba"
+              }
+            ]
+          },
+          "org": "acme",
+          "prev": "95a403b0641f3f4d317af6269e5bab22d4f9a00d814105169462f196e32d9994",
+          "seq": 2,
+          "v": 1
+        }
+      },
+      "gives": {
+        "app": "demo",
+        "layers": [
+          {
+            "from": 1798000000,
+            "holder": {
+              "alg": "ed25519",
+              "key": "c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba"
+            },
+            "id": "5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c",
+            "terms": {
+              "sats": 500000
+            },
+            "until": 1798600000
+          }
+        ],
+        "org": "acme"
+      },
+      "name": "a grant signed again after the change",
+      "rule": "11.stop",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58\",\"sig\":\"a7a3ffc715fca7222da36e11959f3037c9b71b0cd5b7664b17fc5b398dba34f8776d5c2649568b74f62292c9cf3946ab2074c1c8603f2ee076c8b8209ced2020\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}",
+      "signed": [
+        {
+          "bytes": "baklava/v1/layer\n{\"app\":\"demo\",\"layer\":{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"terms\":{\"sats\":500000},\"until\":1798600000},\"org\":\"acme\",\"prev\":\"\",\"v\":1}",
+          "id": "5426f7daf7add7a75d3f0b3cf7f9b3abd948b796d8fd0d669b0cbde0ffb2d54c",
+          "kind": "layer",
+          "sigs": [
+            {
+              "by": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58",
+              "sig": "a7a3ffc715fca7222da36e11959f3037c9b71b0cd5b7664b17fc5b398dba34f8776d5c2649568b74f62292c9cf3946ab2074c1c8603f2ee076c8b8209ced2020"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "grant",
+      "expect": "not_enough",
+      "given": {
+        "trust": {
+          "changes": {
+            "need": 2,
+            "of": [
+              {
+                "alg": "ed25519",
+                "key": "44bb082607bef464dbc7b87df01abb0e52b4aba3ceb8c6e81b8f7e2031c82e25"
+              },
+              {
+                "alg": "ed25519",
+                "key": "7bae42baea200665c6ba9c6f685ac162edd991886676f1c12c9c89ba8723f5ef"
+              }
+            ]
+          },
+          "grants": {
+            "need": 3,
+            "of": [
+              {
+                "need": 1,
+                "of": [
+                  {
+                    "alg": "p256",
+                    "key": "0220532001ada03c1e3247b98b6af1696cf501b425288ed9ef653b42f67bda2e58"
+                  },
+                  {
+                    "alg": "p256",
+                    "key": "03fa5716f5e89eeb9bd38ea0f3c6d1521f1b9dc4456d4aacabc5d55ced1fb3144a"
+                  }
+                ]
+              },
+              {
+                "alg": "ed25519",
+                "key": "6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8"
+              },
+              {
+                "alg": "secp256k1",
+                "key": "039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b"
+              }
+            ]
+          },
+          "org": "acme",
+          "prev": "",
+          "seq": 1,
+          "v": 1
+        }
+      },
+      "name": "a grant by two, now that three are needed",
+      "rule": "11.stop",
+      "sent": "{\"app\":\"demo\",\"layers\":[{\"from\":1798000000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"c64fe86118103bbccb28c576cfec381af99846130d5077f5bf4eef545e2e8dba\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"039c4192062500364fc0ea6d90d5c6a89af0c5f76454459d7692d3b49c91d51e7b\",\"sig\":\"46cbe6fa2fdba3038db14d05f9fa24bc07768aebf59be4ce37afec616b5d14b85e5648bfd4bee07ad1563b3d0492d893b4fdca2816f1e00f164d0d11dbd3d4e8\"},{\"by\":\"6d866348ab847fdf530b336c7f04a964d4b3f2fd00bcf95d2fdbb2cbad3d4db8\",\"sig\":\"ff6fd6eafd30156afc92e04fc4dc55e194c05aa318fc58a1ade1075fe263ae8d53bbc92af8e848352d467abb0e23e6c81a503d36e8907c163206021fc3a2000f\"}],\"terms\":{\"sats\":500000},\"until\":1798600000}],\"org\":\"acme\",\"v\":1}"
+    }
+  ]
+}
