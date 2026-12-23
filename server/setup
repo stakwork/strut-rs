@@ -77,6 +77,8 @@ again() {
     for file in config/trust.json config/runner.json .env node.found compose.override.yaml; do
       [ ! -f "kept/$(basename "$file")" ] || cp -p "kept/$(basename "$file")" "$file"
     done
+    # One from before there was a line names no version: its settings, this program.
+    [ ! -f .env ] || grep -q '^TAG=' .env || echo "TAG=$TAG" >>.env
   fi
   [ -n "$stopped" ] || return
   # The door too: it may have been started with the new settings.
