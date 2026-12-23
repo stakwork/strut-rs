@@ -76,7 +76,7 @@ again() {
     return
   fi
   if [ -z "$moved" ]; then
-    rm -f moving compose.override.yaml
+    rm -f moving compose.override.yaml config/trust.json
     for file in config/trust.json config/runner.json .env node.found compose.override.yaml; do
       [ ! -f "kept/$(basename "$file")" ] || cp -p "kept/$(basename "$file")" "$file"
     done
@@ -103,8 +103,9 @@ if [ -n "$old" ] && [ "$(docker inspect -f '{{.State.Running}}' "$old")" = true 
   stopped=yes
   quiet docker stop -t 110 "$old"
 fi
-# Noted first: cut short from here on, the next run finishes it.
-[ ! -f config/trust.json ] || cmp -s config/trust.json.new config/trust.json || { [ -f moving ] || marked=yes; touch moving; }
+# Noted first: cut short from here on, the next run finishes it. Also with no
+# record here, as its volumes may be from another folder, and someone else's.
+cmp -s config/trust.json.new config/trust.json 2>/dev/null || { [ -f moving ] || marked=yes; touch moving; }
 mv config/trust.json.new config/trust.json
 cat >config/runner.json <<TXT
 {
@@ -123,11 +124,16 @@ printf 'TAG=%s\nSERVER=%s\nENDPOINT=%s\nENDPOINT_PORT=%s\n' "$TAG" "$server" "$e
 
 quiet docker compose up -d --wait door
 quiet docker compose run --rm runner-init
-said=$(docker compose run --rm --no-deps -T runner start-over /server/runner.json 2>setup.log) || { cat setup.log >&2; die "The runner's folder can't be read."; }
+# Before it is, as nobody can tell how far it got if it is cut short.
 moved=yes
-case "$said" in *"starts over"*) touch moving ;; esac
+said=$(docker compose run --rm --no-deps -T runner start-over /server/runner.json 2>setup.log) || { cat setup.log >&2; die "The runner's folder can't be read."; }
+case "$said" in
+  *"starts over"*)
+    touch moving
+    echo "  Whoever approved here before no longer can."
+    ;;
+esac
 if [ -f moving ]; then
-  echo "  Whoever approved here before no longer can."
   quiet docker compose exec -T door mac reset
   quiet docker compose restart door
   quiet docker compose up -d --wait door

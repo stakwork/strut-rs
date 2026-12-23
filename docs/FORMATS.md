@@ -115,7 +115,9 @@ makes the folder that one's: it drops the workflows, secrets and list of Macs of
 the one before, and keeps the runner's own keys, its ids and which requests ran.
 Which versions and revocations it had seen it puts away by the id of the record,
 and has again if that one comes back. A changed record has another id, so it is
-another organization here, also under the same name.
+another organization here, also under the same name: it starts with no versions
+seen, and only what was taken back stays so. Whoever changes a record therefore
+takes back the permissions that old lists of Macs were signed with.
 
 ## A permission
 

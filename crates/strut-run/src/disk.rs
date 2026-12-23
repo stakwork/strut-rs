@@ -187,13 +187,6 @@ impl Kept {
             let mine = self.ids.entry(id.clone()).or_default();
             *mine = (*mine).max(*until);
         }
-        for (id, under) in &other.one_by_one {
-            if !self.ids.contains_key(id) {
-                self.one_by_one
-                    .entry(id.clone())
-                    .or_insert_with(|| under.clone());
-            }
-        }
     }
 
     fn read(self) -> Option<Heard> {
