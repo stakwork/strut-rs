@@ -94,6 +94,10 @@ fn start_over(file: &File) -> Result<()> {
         println!("it is this organization's already");
         return Ok(());
     }
+    // First: whoever the old one let into the tunnel is out, whatever comes next.
+    if let Some(path) = &file.macs_file {
+        disk::write_public(path, "")?;
+    }
     disk.start_over()?;
     println!("it starts over, with the same keys");
     Ok(())

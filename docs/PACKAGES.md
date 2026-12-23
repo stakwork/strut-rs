@@ -12,6 +12,7 @@ workspace with `exclude = ["strut-rs"]`, and `packages/<folder>` has:
 | --- | --- |
 | a crate, e.g. `cln/` | the steps |
 | `runner/` | a program of a few lines: `strut_run::main(&[my_steps::PACKAGE])`. Its crate is `strut-run-<folder>` |
+| `server/node` | a script that makes the credential on the server, if there is one: below |
 | `workflows/` | YAML and manifests, published by a person |
 | `strut/` | a strut package with an app, if there is one |
 
@@ -44,6 +45,44 @@ It reaches the world with what a workflow names: a secret, opened with
 `ctx.secrets`, used only where the secret's signed `binding` says. If the
 credential can be locked to a key, the package gets one that is its own and
 stays the same (`open`), and tells its public half as `id`.
+
+## The credential
+
+What a credential can do has to be checked by something other than whoever made
+it. A package that can read that off the credential itself declares it in
+`passes` (`Pass` in `crates/core/src/package.rs`):
+
+- `name`, and the `steps` that may use it;
+- `limits`: all it may do, as JSON in the package's own words;
+- `read`: what a given one may do, in the same words, or `None` if it can't be
+  read to the last character, or isn't locked to this runner's `id`.
+
+The runner offers a credential for a person to sign only if `read` gives exactly
+`limits`: neither more nor less. Where the credential can't be read like that, a
+package declares none, and a person seals it by hand.
+
+`server/node` makes it, on the server. `setup` calls it, in the folder with
+`compose.yaml`:
+
+| | |
+| --- | --- |
+| `./node find` | finds what the package manages, says so in a line, keeps what it needs in a file, and writes `compose.override.yaml`, or removes it, for how the runner reaches it. It changes nothing when it fails |
+| `./node pass <name> <id> <limits>` | prints `{ "binding": {}, "value": "..." }`. It goes through a pipe into the runner; nothing else may print, log or keep it |
+
+## Setting a server up
+
+`strut-rs/server/pack packages/<folder>` makes one file with both images,
+`setup` and the package's `server/node`. Its app has a `server.json` at the top
+of its zip, which is all Peel knows of the package:
+
+```json
+{ "url": "https://.../x.tar.gz", "sha256": "<hex>",
+  "workflows": [{ "name": "watch", "yaml": "...", "manifest": {} }],
+  "passes": [{ "name": "read", "steps": ["cln/look"], "limits": [], "can": "Can view channels. Can't spend." }] }
+```
+
+`url` is `https`. `limits` and `steps` are those the package declares, and `can`
+is what a person reads before they approve: the words are the package's.
 
 ## What must hold without the runner
 

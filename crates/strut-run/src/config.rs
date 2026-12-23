@@ -23,7 +23,7 @@ pub struct File {
     pub public_file: Option<PathBuf>,
     /// Where the door reads who else may use the tunnel. Without it no such
     /// list is taken.
-    macs_file: Option<PathBuf>,
+    pub macs_file: Option<PathBuf>,
     /// Gets each new alert, as a POST.
     push_url: Option<String>,
     #[serde(default = "three")]

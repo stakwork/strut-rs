@@ -56,6 +56,7 @@ fn read(kind: &str, key: &str, bytes: &[u8], revoked: &Revoked) -> Result<bool, 
             .map(|r| r.is_some()),
         "workflow" => r.workflow(name, bytes, now(), revoked).map(|_| true),
         "secret" => r.secret(name, bytes, now(), revoked).map(|_| true),
+        "macs" => r.macs(bytes, now(), revoked).map(|_| true),
         "revoked" => heard.list(&r, bytes, now()).map(|_| true),
         "revoke" => heard.one(&r, name, bytes).map(|_| true),
         other => panic!("{other}"),
@@ -507,10 +508,15 @@ fn what_the_runner_signs() {
     let f = fixture("runner.json");
     let sign_key = s(&f["sign_key"]);
     let kind = |v: &Value| {
-        [RunnerKind::Info, RunnerKind::Report, RunnerKind::Result]
-            .into_iter()
-            .find(|k| k.as_str() == s(v))
-            .unwrap()
+        [
+            RunnerKind::Info,
+            RunnerKind::Report,
+            RunnerKind::Result,
+            RunnerKind::Offer,
+        ]
+        .into_iter()
+        .find(|k| k.as_str() == s(v))
+        .unwrap()
     };
     for o in list(&f["objects"]) {
         let (kind, object) = (kind(&o["kind"]), &o["object"]);

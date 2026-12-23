@@ -563,6 +563,8 @@ mod tests {
         let month = ["reports/a", "results/a"];
         let always = [
             "info.json",
+            "macs.json",
+            "offers/a",
             "revoked.json",
             "revokes/a",
             "secrets/a",

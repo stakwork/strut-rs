@@ -134,6 +134,7 @@ fn another_organization_takes_over_only_by_hand() {
     assert!(!start_over(&rig).status.success(), "it is running");
     runner.kill();
 
+    fs::write(rig.dir.join("macs"), "ana x 100\n").unwrap();
     let old_runner = fs::read(rig.dir.join("runner.json")).unwrap();
     let boss = new_key(Alg::Ed25519);
     let trust = Trust::first("another", boss.public().into(), boss.public().into()).unwrap();
@@ -141,6 +142,7 @@ fn another_organization_takes_over_only_by_hand() {
     let mut stuck = rig.start();
     assert!(!stuck.0.wait().unwrap().success(), "not by itself");
     assert!(start_over(&rig).status.success());
+    assert_eq!(fs::read(rig.dir.join("macs")).unwrap(), b"");
     let again = start_over(&rig);
     assert!(again.status.success());
 

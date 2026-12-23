@@ -5,6 +5,7 @@
 #   mac remove <name>                           cut off at once
 #   mac list
 #   mac clear                                   drop all that people stored
+#   mac reset                                   that, and let everyone out
 #
 # The private key stays on the Mac: WireGuard makes it there.
 set -eu
@@ -83,9 +84,13 @@ TXT
       echo "$who  last seen: $seen"
     done <"$MACS"
     ;;
+  reset)
+    while read -r who _; do "$0" remove "$who"; done <"$MACS"
+    "$0" clear
+    ;;
   clear)
     # Not the reports, which only the runner writes.
-    for what in workflows secrets proposals requests declined revokes revoked.json; do
+    for what in workflows secrets proposals requests declined revokes revoked.json macs.json; do
       nobody rm -rf "/data/servers/${SERVER:?}/$what"
     done
     cat <<TXT
@@ -93,5 +98,5 @@ Cleared. Now restart this container, which counts what is left, and publish
 what the runner does and what was revoked again.
 TXT
     ;;
-  *) die "usage: mac add <name> <WireGuard public key> | mac remove <name> | mac list | mac clear" ;;
+  *) die "usage: mac add <name> <WireGuard public key> | mac remove <name> | mac list | mac clear | mac reset" ;;
 esac

@@ -38,10 +38,16 @@ Setting up "$server", at $endpoint.
   Lets in one Mac: $mac.
 TXT
 
+# The package's own: where what it manages is, and how the runner gets there.
+# Before anything is stopped or changed.
+./node find || die "Nothing was changed."
+
 mkdir -p config
 part 6 >config/trust.json.new
 # A runner that was here for someone else forgets them, and keeps its keys.
 [ ! -f .env ] || [ -z "$(docker compose ps -q runner 2>/dev/null)" ] || quiet docker compose stop runner
+# Noted first: cut short from here on, the next run finishes it.
+[ ! -f config/trust.json ] || cmp -s config/trust.json.new config/trust.json || touch moving
 mv config/trust.json.new config/trust.json
 cat >config/runner.json <<TXT
 {
@@ -58,19 +64,17 @@ chmod 644 config/*.json
 port=${endpoint##*:}
 printf 'TAG=%s\nSERVER=%s\nENDPOINT=%s\nENDPOINT_PORT=%s\n' "$TAG" "$server" "$endpoint" "$port" >.env
 
-# The package's own: where what it manages is, and how the runner gets there.
-rm -f compose.override.yaml
-./node find || die "Nothing was started."
-
 quiet docker compose up -d --wait door
 quiet docker compose run --rm runner-init
 said=$(docker compose run --rm --no-deps -T runner start-over /server/runner.json 2>setup.log) || { cat setup.log >&2; die "The runner's folder can't be read."; }
-case "$said" in *"starts over"*)
+case "$said" in *"starts over"*) touch moving ;; esac
+if [ -f moving ]; then
   echo "  Whoever approved here before no longer can."
-  quiet docker compose exec -T door mac clear
+  quiet docker compose exec -T door mac reset
   quiet docker compose restart door
-  ;;
-esac
+  quiet docker compose up -d --wait door
+  rm moving
+fi
 # It reads its settings once, at the start.
 quiet docker compose up -d --wait --force-recreate runner
 

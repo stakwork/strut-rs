@@ -561,6 +561,20 @@
       "name": "a secret in another's place"
     },
     {
+      "code": "workflow_not_allowed",
+      "json": "{\"action\":{\"at\":\"lsp\",\"body\":{\"macs\":[{\"host\":100,\"key\":\"QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUE=\",\"name\":\"bobs-mac\"}],\"version\":1},\"from\":1797854340,\"grant\":\"5977b32d7385fd6d87eaf751e38cbf5cb4d87491e75f32ae70a9ba1608631d1c\",\"id\":\"b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1\",\"sigs\":[{\"by\":\"d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737\",\"sig\":\"8e60abcd7230db7e246f5e8c2ed5cce39182c0a56034e40e2d1222aa3dc9ba47232039cc9b6113da5b42d31f44f02dc2f019ec01c39dd1654048019b241c2404\"}],\"type\":\"macs\",\"until\":1827489600,\"v\":1},\"grant\":{\"app\":\"strut-run\",\"layers\":[{\"from\":1796040000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737\"},\"nonce\":\"09090909090909090909090909090909\",\"pass\":0,\"proof\":\"sign\",\"sigs\":[{\"by\":\"48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd\",\"sig\":\"4653e2ecdb8ba10c8b481660db379088194d75e6558c79809948a3696ca27120c45fa44d7ee019f0ea4352e5dc4b9da00a513db5ce729dcb0e49c7a5aefb4f02\"}],\"terms\":{\"levels\":[\"author\"],\"servers\":[\"lsp\"],\"who\":\"Alice\",\"workflows\":[\"watch\"]},\"until\":1827489600}],\"org\":\"demo\",\"v\":1}}",
+      "key": "servers/lsp/macs.json",
+      "kind": "macs",
+      "name": "Macs from a permission for some workflows"
+    },
+    {
+      "code": "malformed",
+      "json": "{\"action\":{\"at\":\"lsp\",\"body\":{\"macs\":[{\"host\":2,\"key\":\"QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUE=\",\"name\":\"bobs-mac\"}],\"version\":1},\"from\":1797854340,\"grant\":\"322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80\",\"id\":\"b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1\",\"sigs\":[{\"by\":\"d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737\",\"sig\":\"1ba808e0c08bef6bc7ce0fa8ed957393b31382f0ed0893f53f0058816a17b1293e9281826fa909b21706777bb43589647111760cc8ba599eb194246fbad75101\"}],\"type\":\"macs\",\"until\":1827489600,\"v\":1},\"grant\":{\"app\":\"strut-run\",\"layers\":[{\"from\":1796040000,\"holder\":{\"alg\":\"ed25519\",\"key\":\"d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737\"},\"nonce\":\"01010101010101010101010101010101\",\"pass\":2,\"proof\":\"sign\",\"sigs\":[{\"by\":\"48075a597e721a156e2e0799de5cc0c5324dc6e7eaf1cdd46250868ec53215dd\",\"sig\":\"f68556a13adc34e7e0b5c1aa792a80c23833bd0470e47c034818967fc86a763f71c78c25a168526b4d6bcd5d9a1a17a3ffb3d3b1579e6497e929e1eaa437c10d\"}],\"terms\":{\"levels\":[\"look\",\"fix\",\"author\"],\"servers\":[\"lsp\"],\"who\":\"Alice\"},\"until\":1827489600}],\"org\":\"demo\",\"v\":1}}",
+      "key": "servers/lsp/macs.json",
+      "kind": "macs",
+      "name": "a Mac with an address that isn't the list's to give"
+    },
+    {
       "code": "bad_signature",
       "json": "{\"from\":1797854340,\"ids\":[{\"id\":\"322da293f295ffd9c6be1111cf1bc0fef006dabd1e935e761503fb9d42dcde80\",\"until\":1827489600}],\"org\":\"demo\",\"seq\":4,\"sigs\":[{\"by\":\"d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737\",\"sig\":\"e44c7574ad7585ab14381a660cc4b19db36c91607ec2244240c5d51cb43ef45b1d755a926e4420536bbaeb4a2e42fd5ad4cf09cacf7770dda7453016bc20f001\"}],\"v\":1}",
       "key": "servers/lsp/revoked.json",
