@@ -51,6 +51,11 @@ A code may also have `approval`, the JSON text of `{ "trust": {}, "permission": 
 the organization's `trust.json` and a permission it signed for the reader's own
 key. The server never makes one: whoever holds the organization's keys puts it
 in. So a reader that set the server up itself, and has those keys, takes none.
+And it may have `app`, the digest (64 hex) of the app that shows this server, as strut
+counts a package's: the SHA-256 over a line `<path>\0<sha256 of the file>` for each of its
+files, sorted. The reader gets `servers/<server>/app.zip`, and takes no app with another
+digest. The server doesn't make this one either, as the app runs on the reader's machine:
+whoever hands out the code puts it in.
 
 The line a person pastes on a server ends in the base64url, with no `=`, of
 `{ "v": 1, "server", "endpoint": "host:port", "trust": {}, "mac": { "name", "key" } }`:
@@ -80,6 +85,7 @@ is at most 300 bytes. `limit` is at most 1000. `after` may be left out.
 | `servers/<server>/requests/<id>.json` | `{ action, grant }`, type `request` | person or agent |
 | `servers/<server>/reports/<seq>.json` | a report, `seq` as 12 digits | runner |
 | `servers/<server>/results/<id>.json` | a request's outcome | runner |
+| `servers/<server>/app.zip` | the app that shows this server, a strut package. No token writes it: whoever runs the server puts it in the store's folder | nobody: a code names its digest |
 
 A server, workflow or secret name matches `[a-z0-9-]{1,40}`. Since the store
 can put any object under any key, a reader refuses one whose own server, name
