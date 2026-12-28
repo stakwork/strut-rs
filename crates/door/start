@@ -62,4 +62,4 @@ let_in() {
 let_in &
 
 exec setpriv --reuid 65532 --regid 65532 --clear-groups --bounding-set=-all --inh-caps=-all --no-new-privs \
-  strut-run-door /data 0.0.0.0:8080 "$SERVER" /config/runner-token /config/store-token
+  strut-run-door /data 0.0.0.0:8080 "$SERVER" /config/runner-token /config/store-token "${TRUST_FILE:-/server/trust.json}"

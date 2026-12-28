@@ -4,6 +4,10 @@
 //! It takes two tokens. The runner's writes what the runner signs, people's
 //! writes the rest, and both read everything. So a stolen Mac can't write over
 //! the reports that would show a theft.
+//!
+//! What was taken back it checks as the runner will, so that nobody who is let
+//! in can write over it before the runner reads it. Once it has, it never
+//! forgets. The rest it takes as it comes.
 
 use std::collections::HashMap;
 use std::fs;
@@ -21,10 +25,12 @@ use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
 use axum::{Extension, Json, Router};
+use baklava::Trust;
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use sr_trust::json::MAX_BYTES;
 use sr_trust::store::{MAX_LIST, check_key};
+use sr_trust::{Heard, Reader, time};
 
 /// Half-written files wait here. `+` can't be in a key.
 const UNFINISHED: &str = "+unfinished";
@@ -78,6 +84,47 @@ impl Who {
     }
 }
 
+/// The two ways to take a permission back.
+#[derive(Clone, Copy, PartialEq)]
+enum TakenBack<'a> {
+    /// The organization's list of all it took back.
+    List,
+    /// One layer, by its id.
+    One(&'a str),
+}
+
+impl<'a> TakenBack<'a> {
+    /// `key` is one that [`Who::writes`] knows.
+    fn of(key: &'a str) -> Option<Self> {
+        match key.split('/').collect::<Vec<_>>()[..] {
+            [_, _, "revoked.json"] => Some(Self::List),
+            [_, _, "revokes", name] => Some(Self::One(name.strip_suffix(".json")?)),
+            _ => None,
+        }
+    }
+
+    /// Whether the runner would take it, and no newer list is there. `before`
+    /// is what it would write over.
+    fn check(self, files: &Files, before: &Path, body: &[u8]) -> Answer<()> {
+        let reader = files.reader().map_err(|e| {
+            eprintln!("door: {}: {e}", files.trust.display());
+            StatusCode::SERVICE_UNAVAILABLE
+        })?;
+        let mut heard = Heard::new(reader.org());
+        let good = match self {
+            Self::One(id) => heard.one(&reader, id, body).map(|_| ()),
+            Self::List => {
+                if let Ok(last) = fs::read(before) {
+                    // One that is no good holds nothing up.
+                    let _ = heard.list(&reader, &last, time::unix());
+                }
+                heard.list(&reader, body, time::unix())
+            }
+        };
+        good.map_err(|_| StatusCode::UNPROCESSABLE_ENTITY)
+    }
+}
+
 /// A file takes whole blocks, so many tiny ones fill a disk as well.
 fn on_disk(bytes: u64) -> u64 {
     bytes.div_ceil(4096).max(1) * 4096
@@ -91,10 +138,20 @@ struct Files {
     net: [u8; 3],
     runner: [u8; 32],
     person: [u8; 32],
+    /// The organization's trust record, the one the runner goes by.
+    trust: PathBuf,
     next: AtomicU64,
     /// What each side's objects take, the runner's first. Held while an object
     /// is put in place, so two writes can't both take the last room.
     used: Mutex<[u64; 2]>,
+}
+
+impl Files {
+    /// Read each time, as setup may put another record there.
+    fn reader(&self) -> anyhow::Result<Reader> {
+        let record = sr_trust::json::parse(&fs::read(&self.trust)?)?;
+        Ok(Reader::new(Trust::from_value(&record)?, &self.server)?)
+    }
 }
 
 /// The door, and what keeps it small: spawn that beside it.
@@ -109,6 +166,7 @@ impl Door {
         net: [u8; 3],
         runner: &str,
         person: &str,
+        trust: &Path,
     ) -> std::io::Result<Self> {
         // What a crash left half-written.
         let unfinished = dir.join(UNFINISHED);
@@ -122,6 +180,7 @@ impl Door {
             net,
             runner: Sha256::digest(runner).into(),
             person: Sha256::digest(person).into(),
+            trust: trust.into(),
             next: AtomicU64::new(0),
             used: Mutex::new(used(dir, server)?),
         };
@@ -227,6 +286,10 @@ async fn write(
     let n = files.next.fetch_add(1, Ordering::Relaxed);
     let tmp = files.dir.join(UNFINISHED).join(n.to_string());
     let mut used = files.used.lock().unwrap_or_else(PoisonError::into_inner);
+    let taken_back = TakenBack::of(&key);
+    if let Some(it) = taken_back {
+        it.check(&files, &path, &body)?;
+    }
     let room = &mut used[who as usize];
     let before = fs::metadata(&path).map_or(0, |m| if m.is_file() { on_disk(m.len()) } else { 0 });
     let new = on_disk(body.len() as u64);
@@ -238,8 +301,10 @@ async fn write(
             .min(*room);
     }
     let after = *room - before.min(*room) + new;
-    // Half is kept from guests, so that they can't leave the owner no room.
-    if after > who.most() / if guest { 2 } else { 1 } {
+    // Half is kept from guests, so that they can't leave the owner no room. The
+    // organization's list is one file, and always has room.
+    let most = who.most() / if guest { 2 } else { 1 };
+    if after > most && taken_back != Some(TakenBack::List) {
         return Err(StatusCode::INSUFFICIENT_STORAGE);
     }
     let done = (|| {
@@ -405,8 +470,8 @@ pub mod testing {
 
     /// The door of the server `lsp`, which takes `token` as people's, and with
     /// `-runner` after it as the runner's.
-    pub fn app(dir: &Path, token: &str) -> std::io::Result<Router> {
-        Ok(Door::new(dir, "lsp", NET, &format!("{token}-runner"), token)?.app())
+    pub fn app(dir: &Path, token: &str, trust: &Path) -> std::io::Result<Router> {
+        Ok(Door::new(dir, "lsp", NET, &format!("{token}-runner"), token, trust)?.app())
     }
 
     pub async fn serve(app: Router) -> String {
@@ -422,12 +487,157 @@ pub mod testing {
 mod tests {
     use super::testing::{Dir, NET, app, serve};
     use super::*;
-    use sr_trust::{Code, Store};
+    use baklava::{
+        Alg, Grant, Hex, Id, Layer, Proof, Revoke, RevokedList, SecretKey, Signed, Trust,
+    };
+    use sr_trust::{APP, Code, Store, time};
+
+    /// For what has nothing to do with it.
+    const NO_TRUST: &str = "/there/is/none";
+
+    /// An organization, and Alice, who may do things on its server.
+    struct Org {
+        dir: Dir,
+        key: SecretKey,
+        alice: SecretKey,
+        grant: Grant,
+    }
+
+    fn key(n: u8) -> SecretKey {
+        SecretKey::from_bytes(Alg::Ed25519, &[n; 32]).unwrap()
+    }
+
+    impl Org {
+        fn new(name: &str) -> Self {
+            let (dir, key, alice) = (Dir::new(name), key(1), key(2));
+            let public = key.public();
+            let trust = Trust::first("test", public.clone().into(), public.into()).unwrap();
+            fs::write(dir.0.join("trust.json"), trust.to_value().to_string()).unwrap();
+            let terms = json!({ "who": "Alice", "servers": ["lsp"], "levels": ["look"] });
+            let layer = Layer {
+                nonce: Hex([1; 16]),
+                from: time::unix() - 60,
+                until: time::unix() + 900,
+                holder: alice.public().into(),
+                proof: Proof::Sign,
+                pass: 0,
+                terms: terms.as_object().unwrap().clone(),
+            };
+            let mut grant = Grant::first("test", APP, layer).unwrap();
+            grant.add(key.sign(grant.message()));
+            Self {
+                dir,
+                key,
+                alice,
+                grant,
+            }
+        }
+
+        fn trust(&self) -> PathBuf {
+            self.dir.0.join("trust.json")
+        }
+
+        /// The organization's list, as `by` would sign it.
+        fn list(&self, by: &SecretKey, seq: u64) -> Vec<u8> {
+            let mut list = Signed::new(RevokedList {
+                org: "test".into(),
+                seq,
+                from: time::unix(),
+                ids: [(self.grant.id(), self.grant.last().until)].into(),
+            })
+            .unwrap();
+            list.add(by.sign(list.message()));
+            list.to_bytes().unwrap()
+        }
+
+        /// What Alice may do, taken back by `by` alone.
+        fn one(&self, by: &SecretKey) -> Vec<u8> {
+            let (org, id) = ("test".into(), self.grant.id());
+            let mut revoke = Signed::new(Revoke { org, id }).unwrap();
+            revoke.add(by.sign(revoke.message()));
+            self.grant.with_revoke(&revoke).unwrap()
+        }
+    }
+
+    fn revokes(id: &Id) -> String {
+        format!("servers/lsp/revokes/{id}.json")
+    }
+    const LIST: &str = "servers/lsp/revoked.json";
+
+    /// Every Mac writes with the same token. So whoever is thrown out would
+    /// else write over it, over and over, and the runner never hear of it.
+    #[tokio::test]
+    async fn nothing_takes_the_place_of_what_was_taken_back() {
+        let (dir, org) = (Dir::new("stands"), Org::new("stands-org"));
+        let url = serve(app(&dir.0, "t", &org.trust()).unwrap()).await;
+        let mac = Store::new(&url, "t", true).unwrap();
+        let junk = || [b"1".to_vec(), b"{}".to_vec(), vec![]];
+
+        let (one, good) = (revokes(&org.grant.id()), org.one(&org.alice));
+        mac.put(&one, good.clone()).await.unwrap();
+        let bad = [org.one(&key(9)), org.list(&org.key, 1)];
+        for bad in junk().into_iter().chain(bad) {
+            assert!(mac.put(&one, bad).await.is_err());
+        }
+        assert_eq!(mac.get(&one).await.unwrap().unwrap(), good);
+        let other = revokes(&Hex([7; 32]));
+        assert!(mac.put(&other, good).await.is_err(), "it names another");
+        mac.put(&one, org.one(&org.key)).await.unwrap();
+
+        let second = org.list(&org.key, 2);
+        mac.put(LIST, second.clone()).await.unwrap();
+        let bad = [
+            org.list(&org.key, 1),
+            org.list(&key(9), 3),
+            org.one(&org.key),
+        ];
+        for bad in junk().into_iter().chain(bad) {
+            assert!(mac.put(LIST, bad).await.is_err());
+        }
+        assert_eq!(mac.get(LIST).await.unwrap().unwrap(), second);
+        mac.put(LIST, org.list(&org.key, 3)).await.unwrap();
+
+        // What an older door let in holds nothing up.
+        fs::write(dir.0.join(LIST), "1").unwrap();
+        mac.put(LIST, second).await.unwrap();
+    }
+
+    /// Else a Mac that fills the store could still keep it from the runner.
+    #[tokio::test]
+    async fn the_organizations_list_always_has_room() {
+        let (dir, org) = (Dir::new("room"), Org::new("room-org"));
+        let door = Door::new(&dir.0, "lsp", NET, "r", "p", &org.trust()).unwrap();
+        let mac = Store::new(&serve(door.app()).await, "p", true).unwrap();
+        door.files.used.lock().unwrap()[1] = Who::Person.most();
+        mac.put(LIST, org.list(&org.key, 1)).await.unwrap();
+        for (key, body) in [
+            ("servers/lsp/requests/revoked.json", b"1".to_vec()),
+            (&revokes(&org.grant.id()), org.one(&org.key)),
+        ] {
+            assert!(mac.put(key, body).await.is_err(), "{key}");
+        }
+    }
+
+    /// Setup may write it only after we start.
+    #[tokio::test]
+    async fn with_no_trust_record_nothing_is_taken_back() {
+        let (dir, org) = (Dir::new("no-trust"), Org::new("no-trust-org"));
+        let (trust, away) = (org.trust(), org.dir.0.join("away"));
+        fs::rename(&trust, &away).unwrap();
+        let url = serve(app(&dir.0, "t", &trust).unwrap()).await;
+        let mac = Store::new(&url, "t", true).unwrap();
+        assert!(mac.put(LIST, org.list(&org.key, 1)).await.is_err());
+        mac.put("servers/lsp/requests/a.json", vec![])
+            .await
+            .unwrap();
+        fs::rename(&away, &trust).unwrap();
+        mac.put(LIST, org.list(&org.key, 1)).await.unwrap();
+    }
 
     #[tokio::test]
     async fn each_side_writes_its_own() {
         let dir = Dir::new("sides");
-        let url = serve(app(&dir.0, "t").unwrap()).await;
+        let url = serve(app(&dir.0, "t", NO_TRUST.as_ref()).unwrap()).await;
         let person = Store::new(&url, "t", true).unwrap();
         let runner = Store::new(&url, "t-runner", true).unwrap();
         let runners = ["info.json", "reports/000000000001.json", "results/a.json"];
@@ -437,8 +647,7 @@ mod tests {
             "declined/a.json",
             "workflows/a.json",
             "secrets/a.json",
-            "revoked.json",
-            "revokes/a.json",
+            "macs.json",
         ];
         for (may, not, keys) in [
             (&runner, &person, &runners[..]),
@@ -462,7 +671,7 @@ mod tests {
     #[tokio::test]
     async fn no_key_makes_a_folder_of_its_own() {
         let dir = Dir::new("folders");
-        let url = serve(app(&dir.0, "t").unwrap()).await;
+        let url = serve(app(&dir.0, "t", NO_TRUST.as_ref()).unwrap()).await;
         let before = folders(&dir.0);
         let long = "x".repeat(256);
         for key in [
@@ -489,7 +698,7 @@ mod tests {
     #[tokio::test]
     async fn a_full_runners_side_loses_its_oldest() {
         let dir = Dir::new("oldest");
-        let door = Door::new(&dir.0, "lsp", NET, "r", "p").unwrap();
+        let door = Door::new(&dir.0, "lsp", NET, "r", "p", NO_TRUST.as_ref()).unwrap();
         let runner = Store::new(&serve(door.app()).await, "r", true).unwrap();
         let key = |n: usize| format!("servers/lsp/reports/{n:012}.json");
         for n in 0..4 {
@@ -518,7 +727,7 @@ mod tests {
     #[tokio::test]
     async fn a_full_side_leaves_the_other_its_room() {
         let dir = Dir::new("full");
-        let door = Door::new(&dir.0, "lsp", NET, "r", "p").unwrap();
+        let door = Door::new(&dir.0, "lsp", NET, "r", "p", NO_TRUST.as_ref()).unwrap();
         let url = serve(door.app()).await;
         let person = Store::new(&url, "p", true).unwrap();
         let runner = Store::new(&url, "r", true).unwrap();
@@ -536,20 +745,26 @@ mod tests {
             .unwrap();
 
         // Started again, it counts what is there.
-        let again = Door::new(&dir.0, "lsp", NET, "r", "p").unwrap();
+        let again = Door::new(&dir.0, "lsp", NET, "r", "p", NO_TRUST.as_ref()).unwrap();
         assert_eq!(*again.files.used.lock().unwrap(), [4096, 4096]);
     }
 
     /// A Mac on the signed list has the token everyone has.
     #[tokio::test]
     async fn a_guest_writes_nothing_that_stands() {
-        let dir = Dir::new("guest");
-        let door = Door::new(&dir.0, "lsp", NET, "r", "p").unwrap();
+        let (dir, org) = (Dir::new("guest"), Org::new("guest-org"));
+        let door = Door::new(&dir.0, "lsp", NET, "r", "p", &org.trust()).unwrap();
         let from = |ip: &str| {
             let at: SocketAddr = format!("{ip}:5000").parse().unwrap();
             door.app().layer(Extension(ConnectInfo(at)))
         };
-        let stands = ["macs", "revoked", "workflows/a", "secrets/a", "revokes/a"];
+        let stands = [
+            ("servers/lsp/macs.json", b"1".to_vec()),
+            ("servers/lsp/workflows/a.json", b"1".to_vec()),
+            ("servers/lsp/secrets/a.json", b"1".to_vec()),
+            (LIST, org.list(&org.key, 1)),
+            (&revokes(&org.grant.id()), org.one(&org.key)),
+        ];
         let asks = ["proposals/a", "requests/a", "declined/a"];
         for (ip, guest) in [
             ("10.77.0.100", true),
@@ -564,10 +779,9 @@ mod tests {
             let app = from(ip);
             tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
             let store = Store::new(&url, "p", true).unwrap();
-            for name in stands {
-                let key = format!("servers/lsp/{name}.json");
-                let put = store.put(&key, b"1".to_vec()).await;
-                assert_eq!(put.is_ok(), !guest, "{ip} {name}");
+            for (key, body) in &stands {
+                let put = store.put(key, body.clone()).await;
+                assert_eq!(put.is_ok(), !guest, "{ip} {key}");
             }
             for name in asks {
                 let key = format!("servers/lsp/{name}.json");
@@ -586,7 +800,7 @@ mod tests {
     #[tokio::test]
     async fn the_client_and_the_store_agree() {
         let dir = Dir::new("store");
-        let url = serve(app(&dir.0, "token").unwrap()).await;
+        let url = serve(app(&dir.0, "token", NO_TRUST.as_ref()).unwrap()).await;
         let store = Store::new(&url, "token", true).unwrap();
         let at = |name: &str| format!("servers/lsp/{name}.json");
         assert_eq!(store.get(&at("secrets/a")).await, Ok(None));
@@ -595,7 +809,7 @@ mod tests {
             "secrets/a.b",
             "secrets/a-b",
             "secrets/a",
-            "revoked",
+            "macs",
         ] {
             store.put(&at(name), name.into()).await.unwrap();
         }
@@ -604,7 +818,7 @@ mod tests {
         let list = |prefix, after, limit| store.list(prefix, after, limit);
         // By bytes: `-` comes before `.`, and `.b` before `.j`.
         let secrets = ["secrets/a-b", "secrets/a.b", "secrets/a", "secrets/b"].map(at);
-        let all = [&[at("revoked")][..], &secrets].concat();
+        let all = [&[at("macs")][..], &secrets].concat();
         assert_eq!(list("", None, 9).await.unwrap(), all);
         let folder = "servers/lsp/secrets/";
         assert_eq!(list(folder, None, 2).await.unwrap(), secrets[..2]);

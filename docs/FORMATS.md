@@ -329,7 +329,11 @@ taking back can't use up the room of whoever let it in, nor of anyone beside it.
 A layer that goes takes those above it along, and their room is free again. The
 organization's list always has room.
 
-The store can keep either from the runner. For the list, `info.revocations`
+The door takes neither unless the runner would, and no list older than the one it
+has. So nobody who is let in can write over a good one before the runner reads it,
+nor fill the store to keep the list out. For this it reads the same `trust.json`.
+
+The store itself can keep either from the runner. For the list, `info.revocations`
 shows it, below. What always ends a permission is its `until`: keep them short.
 
 A runner that loses its disk forgets the versions and ids it has seen. Ids
