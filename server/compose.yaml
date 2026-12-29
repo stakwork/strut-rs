@@ -22,7 +22,7 @@ services:
       SERVER: ${SERVER:?run ./setup}
       ENDPOINT: ${ENDPOINT:?run ./setup}
       MAKE_TOKENS: "1"
-    volumes: ["door:/data", "tunnel:/tunnel", "tokens:/config", "runner:/runner:ro"]
+    volumes: ["door:/data", "tunnel:/tunnel", "tokens:/config", "runner:/runner:ro", "./config:/server:ro"]
     ports: ["${ENDPOINT_PORT:?run ./setup}:51820/udp"]
     healthcheck:
       test: ["CMD-SHELL", "wg show wg0 >/dev/null && wget -qO /dev/null http://127.0.0.1:8080/ 2>&1 | grep -q 401"]

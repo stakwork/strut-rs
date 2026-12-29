@@ -1,4 +1,4 @@
-//! `strut-run-door <dir> <address:port> <server> <runner token file> <person token file>`
+//! `strut-run-door <dir> <address:port> <server> <runner token file> <person token file> <trust file>`
 
 use std::net::{Ipv4Addr, SocketAddr};
 use std::path::Path;
@@ -11,9 +11,9 @@ use tokio::signal::unix::{SignalKind, signal};
 #[tokio::main]
 async fn main() -> Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let [dir, listen, server, runner, person] = &args[..] else {
+    let [dir, listen, server, runner, person, trust] = &args[..] else {
         bail!(
-            "usage: strut-run-door <dir> <address:port> <server> <runner token file> <person token file>"
+            "usage: strut-run-door <dir> <address:port> <server> <runner token file> <person token file> <trust file>"
         );
     };
     ensure!(
@@ -26,8 +26,15 @@ async fn main() -> Result<()> {
         _ = term.recv() => return Ok(()),
     };
     ensure!(runner != person, "the two tokens must differ");
-    let door =
-        Door::new(Path::new(dir), server, net()?, &runner, &person).with_context(|| dir.clone())?;
+    let trust = Path::new(trust);
+    let door = Door::new(Path::new(dir), server, net()?, &runner, &person, trust)
+        .with_context(|| dir.clone())?;
+    if !trust.exists() {
+        println!(
+            "nothing can be taken back until {} is there",
+            trust.display()
+        );
+    }
     let listener = tokio::net::TcpListener::bind(listen).await?;
     let app = door
         .app()
