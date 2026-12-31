@@ -246,9 +246,11 @@ impl Rig {
         // As a person writes it, and not as it is signed.
         write("trust.json", format!("{:#}\n", trust.to_value()));
         write("token", format!("{TOKEN}\n"));
+        write("push-token", "key-of-a-workflow\n".into());
         let url = format!("http://127.0.0.1:{port}");
         let config = json!({ "server": "lsp", "trust_file": dir.join("trust.json"), "data": dir.join("data"),
-            "public_file": dir.join("runner.json"), "push_url": format!("{url}/push"), "poll_seconds": 1,
+            "public_file": dir.join("runner.json"), "push_url": format!("{url}/push"),
+            "push_token_file": dir.join("push-token"), "poll_seconds": 1,
             "store": { "url": url, "token_file": dir.join("token"), "allow_http": true } });
         write("config.json", config.to_string());
         let init = |_| {

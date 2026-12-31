@@ -423,6 +423,12 @@ fn two_approvals_of_one_proposal_run_it_once() {
     assert_eq!(rig.wait_result(&id), done);
 }
 
+/// The keys of the alerts in a push.
+fn open_in(push: &Value) -> Vec<&str> {
+    let alerts = push["input"]["alerts"].as_array().unwrap();
+    alerts.iter().map(|a| a["key"].as_str().unwrap()).collect()
+}
+
 #[test]
 fn an_alert_is_told_once_until_it_clears() {
     let rig = Rig::new("alerts");
@@ -452,11 +458,19 @@ fn an_alert_is_told_once_until_it_clears() {
     });
     let pushed = until("pushes", || {
         let all = rig.store.pushes.lock().unwrap().clone();
-        (all.len() == 2).then_some(all)
+        (open_in(all.last()?) == [""; 0] && all.len() > 3).then_some(all)
     });
+    // All that is open, each time that changes: `a` is over once it is gone.
+    // At a start it says what it knows, so nothing is over by mistake.
+    let mut told: Vec<_> = pushed.iter().map(open_in).collect();
+    told.dedup();
+    assert_eq!(told, [vec![], vec!["a"], vec!["b"], vec![]]);
+    // Without its detail.
+    let a = json!({ "workflow": "check", "key": "a", "severity": "high", "title": "Peer away" });
+    let first = pushed.iter().find(|p| open_in(p) == ["a"]).unwrap();
     assert_eq!(
-        pushed[0],
-        json!({ "server": "lsp", "alerts": [alert("a")] })
+        first,
+        &json!({ "input": { "server": "lsp", "alerts": [a] } })
     );
 }
 
@@ -590,7 +604,8 @@ fn a_slow_store_holds_up_no_push() {
     rig.workflow("check", 1, manifest, &steps);
     let started = std::time::Instant::now();
     until("push", || {
-        (!rig.store.pushes.lock().unwrap().is_empty()).then_some(())
+        let all = rig.store.pushes.lock().unwrap();
+        (open_in(all.last()?) == ["a"]).then_some(())
     });
     let took = started.elapsed();
     assert!(took < Duration::from_secs(25), "{took:?}");
@@ -626,17 +641,40 @@ fn a_push_is_tried_until_it_is_taken() {
     let calls = calls();
     assert_eq!(calls.len(), 3, "{calls:?}");
 
-    for call in &calls {
+    for (n, call) in calls.iter().enumerate() {
         let (head, body) = call.split_once("\r\n\r\n").unwrap();
         let body: Value = serde_json::from_str(body).unwrap();
-        assert_eq!(body, json!({ "server": "lsp", "alerts": [alert] }));
+        // The first may be from before the check ran.
+        assert!(n == 0 || open_in(&body) == ["a"], "{body}");
         let head = head.to_ascii_lowercase();
+        // Its own key, and never the store's.
+        assert!(
+            head.contains("authorization: bearer key-of-a-workflow"),
+            "{head}"
+        );
         assert!(head.starts_with("post /push http/1.1\r\n"), "{head}");
         assert!(head.contains("content-type: application/json"), "{head}");
-        assert!(!head.contains("authorization") && !head.contains("cookie"));
+        assert!(!head.contains("cookie"));
         let token = fs::read_to_string(rig.dir.join("token")).unwrap();
         assert!(!call.contains(token.trim()));
     }
+}
+
+/// So that whoever gets them can tell quiet from gone.
+#[test]
+fn what_is_open_is_pushed_again() {
+    let rig = Rig::new("again");
+    let path = rig.dir.join("config.json");
+    let mut config: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    config["push_seconds"] = 1.into();
+    fs::write(&path, config.to_string()).unwrap();
+    let _runner = rig.start();
+    let all = until("pushes", || {
+        let all = rig.store.pushes.lock().unwrap().clone();
+        (all.len() >= 3).then_some(all)
+    });
+    let quiet = json!({ "input": { "server": "lsp", "alerts": [] } });
+    assert!(all.iter().all(|p| *p == quiet), "{all:?}");
 }
 
 /// The folders can't be written, which fails where a full disk does.
@@ -665,14 +703,19 @@ fn a_full_disk_silences_no_alert() {
     let cut = hex32();
     let path = rig.dir.join(format!("data/requests/{cut}.json"));
     fs::write(path, "").unwrap();
-    // As if the push of `a` never went out.
+    // As if it never knew of `a`.
     let alerts = rig.dir.join("data/alerts.json");
     fs::remove_file(&alerts).unwrap();
     let pushed = || {
         let all = rig.store.pushes.lock().unwrap();
-        let alerts = all.iter().flat_map(|p| p["alerts"].as_array().unwrap());
-        let keyed = alerts.map(|a| (a["key"].as_str().unwrap().to_string(), a["detail"].clone()));
-        keyed.collect::<Vec<_>>()
+        let last = all.last().map(|p| p["input"]["alerts"].clone());
+        let alerts = last.and_then(|a| a.as_array().cloned()).unwrap_or_default();
+        let mut keyed: Vec<_> = alerts
+            .iter()
+            .map(|a| a["key"].as_str().unwrap().to_string())
+            .collect();
+        keyed.sort();
+        (all.len(), keyed)
     };
     rig.store.pushes.lock().unwrap().clear();
     let chmod = |mode: u32| {
@@ -693,15 +736,9 @@ fn a_full_disk_silences_no_alert() {
     let id = rig.request("count", &hash, json!({}));
     let told = until("both pushes", || {
         let all = pushed();
-        (all.len() >= 2).then_some(all)
+        (all.1.len() >= 2).then_some(all)
     });
-    assert_eq!(told[0].0, "a");
-    assert_eq!(told[1].0, "run-failed:watch");
-    let why = told[1].1.as_str().unwrap();
-    assert!(
-        why.starts_with("The runner's disk can't be written"),
-        "{why}"
-    );
+    assert_eq!(told.1, ["a", "run-failed:watch"]);
     assert_eq!(rig.wait_result(&cut)["status"], "unknown");
     // It looks again and again, and says nothing twice.
     std::thread::sleep(Duration::from_secs(11));

@@ -1,5 +1,6 @@
 //! Sends what is queued on the disk. An outage only makes it wait.
 
+use std::pin::pin;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -7,6 +8,7 @@ use anyhow::{Result, ensure};
 use serde_json::{Value, json};
 use sr_trust::runner::report_key;
 
+use crate::config::Push;
 use crate::runner::Runner;
 
 /// How often `info` is put again, in case the store lost it.
@@ -39,16 +41,44 @@ pub async fn store_forever(runner: Arc<Runner>) {
     }
 }
 
-/// By itself: a store that is slow, by accident or not, must hold up no alert.
+/// Posts the alerts that are open to the one address in the config: all of them,
+/// whenever that changes, and again after a while, so that whoever gets them needs
+/// no memory of ours, and notices when nothing comes. By itself: a store that is
+/// slow, by accident or not, must hold up no alert.
 pub async fn push_forever(runner: Arc<Runner>) {
+    let Some(to) = runner.config.push.clone() else {
+        return std::future::pending().await;
+    };
+    let mut down = false;
     loop {
-        if let Err(e) = push(&runner).await {
-            eprintln!("an alert can't be pushed, will try again: {e}");
+        // Heard from here on: what changes after this is pushed next.
+        let mut changed = pin!(runner.disk.alerts_changed.notified());
+        changed.as_mut().enable();
+        let (to, body) = (to.clone(), pushed(&runner));
+        let again = to.again;
+        let sent = tokio::task::spawn_blocking(move || post(&to, &body)).await;
+        let sent = sent.map_err(Into::into).and_then(|r| r);
+        if let Err(e) = &sent
+            && !down
+        {
+            eprintln!("the alerts can't be pushed, will try again: {e}");
+        }
+        if sent.is_ok() && down {
+            println!("the alerts can be pushed again");
+        }
+        down = sent.is_err();
+        if down {
             tokio::time::sleep(RETRY).await;
         } else {
-            runner.disk.unsent_push.notified().await;
+            let _ = tokio::time::timeout(again, changed).await;
         }
     }
+}
+
+/// As the input of a strut workflow, which is what it is for.
+fn pushed(runner: &Runner) -> Value {
+    let alerts = runner.disk.open_alerts();
+    json!({ "input": { "server": runner.config.reader.server(), "alerts": alerts } })
 }
 
 /// Sends everything the store doesn't have: results first, since someone may
@@ -83,25 +113,7 @@ async fn store(runner: &Runner, info_at: &mut Option<Instant>) -> Result<()> {
     Ok(())
 }
 
-/// Posts new alerts to the one address in the config.
-async fn push(runner: &Runner) -> Result<()> {
-    let Some(url) = runner.config.push_url.clone() else {
-        return Ok(());
-    };
-    let alerts = runner.disk.unsent_pushes();
-    if alerts.is_empty() {
-        return Ok(());
-    }
-    let body = json!({ "server": runner.config.reader.server(), "alerts": alerts });
-    tokio::task::spawn_blocking(move || post(&url, &body)).await??;
-    if let Err(e) = runner.disk.sent_pushes(&alerts) {
-        // At worst it is pushed again after a restart.
-        eprintln!("a push went out, but that can't be written down: {e}");
-    }
-    Ok(())
-}
-
-fn post(url: &str, body: &Value) -> Result<()> {
+fn post(to: &Push, body: &Value) -> Result<()> {
     let agent = ureq::Agent::config_builder()
         .http_status_as_error(false)
         .max_redirects(0)
@@ -110,10 +122,13 @@ fn post(url: &str, body: &Value) -> Result<()> {
         .user_agent("strut-run")
         .build()
         .new_agent();
-    let answer = agent
-        .post(url)
-        .header("content-type", "application/json")
-        .send(body.to_string());
+    let mut ask = agent
+        .post(&to.url)
+        .header("content-type", "application/json");
+    if let Some(token) = &to.token {
+        ask = ask.header("authorization", format!("Bearer {token}"));
+    }
+    let answer = ask.send(body.to_string());
     // ureq's own error can quote the address, which may hold a token.
     let status = answer.map_err(|_| anyhow::anyhow!("no answer"))?.status();
     ensure!(status.is_success(), "the answer was {}", status.as_u16());

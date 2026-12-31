@@ -24,8 +24,13 @@ pub struct File {
     /// Where the door reads who else may use the tunnel. Without it no such
     /// list is taken.
     pub macs_file: Option<PathBuf>,
-    /// Gets each new alert, as a POST.
+    /// Gets the alerts that are open, as a POST, whenever that changes.
     push_url: Option<String>,
+    /// The key it asks for, if any.
+    push_token_file: Option<PathBuf>,
+    /// They are sent again this often, so that a silence is noticed there.
+    #[serde(default = "ten_minutes")]
+    push_seconds: u64,
     #[serde(default = "three")]
     poll_seconds: u64,
 }
@@ -44,11 +49,23 @@ fn three() -> u64 {
     3
 }
 
+fn ten_minutes() -> u64 {
+    600
+}
+
+/// Where the alerts go.
+#[derive(Clone)]
+pub struct Push {
+    pub url: String,
+    pub token: Option<String>,
+    pub again: Duration,
+}
+
 /// What `run` works with, all of it checked.
 pub struct Config {
     pub reader: Reader,
     pub store: Store,
-    pub push_url: Option<String>,
+    pub push: Option<Push>,
     pub poll_seconds: u64,
     pub macs_file: Option<PathBuf>,
 }
@@ -79,10 +96,18 @@ impl File {
 
     pub fn check(&self) -> Result<Config> {
         let trust = self.trust()?;
-        let token = text(&self.store.token_file)?;
+        let store_token = text(&self.store.token_file)?;
         ensure!(
             (1..=60).contains(&self.poll_seconds),
             "poll_seconds is 1 to 60"
+        );
+        ensure!(
+            (1..=3600).contains(&self.push_seconds),
+            "push_seconds is 1 to 3600"
+        );
+        ensure!(
+            self.push_url.is_some() || self.push_token_file.is_none(),
+            "push_token_file goes with a push_url"
         );
         if let Some(url) = &self.push_url {
             let http = self.store.allow_http && url.starts_with("http://");
@@ -91,10 +116,19 @@ impl File {
                 "push_url must be https"
             );
         }
+        let token = |path: &PathBuf| Ok::<_, anyhow::Error>(text(path)?.trim().to_owned());
+        let push = match &self.push_url {
+            Some(url) => Some(Push {
+                url: url.clone(),
+                token: self.push_token_file.as_ref().map(token).transpose()?,
+                again: Duration::from_secs(self.push_seconds),
+            }),
+            None => None,
+        };
         Ok(Config {
             reader: Reader::new(trust, &self.server)?,
-            store: Store::new(&self.store.url, token.trim(), self.store.allow_http)?,
-            push_url: self.push_url.clone(),
+            store: Store::new(&self.store.url, store_token.trim(), self.store.allow_http)?,
+            push,
             poll_seconds: self.poll_seconds,
             macs_file: self.macs_file.clone(),
         })

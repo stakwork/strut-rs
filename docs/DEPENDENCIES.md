@@ -59,7 +59,7 @@ WireGuard up, and `setpriv`, which drops every right before the program starts.
 | `baklava` | what is revoked, and the record of requests used once |
 | `serde`, `serde_json` | the config file, and what it keeps on the disk |
 | `tokio` | the loop, the runs beside it, and SIGTERM |
-| `ureq` | posts new alerts to the push URL; the same client the store uses |
+| `ureq` | posts the open alerts to the push URL; the same client the store uses |
 | `getrandom` | tests only: ids and random kills |
 
 `dependencies.txt` in `crates/strut-run`, and beside each package's runner, lists

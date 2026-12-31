@@ -12,10 +12,7 @@ use crate::disk::{Disk, disk_failed, without_nulls};
 pub struct Report(pub Arc<Disk>);
 
 /// `alert`: takes every alert that is true now, and tells what changed.
-pub struct Alert {
-    pub disk: Arc<Disk>,
-    pub push: bool,
-}
+pub struct Alert(pub Arc<Disk>);
 
 /// The one field a step takes.
 fn only(config: Value, name: &str) -> Result<Value, StepError> {
@@ -66,7 +63,7 @@ impl Step for Alert {
         let Value::Array(alerts) = only(config, "alerts")? else {
             return Err(StepError::new("bad_config", "`alerts` must be a list"));
         };
-        let changed = self.disk.alerts(&ctx.workflow, &alerts, self.push);
+        let changed = self.0.alerts(&ctx.workflow, &alerts);
         let (new, cleared) = changed.map_err(refused)?;
         Ok(json!({ "new": new, "cleared": cleared }))
     }
