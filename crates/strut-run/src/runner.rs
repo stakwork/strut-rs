@@ -114,10 +114,7 @@ impl Runner {
             Arc::new(StateGet(disk.clone())),
             Arc::new(StateSet(disk.clone())),
             Arc::new(Report(disk.clone())),
-            Arc::new(Alert {
-                disk: disk.clone(),
-                push: config.push_url.is_some(),
-            }),
+            Arc::new(Alert(disk.clone())),
         ];
         steps.extend(packages.steps);
         let runner = Arc::new(Self {
@@ -818,9 +815,7 @@ impl Runner {
         let alerts: Vec<_> = alert.into_iter().collect();
         // `$` can't be in a workflow's name, so these never mix with its own.
         let from = format!("${name}");
-        let alerted = self
-            .disk
-            .alerts(&from, &alerts, self.config.push_url.is_some());
+        let alerted = self.disk.alerts(&from, &alerts);
         if self.live().ended.get(name) != Some(&word) {
             println!("{name}, scheduled: {word}");
             let mut data = json!({ "workflow": name, "status": outcome.word() });

@@ -10,7 +10,7 @@
 //! | `macs.json` | the signed list of who else may use the tunnel |
 //! | `offers/<name>.json` | what `offer` signed, for the store |
 //! | `chain.json`, `reports/` | the last report's place and hash, and reports not sent yet |
-//! | `alerts.json` | alerts that are open, and pushes not sent yet |
+//! | `alerts.json` | alerts that are open: as reported, and as pushed |
 //! | `state/<workflow>.json` | what `state/set` keeps |
 //!
 //! A file is replaced whole and synced, so a crash leaves the old one or the
@@ -52,7 +52,6 @@ const KEEP_RUN_IF_FULL: i64 = HOUR;
 const MAX_REQUESTS: usize = if cfg!(test) { 40 } else { 50_000 };
 const MAX_UNSENT: usize = 10_000;
 const MAX_UNSENT_BYTES: u64 = 64 * 1024 * 1024;
-const MAX_PUSHES: usize = 100;
 const MAX_STATE: usize = 1024 * 1024;
 
 pub struct Disk {
@@ -62,8 +61,8 @@ pub struct Disk {
     inner: Mutex<Inner>,
     /// Rung when there is something to send.
     pub unsent: Notify,
-    /// The same, for alerts to push.
-    pub unsent_push: Notify,
+    /// The same, for the alerts that are open.
+    pub alerts_changed: Notify,
     _lock: File,
 }
 
@@ -217,9 +216,12 @@ struct Chain {
 struct Alerts {
     /// Those reported: workflow, then alert key, then severity.
     open: BTreeMap<String, BTreeMap<String, String>>,
-    /// Those pushed, which takes no disk.
+    /// Those open right now, whole, by workflow: what is pushed, which takes no
+    /// disk. Kept, as a runner that starts would else say that all is over.
     #[serde(default)]
-    told: BTreeMap<String, BTreeMap<String, String>>,
+    now: BTreeMap<String, Vec<Value>>,
+    /// Always empty: the runner before this one can't read the file without it.
+    #[serde(default)]
     push: Vec<Value>,
 }
 
@@ -390,7 +392,7 @@ impl Disk {
             keys,
             inner: Mutex::new(inner),
             unsent: Notify::new(),
-            unsent_push: Notify::new(),
+            alerts_changed: Notify::new(),
             _lock: lock,
         };
         disk.settle()?;
@@ -979,14 +981,9 @@ impl Disk {
 
     /// Takes every alert a workflow has right now, and reports what changed:
     /// alerts that are new (or now of another severity), and keys that are
-    /// gone. Gives those two lists of keys. The push is queued first: it goes
-    /// out even if the rest fails for want of room.
-    pub fn alerts(
-        &self,
-        from: &str,
-        alerts: &[Value],
-        push: bool,
-    ) -> Result<(Vec<String>, Vec<String>)> {
+    /// gone. Gives those two lists of keys. What is open is changed first: it is
+    /// pushed even if the rest fails for want of room.
+    pub fn alerts(&self, from: &str, alerts: &[Value]) -> Result<(Vec<String>, Vec<String>)> {
         let mut inner = self.lock();
         let mut current = BTreeMap::new();
         for a in alerts {
@@ -1010,15 +1007,12 @@ impl Disk {
             };
             alerts.iter().filter(is_new).cloned().collect()
         };
-        let mut told = false;
-        if push && inner.alerts.told.get(from).unwrap_or(&empty) != &current {
-            let new = not_in(inner.alerts.told.get(from).unwrap_or(&empty));
-            inner.alerts.told.insert(from.into(), current.clone());
-            inner.alerts.push.extend(new);
-            let over = inner.alerts.push.len().saturating_sub(MAX_PUSHES);
-            inner.alerts.push.drain(..over);
-            self.unsent_push.notify_one();
-            told = true;
+        let now = inner.alerts.now.get(from).map_or(&[][..], Vec::as_slice);
+        let changed = now.len() != alerts.len() || now.iter().any(|a| !same(a, &current));
+        inner.alerts.now.insert(from.into(), alerts.to_vec());
+        // Its words may change from look to look, which is no news.
+        if changed {
+            self.alerts_changed.notify_one();
         }
         let open = inner.alerts.open.get(from).unwrap_or(&empty);
         let new = not_in(open);
@@ -1032,7 +1026,7 @@ impl Disk {
             .filter_map(|a| Some(a["key"].as_str()?.to_string()))
             .collect();
         if new.is_empty() && cleared.is_empty() {
-            if told {
+            if changed {
                 self.write("alerts.json", &inner.alerts)?;
             }
             return Ok((keys, cleared));
@@ -1055,15 +1049,19 @@ impl Disk {
         inner.reports.is_empty() && inner.requests.values().all(|k| k.sent)
     }
 
-    /// Alerts to push, oldest first.
-    pub fn unsent_pushes(&self) -> Vec<Value> {
-        self.lock().alerts.push.clone()
-    }
-
-    pub fn sent_pushes(&self, sent: &[Value]) -> Result<()> {
-        let mut inner = self.lock();
-        inner.alerts.push.retain(|a| !sent.contains(a));
-        self.write("alerts.json", &inner.alerts)
+    /// Every alert that is open, each with the workflow it is of. Not its detail:
+    /// it has amounts and names, and those are for whoever may read the reports.
+    pub fn open_alerts(&self) -> Vec<Value> {
+        let inner = self.lock();
+        let of = |(from, alerts): (&String, &Vec<Value>)| {
+            let workflow = from.trim_start_matches('$').to_owned();
+            alerts.clone().into_iter().map(move |mut a| {
+                a["workflow"] = workflow.clone().into();
+                a.as_object_mut().map(|a| a.remove("detail"));
+                a
+            })
+        };
+        inner.alerts.now.iter().flat_map(of).collect()
     }
 
     fn write(&self, name: &str, value: &impl Serialize) -> Result<()> {
@@ -1078,6 +1076,12 @@ impl Disk {
         let state = read(&path)?.unwrap_or_default();
         Ok((path, state))
     }
+}
+
+/// Whether this alert is among these, keys with their severities.
+fn same(alert: &Value, among: &BTreeMap<String, String>) -> bool {
+    let known = alert["key"].as_str().and_then(|k| among.get(k));
+    known.map(String::as_str) == alert["severity"].as_str()
 }
 
 /// Baklava's record of actions used once: the request's own file.

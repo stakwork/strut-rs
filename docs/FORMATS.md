@@ -392,21 +392,30 @@ the thing it is about, so the same trouble alerts once until it clears.
 
 ### The push
 
-If the box has a `push_url`, each new alert is also sent there, straight from
-the runner, so it needs neither the store nor room on the disk:
+If the box has a `push_url`, the alerts that are open are also sent there, straight
+from the runner, so it needs neither the store nor room on the disk:
 
 ```
 POST <push_url>
 content-type: application/json
+authorization: Bearer <what push_token_file holds, if there is one>
 
-{ "server": "lsp", "alerts": [{ "key", "severity", "title", "detail" }] }
+{ "input": { "server": "lsp", "alerts": [{ "workflow", "key", "severity", "title" }] } }
 ```
 
-Any 2xx is an answer. For anything else, a redirect, or none in 15 seconds, it
-is sent again every 5 seconds, with whatever is new by then, at most the newest
-100. So one may come twice. It isn't signed and carries no token of ours. When
-an alert clears, nothing is pushed. A scheduled workflow that fails is an alert
-of the runner's own, `run-failed:<workflow>`; a full disk shows as that.
+All of them, each time that one comes, goes or changes its severity, at the start,
+and every ten minutes (`push_seconds`) though nothing changed. So one that isn't in
+the list is over, a push that was lost is made up for by the next, and whoever gets
+them can tell a quiet server from one that is gone. `workflow` is the one that found
+it. An alert's `detail`, which can have amounts and names, is only in the report.
+
+The body is the input of a strut workflow: `push_url` is its `/run`, and the token a
+key that starts that one and nothing else.
+
+Any 2xx is an answer. For anything else, a redirect, or none in 15 seconds, it is sent
+again every 5 seconds, as it is by then. One that came and went in between is only in
+the reports. It isn't signed. A scheduled workflow that fails is an alert of the
+runner's own, `run-failed:<workflow>`; a full disk shows as that.
 
 Reports are signed but not encrypted in this version: whoever has the store's
 token can read balances.
@@ -420,7 +429,7 @@ From strut: `if`, `foreach`, `wait`, `log`. Ours:
 | `state/get` | `key`, `workflow?` | a value kept between runs. `workflow` reads another workflow's, never writes it; it is a literal name, not a template |
 | `state/set` | `key`, `value` | keep a value for this workflow's later runs |
 | `report` | `data` | write a `state` report |
-| `alert` | `alerts: []` | write alerts, and push the new ones if a push URL is configured on the box |
+| `alert` | `alerts: []` | write every alert that is true now, and push them if a push URL is configured on the box |
 
 These change nothing. Every other step is a package's, and its type starts with
 the package's name: its own README has them.
